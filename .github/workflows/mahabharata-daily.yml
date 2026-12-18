@@ -2,15 +2,14 @@ name: Daily Mahabharata
 
 on:
   schedule:
-    # Shorts in IST: 07:00, 10:00, 13:00, 14:15 and 15:30.
-    - cron: "30 1,4,7 * * *"
-    - cron: "45 8 * * *"
-    - cron: "0 10 * * *"
-    # Compilation in IST: 16:45.
-    - cron: "15 11 * * *"
-    # Recheck missed slots through 17:47 IST. Idle checks skip renderer setup.
-    - cron: "17,47 2-11 * * *"
-    - cron: "17 12 * * *"
+    - cron: "*/15 * * * *"
+  # Validate scheduler changes on GitHub without publishing from a push.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/mahabharata-daily.yml
+      - publish_schedule.py
+      - test_publish_schedule.py
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,15 +35,53 @@ on:
         options: [private, unlisted, public]
 
 permissions:
-  contents: write
-
-concurrency:
-  group: mahabharata-uploads
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  render:
+  scheduler:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test scheduling rules
+        if: github.event_name == 'push'
+        run: python3 -B -m unittest -v test_publish_schedule
+      - name: Check current IST slots and upload history
+        id: slots
+        if: github.event_name != 'workflow_dispatch'
+        run: python3 -B publish_schedule.py
+      - name: Decide whether to start macOS
+        id: gate
+        env:
+          MODE: ${{ steps.slots.outputs.mode }}
+          REEL: ${{ steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) echo 'ready=yes' >> "$GITHUB_OUTPUT" ;;
+            schedule)
+              if [[ "$MODE" == short || "$MODE" == compilation || "$REEL" == true ]]; then
+                echo 'ready=yes' >> "$GITHUB_OUTPUT"
+              else
+                echo 'No scheduled work due.'
+              fi ;;
+            push) echo 'Validation only. Publishing disabled.' ;;
+          esac
+
+  render:
+    needs: scheduler
+    if: github.event_name != 'push' && needs.scheduler.outputs.ready == 'yes'
+    permissions:
+      contents: write
+    concurrency:
+      group: mahabharata-uploads
+      cancel-in-progress: false
+    # Recheck main after acquiring the upload lock in case another run finished.
     runs-on: macos-latest
     timeout-minutes: 50
     env:
