@@ -305,6 +305,14 @@ def main():
         number=int(answer)
         text=f'Episode {number:02d} '+book[number]
     title,beats=parse(text)
+    last_number = number
+    if '--pair' in sys.argv:
+        if number is None or number + 1 not in book or '--landscape' in sys.argv:
+            raise ValueError('Pairing needs two consecutive portrait episodes.')
+        last_number = number + 1
+        _, second = parse(book[last_number])
+        beats.extend(second)
+        title = f'Episodes {number:02d}-{last_number:02d} ' + book[number].splitlines()[0]
     wide='--landscape' in sys.argv
     if '--choose-format' in sys.argv:
         answer=input('Format: press Return for portrait (9:16), or type L for landscape (16:9) > ').strip().lower()
@@ -331,8 +339,9 @@ def main():
             last=i==len(beats)-1
             progress=min(1,k/max(1,length-TAIL-1)) if last else t
             image=frame(beats[i],progress,v,wide)
-            return decorate_card(image,-1 if last else 0,k,length,number,
-                            book[number].splitlines()[0],book.get(number+1,'').partition('\n')[0])
+            return decorate_card(image,-1 if last else 0,k,length,last_number if last else number,
+                            book[number].splitlines()[0],book.get(last_number+1,'').partition('\n')[0],
+                            **({'pair_end':last_number} if last_number != number else {}))
         video=folder/(slug+'.mp4')
         audio = folder/'narration.wav'
         if number is not None and '--no-bgm' not in sys.argv:

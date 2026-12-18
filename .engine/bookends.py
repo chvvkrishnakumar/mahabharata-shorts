@@ -16,13 +16,14 @@ def title(draw,text,y,size):
         size-=1
     draw.text((360,y),text,fill='#fff1d4',font=font(size,True),anchor='mm')
 
-def decorate(image,index,k,total,number,current,following):
+def decorate(image,index,k,total,number,current,following,pair_end=None):
     if index==0:
         card=Image.new('RGBA',image.size)
         d=ImageDraw.Draw(card)
         for y in range(217):
             d.line((0,y,720,y),fill=INK+(int(247*min(1,(217-y)/64)),))
-        d.text((360,71),f'M A H A B H A R A T A    /    {number:02d}',font=font(23),fill=GOLD,anchor='mm')
+        label = f'{number:02d}–{pair_end:02d}' if pair_end else f'{number:02d}'
+        d.text((360,71),f'M A H A B H A R A T A    /    {label}',font=font(23),fill=GOLD,anchor='mm')
         title(d,current,125,40)
         reach=round(170*min(1,k/12))
         d.line((360-reach,170,360+reach,170),fill=GOLD,width=2)

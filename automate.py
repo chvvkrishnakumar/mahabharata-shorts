@@ -97,10 +97,12 @@ def format_timestamp(seconds: float) -> str:
     return f"{m:02d}:{s:02d}"
 
 
-def run_daily(episode: int, landscape: bool = False) -> Path:
+def run_daily(episode: int, landscape: bool = False, pair: bool = False) -> Path:
     """Invoke daily.py for a single episode and return the path to the generated MP4."""
     python_exe = str(PYTHON) if PYTHON.exists() else sys.executable
     cmd = [python_exe, "-B", str(DAILY_PY), "--episode", str(episode)]
+    if pair:
+        cmd.append("--pair")
     if landscape:
         cmd.append("--landscape")
 
@@ -330,10 +332,22 @@ def next_pending_episode(episodes: dict[int, str], state: dict) -> int | None:
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def pending_groups(episodes, state):
+    """Group source chapters by actual YouTube Short, preserving book order."""
+    compiled = {n for batch in state["compilations"] for n in batch["episodes"]}
+    groups = {}
+    for n in episodes:
+        video = state["shorts"].get(str(n), {}).get("youtube_id")
+        if video and n not in compiled:
+            groups.setdefault(video, []).append(n)
+    return list(groups.values())
+
+
 def scheduled_limit(state, landscape, now):
     entries = state["compilations"] if landscape else state["shorts"].values()
-    count = sum(1 for item in entries if item.get("youtube_id") and item.get("uploaded_at")
-                and datetime.fromisoformat(item["uploaded_at"]).astimezone(IST).date() == now.date())
+    count = len({item["youtube_id"] for item in entries if item.get("youtube_id")
+                 and (stamp := item.get("publish_at") or item.get("uploaded_at"))
+                 and datetime.fromisoformat(stamp).astimezone(IST).date() == now.date()})
     if landscape and not 16 <= now.hour < 18:
         return "Outside the afternoon compilation window. Keeping the batch queued."
     if count >= (1 if landscape else 5):
@@ -388,9 +402,11 @@ def main():
 
         # 1. Generate & upload vertical Short
         short_entry = state["shorts"].get(key, {})
+        pair = (args.episode is None and args.stateless_landscape and ep_num >= 7
+                and ep_num + 1 in episodes and not state["shorts"].get(str(ep_num+1), {}).get("youtube_id"))
         short_path = Path(short_entry["file"]) if short_entry.get("file") else None
-        if not short_entry.get("youtube_id") and (not short_path or not short_path.exists()):
-            short_path = run_daily(ep_num, landscape=False)
+        if not short_entry.get("youtube_id") and (pair or not short_path or not short_path.exists()):
+            short_path = run_daily(ep_num, pair=pair)
             if not args.stateless_landscape:
                 short_entry["file"] = str(short_path)
             state["shorts"][key] = short_entry
@@ -403,6 +419,18 @@ def main():
             short_yt_title = f"Mahabharata Ep {ep_num:02d}: {ep_title} #Shorts"
             short_desc, short_tags = short_details(
                 ep_num, ep_title, BOOK_PATH.read_text(encoding="utf-8-sig"))
+            if pair:
+                second = episodes[ep_num+1]
+                label = f"Mahabharata Ep {ep_num:02d}–{ep_num+1:02d}"
+                short_yt_title = f"{label}: {ep_title} & {second} #Shorts"
+                if len(short_yt_title) > 100:
+                    short_yt_title = f"{label}: {ep_title[:65]} #Shorts"
+                _, extra = short_details(ep_num+1, second, BOOK_PATH.read_text(encoding="utf-8-sig"))
+                short_tags = list(dict.fromkeys(short_tags + extra))
+                while sum(len(t)+3 for t in short_tags) > 450:
+                    short_tags.pop()
+                short_desc = (f"{label}\n{ep_num}. {ep_title}\n{ep_num+1}. {second}\n\n"
+                              + short_desc.split("\n\n")[0] + "\n\n#Mahabharata #Shorts")
             vid, confirmed = upload_to_youtube(
                 youtube,
                 short_path,
@@ -418,6 +446,10 @@ def main():
             if not args.dry_run:
                 record_schedule(short_entry, args.publish_at, confirmed)
                 short_entry["uploaded_at"] = datetime.now(timezone.utc).isoformat()
+                if pair:
+                    short_entry.pop("file", None)
+                    short_entry["episodes"] = [ep_num, ep_num+1]
+                    state["shorts"][str(ep_num+1)] = short_entry.copy()
                 state["shorts"][key] = short_entry
                 save_state(state)
                 check_confirmation(confirmed)
@@ -442,22 +474,12 @@ def main():
     compiled_eps = {e for comp in state["compilations"] for e in comp["episodes"]}
 
     if args.stateless_landscape:
-        # In CI, determine uncompiled episodes from uploaded Shorts state (no MP4s needed in git)
-        uncompiled_eps = [
-            num for num in episodes
-            if num not in compiled_eps and state["shorts"].get(str(num), {}).get("youtube_id")
-        ]
-        should_compile = (
-            len(uncompiled_eps) >= args.batch_size
-            or (args.compile_now and len(uncompiled_eps) > 0)
-        )
-        if not should_compile:
-            print(
-                f"[compile] {len(uncompiled_eps)}/{args.batch_size} uploaded episode(s) queued "
-                "for the next landscape compilation."
-            )
+        groups = pending_groups(episodes, state)
+        if not groups or (len(groups) < args.batch_size and not args.compile_now):
+            print(f"[compile] {len(groups)}/{args.batch_size} Shorts queued.")
             return
-        batch_nums = uncompiled_eps[: args.batch_size] if not args.compile_now else uncompiled_eps
+        selected = groups if args.compile_now else groups[:args.batch_size]
+        batch_nums = [n for group in selected for n in group]
         ready_landscape = []
         for num in batch_nums:
             path = run_daily(num, landscape=True)

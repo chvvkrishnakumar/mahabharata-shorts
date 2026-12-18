@@ -4,7 +4,7 @@ import subprocess
 import sys
 from datetime import datetime, time, timedelta, timezone
 
-from automate import IST, load_state, parse_episodes
+from automate import IST, load_state, parse_episodes, pending_groups
 
 SHORT_TIMES = (time(7), time(10), time(13), time(14, 15), time(15, 30))
 LEAD = timedelta(minutes=10)
@@ -24,11 +24,11 @@ def plan(state, episodes, now):
         return "idle", None
     uploaded = {n: release(shorts[str(n)]) for n in episodes
                 if shorts.get(str(n), {}).get("youtube_id")}
-    compiled = {n for batch in state["compilations"] for n in batch["episodes"]}
-    batch = [n for n in uploaded if n not in compiled][:5]
+    batch = pending_groups(episodes, state)[:5]
+    videos = {shorts[str(n)]["youtube_id"]: at for n, at in uploaded.items()}
     comp_days = {release(c).date() for c in state["compilations"] if c.get("youtube_id")}
     for day in (now.date(), now.date() + timedelta(days=1)):
-        times = [dt for dt in uploaded.values() if dt.date() == day]
+        times = [dt for dt in videos.values() if dt.date() == day]
         if len(uploaded) < len(episodes) and len(times) < len(SHORT_TIMES):
             for clock in SHORT_TIMES:
                 at = datetime.combine(day, clock, IST)
@@ -36,7 +36,7 @@ def plan(state, episodes, now):
                     return "short", at
         at = datetime.combine(day, time(16, 45), IST)
         if (now + LEAD <= at <= now + timedelta(days=1) and day not in comp_days
-                and len(batch) == 5 and all(uploaded[n] < at for n in batch)):
+                and len(batch) == 5 and all(uploaded[n] < at for group in batch for n in group)):
             return "compilation", at
     return "idle", None
 

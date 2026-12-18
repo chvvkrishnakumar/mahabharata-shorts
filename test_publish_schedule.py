@@ -66,3 +66,24 @@ class ScheduleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             upload_to_youtube(api, Path("test.mp4"), "Test", "", [], publish_at="2000-01-01T00:00:00Z")
         self.assertEqual(insert.call_count, 2)
+
+class PairedShortTests(unittest.TestCase):
+    def test_pair_is_one_upload_and_one_slot(self):
+        import automate
+        state = dict(shorts={str(n):dict(youtube_id=str(n), uploaded_at="2026-12-17T00:00:00Z")
+                             for n in range(1,7)}, compilations=[dict(episodes=list(range(1,6)))])
+        with patch.object(automate, "load_state", return_value=state), \
+             patch.object(automate, "save_state"), patch.object(automate, "get_youtube_client"), \
+             patch.object(automate, "run_daily", return_value=Path("test.mp4")) as render, \
+             patch.object(automate, "upload_to_youtube", return_value=("paired",True)) as upload, \
+             patch.object(sys, "argv", ["automate.py", "--stateless-landscape", "--skip-landscape",
+                                        "--publish-at=2026-12-19T01:30:00Z"]):
+            automate.main()
+        render.assert_called_once_with(7, pair=True)
+        upload.assert_called_once()
+        self.assertIn("07–08", upload.call_args.kwargs["title"])
+        self.assertIn("The Terrible Vow", upload.call_args.kwargs["description"])
+        episodes = automate.parse_episodes()
+        self.assertEqual(automate.next_pending_episode(episodes, state), 9)
+        self.assertEqual(automate.pending_groups(episodes, state), [[6], [7,8]])
+        self.assertEqual(plan(state, episodes, datetime(2026,12,19,6,tzinfo=IST))[1].hour, 10)
