@@ -7,6 +7,30 @@
     "2": {
       "youtube_id": "BoSx6yJFFME",
       "uploaded_at": "2026-12-18T06:35:16.015228+00:00"
+    },
+    "3": {
+      "youtube_id": "h1CDfg4te6c",
+      "publish_at": "2026-12-19T01:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T09:56:19.826830+00:00"
+    },
+    "4": {
+      "youtube_id": "wKG4HcP5pDk",
+      "publish_at": "2026-12-19T04:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T09:57:16.092174+00:00"
+    },
+    "5": {
+      "youtube_id": "OWOTfKg_sA0",
+      "publish_at": "2026-12-19T07:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T09:58:12.578385+00:00"
+    },
+    "6": {
+      "youtube_id": "u9YFwoHyTHU",
+      "publish_at": "2026-12-19T08:45:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T09:59:11.121097+00:00"
     }
   },
   "landscape": {},
