@@ -34,8 +34,43 @@
       "publish_at": "2026-12-19T08:45:00+00:00",
       "schedule_confirmed": true,
       "uploaded_at": "2026-12-18T09:59:11.121097+00:00"
+    },
+    "7": {
+      "youtube_id": "yA-tg-X-SjM",
+      "publish_at": "2026-12-19T10:00:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
+      "episodes": [
+        7,
+        8
+      ]
+    },
+    "8": {
+      "youtube_id": "yA-tg-X-SjM",
+      "publish_at": "2026-12-19T10:00:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
+      "episodes": [
+        7,
+        8
+      ]
     }
   },
   "landscape": {},
-  "compilations": []
+  "compilations": [
+    {
+      "episodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "created_at": "2026-12-18T10:27:44.378467+00:00",
+      "publish_at": "2026-12-18T11:15:00+00:00",
+      "schedule_confirmed": true,
+      "youtube_id": "U01GxYur0oQ",
+      "uploaded_at": "2026-12-18T10:27:47.018123+00:00"
+    }
+  ]
 }
