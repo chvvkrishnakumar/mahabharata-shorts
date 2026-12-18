@@ -1,0 +1,117 @@
+name: Daily Mahabharata
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render without uploading or saving state
+        type: boolean
+        default: true
+      episode:
+        description: Episode number (blank selects next pending)
+        type: string
+        required: false
+      batch_size:
+        description: Landscape episodes per compilation
+        type: string
+        default: "5"
+      compile_now:
+        description: Include a partial batch now
+        type: boolean
+        default: false
+      privacy:
+        description: YouTube visibility
+        type: choice
+        default: private
+        options: [private, unlisted, public]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mahabharata-uploads
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 50
+    env:
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - name: Check authorization
+        id: gate
+        env:
+          HAS_TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON != '' }}
+        run: |
+          if [[ "$DRY" == true || "$HAS_TOKEN" == true ]]; then
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            echo '::notice::Waiting for YouTube authorization. No upload attempted.'
+          else
+            echo '::error::Configure YOUTUBE_TOKEN_JSON or use dry_run.'
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'yes'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.ready == 'yes'
+        with:
+          python-version: "3.11"
+
+      - name: Prepare renderer and verify voice download
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          test "$(uname -m)" = arm64
+          brew list cairo >/dev/null 2>&1 || brew install cairo
+          python -m pip install -r .engine/requirements.txt imageio-ffmpeg
+          if [[ "$DRY" != true ]]; then python -m pip install -r requirements-youtube.txt; fi
+          touch 'Daily Story.txt'
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$VOICE_MODEL_URL" -o voice.tar.gz
+          echo '68cae573629a1fdd1bb4ba7afcda814504463be181beacec4b4f648f81c35b40  voice.tar.gz' | shasum -a 256 -c -
+          mkdir -p "$GITHUB_WORKSPACE/.voice"
+          tar -xzf voice.tar.gz -C "$GITHUB_WORKSPACE/.voice"
+          chmod +x "$GITHUB_WORKSPACE/.voice/bin/sherpa-onnx-offline-tts"
+
+      - name: Render episode and process landscape batch
+        id: episode
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ env.DRY != 'true' && secrets.YOUTUBE_TOKEN_JSON || '' }}
+          EPISODE: ${{ inputs.episode }}
+          BATCH: ${{ inputs.batch_size || '5' }}
+          PRIVACY: ${{ inputs.privacy || 'private' }}
+          COMPILE_NOW: ${{ inputs.compile_now || false }}
+        run: |
+          args=(--stateless-landscape "--batch-size=$BATCH" "--privacy=$PRIVACY")
+          if [[ -n "$EPISODE" ]]; then args+=("--episode=$EPISODE"); fi
+          if [[ "$COMPILE_NOW" == true ]]; then args+=(--compile-now); fi
+          if [[ "$DRY" == true ]]; then args+=(--dry-run); fi
+          python -B -u automate.py "${args[@]}"
+
+      - name: Save confirmed uploads even if a later compilation fails
+        if: always() && env.DRY != 'true' && (steps.episode.outcome == 'success' || steps.episode.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -f automation_state.json ]]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- automation_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Record confirmed YouTube uploads [skip ci]"
+              gh auth setup-git
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
