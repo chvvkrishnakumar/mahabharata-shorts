@@ -1,13 +1,14 @@
 name: Daily Mahabharata
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
-  # Validate scheduler changes on GitHub without publishing from a push.
+  workflow_call:
+  # Only the initial deployment from the specified base can seed the queue.
   push:
     branches: [main]
     paths:
       - .github/workflows/mahabharata-daily.yml
+      - .github/workflows/release-clock.yml
+      - automate.py
       - publish_schedule.py
       - test_publish_schedule.py
   workflow_dispatch:
@@ -44,6 +45,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       ready: ${{ steps.gate.outputs.ready }}
+      seed: ${{ steps.gate.outputs.seed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,8 +62,16 @@ jobs:
         id: gate
         env:
           MODE: ${{ steps.slots.outputs.mode }}
+          BEFORE: ${{ github.event.before }}
           REEL: ${{ steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" == "76b8873b9d86175250970e4f9bbea578a16933e5" && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+            echo "seed=yes" >> "$GITHUB_OUTPUT"
+            if [[ "$MODE" == short || "$MODE" == compilation ]]; then
+              echo "ready=yes" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           case "$GITHUB_EVENT_NAME" in
             workflow_dispatch) echo 'ready=yes' >> "$GITHUB_OUTPUT" ;;
             schedule)
@@ -75,7 +85,7 @@ jobs:
 
   render:
     needs: scheduler
-    if: github.event_name != 'push' && needs.scheduler.outputs.ready == 'yes'
+    if: needs.scheduler.outputs.ready == 'yes' && (github.event_name != 'push' || needs.scheduler.outputs.seed == 'yes')
     permissions:
       contents: write
     concurrency:
@@ -97,13 +107,13 @@ jobs:
 
       - name: Check outstanding slots against latest main
         id: slots
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || needs.scheduler.outputs.seed == 'yes'
         run: python -B publish_schedule.py
 
       - name: Check authorization
         id: gate
         env:
-          HAS_REELS: ${{ steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
+          HAS_REELS: ${{ github.event_name == 'schedule' && steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
           HAS_TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON != '' }}
           MODE: ${{ steps.slots.outputs.mode }}
         run: |
@@ -152,10 +162,8 @@ jobs:
           COMPILE_NOW: ${{ inputs.compile_now || false }}
         run: |
           args=(--stateless-landscape "--batch-size=$BATCH" "--privacy=$PRIVACY")
-          if [[ "$MODE" == compilation ]]; then
-            args+=(--landscape-only --scheduled)
-          elif [[ "$MODE" == short ]]; then
-            args+=(--skip-landscape --scheduled)
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == push ]]; then
+            exec python -B -u publish_schedule.py --fill
           fi
           if [[ -n "$EPISODE" ]]; then args+=("--episode=$EPISODE"); fi
           if [[ "$COMPILE_NOW" == true ]]; then args+=(--compile-now); fi

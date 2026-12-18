@@ -247,14 +247,17 @@ def upload_to_youtube(
     category_id: str = "24",
     publish_at: str | None = None,
     dry_run: bool = False,
-) -> str:
-    """Upload an MP4 file to YouTube and return the video ID."""
+) -> tuple[str, bool]:
+    """Return the video ID and whether YouTube confirmed the requested schedule."""
     safe_title = title[:100]
     status_body: dict = {
         "privacyStatus": "private" if publish_at else privacy,
         "selfDeclaredMadeForKids": False,
     }
     if publish_at:
+        target = datetime.fromisoformat(publish_at.replace("Z", "+00:00"))
+        if target.tzinfo is None or target <= datetime.now(timezone.utc) + timedelta(minutes=3):
+            raise ValueError("Publication must be at least three minutes in the future with a timezone.")
         status_body["publishAt"] = publish_at
 
     if dry_run:
@@ -263,7 +266,7 @@ def upload_to_youtube(
         print(f"          Privacy: {status_body['privacyStatus']}")
         print(f"          Tags: {tags}")
         print(f"          Description:\n{description}\n")
-        return "DRY_RUN"
+        return "DRY_RUN", True
 
     from googleapiclient.http import MediaFileUpload
 
@@ -293,7 +296,27 @@ def upload_to_youtube(
         print(f"::warning::Requested {requested}, received {actual}. Check YouTube Studio.")
     video_id = response["id"]
     print(f"[upload] Done: https://youtu.be/{video_id}")
-    return video_id
+    confirmed = True
+    if publish_at:
+        reported = response.get("status", {}).get("publishAt") or ""
+        try:
+            confirmed = actual == "private" and datetime.fromisoformat(
+                reported.replace("Z", "+00:00")) == target
+        except ValueError:
+            confirmed = False
+        print(f"[upload] YouTube publishAt: {reported or 'missing'}")
+    return video_id, confirmed
+
+
+def record_schedule(entry, publish_at, confirmed):
+    if publish_at:
+        entry["publish_at"] = publish_at
+        entry["schedule_confirmed"] = confirmed
+
+
+def check_confirmation(confirmed):
+    if not confirmed:
+        raise RuntimeError("YouTube did not confirm publication time. Video ID saved. Review YouTube Studio.")
 
 
 def next_pending_episode(episodes: dict[int, str], state: dict) -> int | None:
@@ -380,7 +403,7 @@ def main():
             short_yt_title = f"Mahabharata Ep {ep_num:02d}: {ep_title} #Shorts"
             short_desc, short_tags = short_details(
                 ep_num, ep_title, BOOK_PATH.read_text(encoding="utf-8-sig"))
-            vid = upload_to_youtube(
+            vid, confirmed = upload_to_youtube(
                 youtube,
                 short_path,
                 title=short_yt_title,
@@ -393,9 +416,11 @@ def main():
             )
             short_entry["youtube_id"] = vid
             if not args.dry_run:
+                record_schedule(short_entry, args.publish_at, confirmed)
                 short_entry["uploaded_at"] = datetime.now(timezone.utc).isoformat()
                 state["shorts"][key] = short_entry
                 save_state(state)
+                check_confirmation(confirmed)
 
         # 2. Generate landscape version locally (skipped in CI stateless mode until batch is full)
         if not args.skip_landscape and not args.stateless_landscape:
@@ -475,10 +500,11 @@ def main():
     if not args.no_upload:
         if youtube is None and not args.dry_run:
             youtube = get_youtube_client()
-        vid = upload_to_youtube(
+        vid, confirmed = upload_to_youtube(
             youtube,
             comp_path,
             title=comp_title,
+            publish_at=args.publish_at if args.landscape_only else None,
             description=comp_desc,
             tags=comp_tags,
             privacy=args.privacy,
@@ -486,11 +512,13 @@ def main():
             dry_run=args.dry_run,
         )
         if not args.dry_run:
+            record_schedule(comp_record, args.publish_at if args.landscape_only else None, confirmed)
             comp_record["youtube_id"] = vid
             comp_record["uploaded_at"] = datetime.now(timezone.utc).isoformat()
     if not args.dry_run and not args.no_upload:
         state["compilations"].append(comp_record)
         save_state(state)
+        check_confirmation(confirmed)
 
 
 if __name__ == "__main__":

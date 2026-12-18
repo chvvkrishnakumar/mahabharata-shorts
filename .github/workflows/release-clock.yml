@@ -1,0 +1,14 @@
+name: Mahabharata release clock
+
+on:
+  schedule:
+    # Every 15 minutes, avoiding the top of the hour.
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/mahabharata-daily.yml
+    secrets: inherit

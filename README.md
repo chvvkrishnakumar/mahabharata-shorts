@@ -1,6 +1,6 @@
 # Mahabharata Shorts
 
-The Daily Mahabharata workflow starts Shorts at 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM India time. Each run selects the next pending episode in Mahabharata.txt. At 4:45 PM IST a separate run processes one batch of five uploaded Shorts. Incomplete batches stay queued. Rendering, runner delays and YouTube processing affect the actual public time. The scheduled compilation skips upload if rendering finishes at or after 6 PM IST. Scheduled Shorts and landscape compilations request public visibility. Manual runs default to a dry run and allow a visibility override. When five Shorts are ready, the runner renders their landscape versions and combines them with timestamps in the YouTube description.
+Every 15 minutes, GitHub Actions checks the next 24 hours of YouTube releases. The macOS job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. A compilation can release at 4:45 PM IST after all five Shorts in the batch. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. Manual runs retain their existing visibility settings and default to dry runs.
 
 [Browse the 175 episodes by story and compilation](EPISODES.md)
 

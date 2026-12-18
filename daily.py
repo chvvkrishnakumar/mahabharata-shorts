@@ -334,7 +334,12 @@ def main():
             return decorate_card(image,-1 if last else 0,k,length,number,
                             book[number].splitlines()[0],book.get(number+1,'').partition('\n')[0])
         video=folder/(slug+'.mp4')
-        encode_movie(video,folder/'narration.wav',ends,pcm,
+        audio = folder/'narration.wav'
+        if number is not None and '--no-bgm' not in sys.argv:
+            from score import mix
+            audio = mix(ff, folder, pcm, [end/FPS for end in ends],
+                        [beat[3] for beat in beats], number)
+        encode_movie(video,audio,ends,pcm,
                      draw,wide)
         dest=out/(datetime.now().strftime('%Y-%m-%d_%H%M%S_%f_')+slug+'.mp4')
         video.rename(dest)

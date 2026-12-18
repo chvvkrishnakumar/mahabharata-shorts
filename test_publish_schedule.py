@@ -1,26 +1,68 @@
+import sys
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import Mock, patch
 
-from publish_schedule import IST, plan
+from automate import upload_to_youtube
+from publish_schedule import IST, plan, reel_due
 
 
 class ScheduleTests(unittest.TestCase):
-    def check_slot(self, hour, minute, count, compiled=False):
-        entry = dict(youtube_id="id", uploaded_at="2026-12-17T23:30:00+00:00")
-        state = dict(shorts={str(i): entry for i in range(count)},
-                     compilations=[dict(entry, episodes=list(range(5)))] if compiled else [])
-        return plan(state, range(20), datetime(2026, 12, 18, hour, minute, tzinfo=IST))
+    def setUp(self):
+        self.now = datetime(2026, 12, 18, 15, 10, tzinfo=IST)
+        self.state = {"shorts": {}, "compilations": []}
 
-    def test_slots_and_retries(self):
-        for count, (h, m) in enumerate([(7, 0), (10, 0), (13, 0), (14, 15), (15, 30)]):
-            self.assertEqual(self.check_slot(h, m, count), ("short", count < 3))
-            self.assertEqual(self.check_slot(h, m+1, count+1)[0], "idle")
+    def upcoming(self):
+        return plan(self.state, range(1, 21), self.now)
 
-    def test_delays(self):
-        self.assertEqual(self.check_slot(6, 59, 0), ("idle", False))
-        self.assertEqual(self.check_slot(14, 47, 2), ("short", False))
-        self.assertEqual(self.check_slot(16, 44, 5)[0], "idle")
-        self.assertEqual(self.check_slot(16, 45, 4)[0], "short")
-        self.assertEqual(self.check_slot(17, 17, 5)[0], "compilation")
-        self.assertEqual(self.check_slot(17, 47, 10, True)[0], "idle")
-        self.assertEqual(self.check_slot(18, 0, 2), ("idle", False))
+    def test_rolling_window_and_deduplication(self):
+        for n, expected in enumerate(["18 15:30", "19 07:00", "19 10:00", "19 13:00", "19 14:15"], 1):
+            mode, at = self.upcoming()
+            self.assertEqual(mode, "short")
+            self.assertEqual(at.strftime("%d %H:%M"), expected)
+            self.state["shorts"][str(n)] = dict(youtube_id=str(n), publish_at=at.astimezone(timezone.utc).isoformat())
+        self.assertEqual(self.upcoming(), ("idle", None))
+        self.now += timedelta(hours=2)
+        mode, at = self.upcoming()
+        self.assertEqual(at.hour, 15)
+        self.state["shorts"]["6"] = dict(youtube_id="6", publish_at=at.isoformat())
+        mode, at = self.upcoming()
+        self.assertEqual((mode, at.strftime("%d %H:%M")), ("compilation", "19 16:45"))
+        self.state["compilations"].append(dict(youtube_id="c", episodes=list(range(1,6)), publish_at=at.isoformat()))
+        self.assertEqual(self.upcoming(), ("idle", None))
+
+    def test_lead_time_and_pending_confirmation(self):
+        self.now += timedelta(minutes=11)
+        self.assertEqual(self.upcoming()[1].hour, 7)
+        self.state["shorts"]["1"] = dict(youtube_id="x", schedule_confirmed=False)
+        self.assertEqual(self.upcoming(), ("idle", None))
+
+    def test_existing_uploads_and_reels(self):
+        self.now = self.now.replace(hour=9)
+        self.state["shorts"] = {str(n):dict(youtube_id=str(n), uploaded_at=self.now.isoformat())
+                                for n in range(1,6)}
+        self.assertEqual(self.upcoming()[0], "compilation")
+        self.assertTrue(reel_due(self.state, self.now))
+        self.state["reels"] = {"1": {"date": "2026-12-18"}}
+        self.assertFalse(reel_due(self.state, self.now))
+
+    def test_youtube_request_and_confirmation(self):
+        api = Mock()
+        insert = api.videos.return_value.insert
+        target = (datetime.now(timezone.utc) + timedelta(hours=1)).replace(microsecond=0)
+        for confirmed in [True, False]:
+            status = {"privacyStatus": "private"}
+            if confirmed:
+                status["publishAt"] = target.isoformat().replace("+00:00", "Z")
+            insert.return_value.next_chunk.return_value = None, {"id":"test", "status":status}
+            with patch.dict(sys.modules, {"googleapiclient.http":Mock()}):
+                result = upload_to_youtube(api, Path("test.mp4"), "Test", "", [],
+                                           privacy="public", publish_at=target.isoformat())
+            self.assertEqual(result, ("test", confirmed))
+            sent = insert.call_args.kwargs["body"]["status"]
+            self.assertEqual(sent["privacyStatus"], "private")
+            self.assertEqual(sent["publishAt"], target.isoformat())
+        with self.assertRaises(ValueError):
+            upload_to_youtube(api, Path("test.mp4"), "Test", "", [], publish_at="2000-01-01T00:00:00Z")
+        self.assertEqual(insert.call_count, 2)

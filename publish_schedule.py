@@ -1,43 +1,72 @@
-"""Select work from the current IST clock, even when cron events arrive late."""
+"""Keep the next 24 hours of releases queued in YouTube Studio."""
 import os
-from datetime import datetime, time
+import subprocess
+import sys
+from datetime import datetime, time, timedelta, timezone
 
 from automate import IST, load_state, parse_episodes
 
 SHORT_TIMES = (time(7), time(10), time(13), time(14, 15), time(15, 30))
+LEAD = timedelta(minutes=10)
+
+
+def release(item):
+    stamp = item.get("publish_at") or item["uploaded_at"]
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST)
 
 
 def plan(state, episodes, now):
     now = now.astimezone(IST)
-    clock = now.time()
-    if not SHORT_TIMES[0] <= clock < time(18):
-        return "idle", False
-
-    def today(entry):
-        stamp = entry.get("uploaded_at")
-        return bool(entry.get("youtube_id") and stamp and
-                    datetime.fromisoformat(stamp).astimezone(IST).date() == now.date())
-
     shorts = state["shorts"]
-    uploaded = {n for n in episodes if shorts.get(str(n), {}).get("youtube_id")}
-    due = sum(slot <= clock for slot in SHORT_TIMES)
-    mode = "idle"
-    if len(uploaded) < len(episodes) and sum(map(today, shorts.values())) < due:
-        mode = "short"
-    elif clock >= time(16, 45) and not any(map(today, state["compilations"])):
-        compiled = {n for batch in state["compilations"] for n in batch["episodes"]}
-        if len(uploaded - compiled) >= 5:
-            mode = "compilation"
+    if any(item.get("schedule_confirmed") is False
+           for item in [*shorts.values(), *state["compilations"]]):
+        print("::warning::YouTube queue paused. Review unconfirmed release in YouTube Studio.")
+        return "idle", None
+    uploaded = {n: release(shorts[str(n)]) for n in episodes
+                if shorts.get(str(n), {}).get("youtube_id")}
+    compiled = {n for batch in state["compilations"] for n in batch["episodes"]}
+    batch = [n for n in uploaded if n not in compiled][:5]
+    comp_days = {release(c).date() for c in state["compilations"] if c.get("youtube_id")}
+    for day in (now.date(), now.date() + timedelta(days=1)):
+        times = [dt for dt in uploaded.values() if dt.date() == day]
+        if len(uploaded) < len(episodes) and len(times) < len(SHORT_TIMES):
+            for clock in SHORT_TIMES:
+                at = datetime.combine(day, clock, IST)
+                if now + LEAD <= at <= now + timedelta(days=1) and at > max(times, default=now):
+                    return "short", at
+        at = datetime.combine(day, time(16, 45), IST)
+        if (now + LEAD <= at <= now + timedelta(days=1) and day not in comp_days
+                and len(batch) == 5 and all(uploaded[n] < at for n in batch)):
+            return "compilation", at
+    return "idle", None
 
-    reels = state.get("reels", {})
-    reel_due = clock < time(14, 15) and not any(
-        item.get("date") == now.date().isoformat() for item in reels.values())
-    return mode, reel_due
+
+def reel_due(state, now):
+    return time(7) <= now.time() < time(14, 15) and not any(
+        item.get("date") == now.date().isoformat() for item in state.get("reels", {}).values())
+
+
+def fill():
+    episodes = parse_episodes()
+    for _ in range(6):
+        mode, at = plan(load_state(), episodes, datetime.now(IST))
+        if not at:
+            break
+        stamp = at.astimezone(timezone.utc).isoformat()
+        print(f"Queueing {mode} for {at.isoformat()}", flush=True)
+        subprocess.run([sys.executable, "-B", "-u", "automate.py", "--stateless-landscape",
+                        "--skip-landscape" if mode == "short" else "--landscape-only",
+                        "--publish-at", stamp], check=True)
 
 
 if __name__ == "__main__":
-    mode, reel = plan(load_state(), parse_episodes(), datetime.now(IST))
-    print(f"Scheduled work: YouTube={mode}, Reel due={reel}")
-    with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-        print(f"mode={mode}", file=output)
-        print(f"reel={str(reel).lower()}", file=output)
+    if sys.argv[1:] == ["--fill"]:
+        fill()
+    else:
+        state, now = load_state(), datetime.now(IST)
+        mode, at = plan(state, parse_episodes(), now)
+        reel = reel_due(state, now)
+        print(f"YouTube={mode}, release={at}, Reel due={reel}")
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print(f"mode={mode}", file=output)
+            print(f"reel={str(reel).lower()}", file=output)
