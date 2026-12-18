@@ -1,0 +1,44 @@
+name: Daily release backup
+run-name: YouTube queue backup · ${{ inputs.plan }}
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Timer plan (series timers are relative to the original December 18 start)
+        type: choice
+        options: [test, series]
+        default: test
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        date: ${{ fromJSON(inputs.plan == 'series' && '["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"]' || '["test"]') }}
+    name: Queue check · ${{ matrix.date }}
+    runs-on: ubuntu-latest
+    environment: release-timer-${{ matrix.date }}
+    timeout-minutes: 5
+    steps:
+      - name: Check timer date and dispatch guarded queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ matrix.date }}
+          TZ: Asia/Kolkata
+        run: |
+          set -eu
+          date
+          if [[ "$DAY" != test && "$(date +%F)" != "$DAY" ]]; then
+            echo "::error::Timer ran outside its assigned day. Check GitHub environment delays."
+            exit 1
+          fi
+          # Exercise the same dispatch path without authorizing an upload in test mode.
+          dry=false
+          if [[ "$DAY" == test ]]; then dry=true; fi
+          gh workflow run mahabharata-daily.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f queue_due=true -f dry_run="$dry"
