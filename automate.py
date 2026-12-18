@@ -106,7 +106,7 @@ def run_daily(episode: int, landscape: bool = False) -> Path:
 
     mode = "landscape" if landscape else "portrait"
     print(f"[generate] Episode {episode:02d} ({mode}) ...")
-    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={k:v for k,v in os.environ.items() if not k.startswith("YOUTUBE_")})
+    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={k:v for k,v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN") and not k.startswith(("YOUTUBE_", "INSTAGRAM_"))})
     if res.returncode != 0:
         raise RuntimeError(
             f"daily.py failed for episode {episode} ({mode}):\n{res.stdout}\n{res.stderr}"

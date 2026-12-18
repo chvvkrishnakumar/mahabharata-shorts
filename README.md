@@ -39,3 +39,11 @@ Keep both JSON files out of Git. Setting the token enables scheduled uploads. Wi
 ## Upload history
 
 Only automation_state.json is committed by the workflow. This public history includes video IDs. Keep it intact to prevent duplicate uploads. Generated media stays on the temporary macOS runner.
+
+## Scheduled Instagram Reels
+
+Only scheduled main runs with both INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USERNAME configured as repository secrets can post a public Reel. The token must be for Instagram Login with profile and content publishing permissions. Renew it before it expires. Manual runs and dry runs never post to Instagram.
+
+The workflow checks the username and uses the next pending Instagram episode. If YouTube rendered the same portrait during the run, it reuses that file. Otherwise it renders a fresh portrait. Landscape compilations stay on YouTube. Instagram gets its own caption and hashtags.
+
+The reels-transfer prerelease briefly hosts the public MP4 so Meta can fetch it. The workflow tries to delete that asset before publishing. Check for leftover assets if a job is interrupted. Check Instagram before clearing any uncertain pending_reel entry. Upload history in automation_state.json is public. Never commit access tokens.

@@ -45,9 +45,12 @@ jobs:
       - name: Check authorization
         id: gate
         env:
+          HAS_REELS: ${{ github.event_name == 'schedule' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
           HAS_TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON != '' }}
         run: |
-          if [[ "$DRY" == true || "$HAS_TOKEN" == true ]]; then
+          echo "youtube=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
+          echo "reels=$HAS_REELS" >> "$GITHUB_OUTPUT"
+          if [[ "$HAS_REELS" == true || "$DRY" == true || "$HAS_TOKEN" == true ]]; then
             echo 'ready=yes' >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             echo '::notice::Waiting for YouTube authorization. No upload attempted.'
@@ -66,6 +69,7 @@ jobs:
           python-version: "3.11"
 
       - name: Prepare renderer and verify voice download
+        id: prepare
         if: steps.gate.outputs.ready == 'yes'
         env:
           VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
@@ -85,7 +89,7 @@ jobs:
 
       - name: Render episode and process landscape batch
         id: episode
-        if: steps.gate.outputs.ready == 'yes'
+        if: env.DRY == 'true' || steps.gate.outputs.youtube == 'true'
         env:
           YOUTUBE_TOKEN_JSON: ${{ env.DRY != 'true' && secrets.YOUTUBE_TOKEN_JSON || '' }}
           EPISODE: ${{ inputs.episode }}
@@ -99,8 +103,17 @@ jobs:
           if [[ "$DRY" == true ]]; then args+=(--dry-run); fi
           python -B -u automate.py "${args[@]}"
 
-      - name: Save confirmed uploads even if a later compilation fails
-        if: always() && env.DRY != 'true' && (steps.episode.outcome == 'success' || steps.episode.outcome == 'failure')
+      - name: Publish one scheduled Instagram Reel
+        id: reel
+        if: "!cancelled() && steps.prepare.outcome == 'success' && steps.gate.outputs.reels == 'true' && env.DRY != 'true'"
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -u instagram_reels.py
+
+      - name: Save upload progress for both platforms
+        if: always() && env.DRY != 'true' && steps.prepare.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -109,7 +122,7 @@ jobs:
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add -- automation_state.json
             if ! git diff --cached --quiet; then
-              git commit -m "Record confirmed YouTube uploads [skip ci]"
+              git commit -m "Record platform upload progress [skip ci]"
               gh auth setup-git
               git pull --rebase origin main
               git push origin HEAD:main
