@@ -286,6 +286,11 @@ def upload_to_youtube(
         if status:
             print(f"         {int(status.progress() * 100)}%")
 
+    actual = response.get("status", {}).get("privacyStatus", "unknown")
+    requested = status_body["privacyStatus"]
+    print(f"[upload] YouTube reported visibility: {actual}")
+    if actual != requested:
+        print(f"::warning::Requested {requested}, received {actual}. Check YouTube Studio.")
     video_id = response["id"]
     print(f"[upload] Done: https://youtu.be/{video_id}")
     return video_id

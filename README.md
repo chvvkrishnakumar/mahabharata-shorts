@@ -1,6 +1,6 @@
 # Mahabharata Shorts
 
-The Daily Mahabharata workflow is scheduled for 09:00 India time (03:30 UTC). Each run selects the next pending episode in Mahabharata.txt. Scheduled uploads are private. When five Shorts are ready, the runner renders their landscape versions and combines them with timestamps in the YouTube description.
+The Daily Mahabharata workflow is scheduled for 09:00 India time (03:30 UTC). Each run selects the next pending episode in Mahabharata.txt. Scheduled Shorts and landscape compilations request public visibility. Manual runs default to a dry run and allow a visibility override. When five Shorts are ready, the runner renders their landscape versions and combines them with timestamps in the YouTube description.
 
 [Browse the 175 episodes by story and compilation](EPISODES.md)
 

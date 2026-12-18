@@ -24,7 +24,7 @@ on:
       privacy:
         description: YouTube visibility
         type: choice
-        default: private
+        default: public
         options: [private, unlisted, public]
 
 permissions:
@@ -94,7 +94,7 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ env.DRY != 'true' && secrets.YOUTUBE_TOKEN_JSON || '' }}
           EPISODE: ${{ inputs.episode }}
           BATCH: ${{ inputs.batch_size || '5' }}
-          PRIVACY: ${{ inputs.privacy || 'private' }}
+          PRIVACY: ${{ inputs.privacy || 'public' }}
           COMPILE_NOW: ${{ inputs.compile_now || false }}
         run: |
           args=(--stateless-landscape "--batch-size=$BATCH" "--privacy=$PRIVACY")
