@@ -1,0 +1,11 @@
+:root{font:112%/1.65 system-ui,sans-serif;color:#233746;background:#fcf7ed}
+body{max-width:42rem;padding:2rem 6vw 4rem;margin:auto}
+header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.87rem;padding:1em 0;border-block:1px solid #c9b99b}
+header a:first-child{color:#192f40;font:bold 1.3rem Georgia,serif;text-decoration:none}
+main{padding:3rem 0}
+h1,h2{font:normal 2.3rem/1.15 Georgia,serif;color:#142f42;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);margin:.25em 0 .5em}
+h2{font-size:1.6rem;margin:1.6em 0 .5em}
+p{margin:.7rem 0}
+a{color:#883514;text-underline-offset:.2em}
+small{color:#883514;text-transform:uppercase;letter-spacing:.14em;font-weight:bold}
