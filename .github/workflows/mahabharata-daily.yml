@@ -2,7 +2,7 @@ name: Daily Mahabharata
 
 on:
   workflow_call:
-  # Only the initial deployment from the specified base can seed the queue.
+  # One-time December 18 compilation for Episodes 1 through 5 only.
   push:
     branches: [main]
     paths:
@@ -65,11 +65,9 @@ jobs:
           BEFORE: ${{ github.event.before }}
           REEL: ${{ steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" == "76b8873b9d86175250970e4f9bbea578a16933e5" && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" == "921b1573eb716093bc70a088fe1ddf6e825be0f8" && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
             echo "seed=yes" >> "$GITHUB_OUTPUT"
-            if [[ "$MODE" == short || "$MODE" == compilation ]]; then
-              echo "ready=yes" >> "$GITHUB_OUTPUT"
-            fi
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           case "$GITHUB_EVENT_NAME" in
@@ -107,7 +105,7 @@ jobs:
 
       - name: Check outstanding slots against latest main
         id: slots
-        if: github.event_name == 'schedule' || needs.scheduler.outputs.seed == 'yes'
+        if: github.event_name == 'schedule'
         run: python -B publish_schedule.py
 
       - name: Check authorization
@@ -162,7 +160,17 @@ jobs:
           COMPILE_NOW: ${{ inputs.compile_now || false }}
         run: |
           args=(--stateless-landscape "--batch-size=$BATCH" "--privacy=$PRIVACY")
-          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            python - <<'PYTHON'
+          from automate import load_state
+          state = load_state()
+          expected = ["SwHjaq9IDjE", "BoSx6yJFFME", "h1CDfg4te6c", "wKG4HcP5pDk", "OWOTfKg_sA0"]
+          if state["compilations"] or [state["shorts"][str(n)]["youtube_id"] for n in range(1, 6)] != expected:
+              raise SystemExit("Batch changed. Skipping the one-time compilation.")
+          PYTHON
+            exec python -B -u automate.py --stateless-landscape --landscape-only --batch-size=5 --publish-at=2026-12-18T11:15:00Z
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             exec python -B -u publish_schedule.py --fill
           fi
           if [[ -n "$EPISODE" ]]; then args+=("--episode=$EPISODE"); fi
