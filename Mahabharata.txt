@@ -122,11 +122,19 @@ Narrator | river | By the Yamuna, Shantanu met a woman ferrying travelers across
 
 Narrator | satyavati | Her name was Satyavati. He asked for her hand.
 
+Satyavati | satyavati | My father is waiting on the bank. You must speak to him.
+
 Narrator | fisherman | Her father had one question about the wedding.
 
 Fisherman | fisherman+shantanu | Will her son be king after you?
 
 Shantanu | shantanu | I've already given that future to Devavrata.
+
+Fisherman | fisherman | Then what place would my grandson have in your house?
+
+Narrator | river | Shantanu had come to ask for a bride.
+
+Narrator | crown | He could hardly offer his son's crown as a wedding gift.
 
 Narrator | palace | He rode home alone. Even his favorite hunts lost their pleasure.
 
@@ -134,9 +142,11 @@ Narrator | devavrata+shantanu | How could he ask his boy to give up a kingdom?
 
 ## **Episode 8: The Terrible Vow**
 
-Narrator | crown | What could a prince give away after surrendering his crown?
+Devavrata | devavrata+shantanu | Father, I ride beside you every day. You hardly speak to me.
 
-Narrator | devavrata | Devavrata discovered why his father had grown so quiet.
+Narrator | chariot | When the king fell silent again, the prince asked his driver.
+
+Narrator | river | The answer led him back to the bank of the Yamuna.
 
 Narrator | boat | He went straight to Satyavati's father.
 
@@ -144,7 +154,11 @@ Devavrata | devavrata+fisherman | Your daughter's son will rule. You have my wor
 
 Fisherman | fisherman | And when your own sons come to claim it?
 
-Narrator | heart-prince | The prince stood still. Then he gave away his future.
+Fisherman | fisherman | I trust your word, Prince. Can you give me theirs?
+
+Narrator | heart-prince | Devavrata had given away a kingdom in a single breath.
+
+Narrator | river | This time he stood in silence before he answered.
 
 Devavrata | devavrata | I will never marry. I will never have children.
 
@@ -162,17 +176,25 @@ Narrator | shantanu | Then Shantanu heard what his son had promised.
 
 Shantanu | shantanu+bhishma | You gave up every joy I wanted you to have.
 
-Narrator | heart-prince | What could a father possibly give him in return?
+Bhishma | bhishma | You came home alone, Father. I wanted to see you smile again.
+
+Narrator | crown | Shantanu could give him gold, land, even an army.
+
+Narrator | heart-prince | What gift could ever match the future his son had given away?
 
 Shantanu | shantanu | Death will come to you only when you welcome it.
 
 Narrator | sunrise | Bhishma could choose his dying hour.
 
-Narrator | arrows | Years later, he would have to wait for it.
+Narrator | arrows | He could still be wounded. He would still feel every arrow.
+
+Narrator | stars | Only the moment of his last breath was his to choose.
 
 ## **Episode 10: Two Men With One Name**
 
-Narrator | duel | Can two warriors go to war over a name?
+Narrator | palace | In time, Satyavati gave Shantanu two sons.
+
+Narrator | bhishma | Bhishma would live to see both his brothers die.
 
 Narrator | throne | After Shantanu died, Satyavati's son Chitrangada became king.
 
@@ -181,6 +203,10 @@ Narrator | gandharva | A celestial warrior heard his name spoken across the land
 Narrator | chitrangada+gandharva | It was his own name, too.
 
 Gandharva | gandharva | Which of us deserves it? Draw your bow.
+
+Chitrangada | chitrangada | My father gave me that name. Why should I give it up?
+
+Narrator | duel | Each time one warrior challenged the other, he called out his own name.
 
 Narrator | battlefield | For three years the rivals fought. The young king fell.
 
@@ -194,7 +220,11 @@ Narrator | sisters | Why did one bride ask Bhishma to send her away?
 
 Narrator | court | Three princesses of Kashi were about to choose their husbands.
 
-Narrator | chariot | Bhishma carried all three away for his brother.
+Narrator | sisters | They were Amba, Ambika, and Ambalika.
+
+Narrator | throne | Back home, Bhishma had a young king to find a wife for.
+
+Narrator | chariot | Before the sisters could speak, he carried them away for his brother.
 
 Narrator | duel | The kings pursued him. Even King Salva couldn't stop him.
 
@@ -202,13 +232,19 @@ Narrator | amba | In Hastinapura, the eldest sister stepped forward.
 
 Amba | amba+bhishma | I had already chosen Salva. And he chose me.
 
-Narrator | bhishma | Bhishma listened and sent her to Salva with an escort.
+Amba | amba | You won a fight against those kings. Did you ever ask me?
+
+Narrator | court | The wedding plans stopped. Bhishma took her words to the elders.
+
+Narrator | bhishma | He sent her to Salva with an escort.
 
 Narrator | amba | Amba was going to the man she loved. Or so she thought.
 
 ## **Episode 12: The Door Salva Closed**
 
-Narrator | palace | What turned Amba's wedding journey into a lifelong quest?
+Narrator | palace | Amba had imagined a dozen ways to greet him.
+
+Narrator | amba | She never expected to have to defend herself.
 
 Narrator | amba+salva | Amba arrived at Salva's court expecting a welcome.
 
@@ -216,7 +252,11 @@ Salva | salva | Bhishma defeated me. He took you away before everyone.
 
 Amba | amba | I never chose to leave you. I'm here now.
 
-Narrator | throne | Salva wouldn't hear her. His wounded pride decided for them both.
+Amba | amba+salva | When you rode after that chariot, who were you fighting for?
+
+Narrator | throne | Salva would only speak of the men who had seen him lose.
+
+Narrator | amba | He sent her away.
 
 Narrator | forest | Amba left his palace with nowhere to go.
 
@@ -232,9 +272,19 @@ Narrator | forest | Amba found a champion in the warrior sage Parashurama.
 
 Narrator | bhishma | He was the man who taught Bhishma to fight.
 
-Narrator | duel | The teacher demanded that his pupil make Amba his wife.
+Narrator | arrows | Bhishma knew the hands that held that bow.
+
+Narrator | bhishma | They had once shown him where to place his fingers on the string.
+
+Narrator | duel | Now his teacher demanded that he make Amba his wife.
 
 Bhishma | bhishma | I honor you. I cannot break my word.
+
+Narrator | battlefield | Before the fight, Bhishma laid down his weapons.
+
+Narrator | bhishma | He bowed at his teacher's feet and asked for his blessing.
+
+Narrator | arrows | Then he picked up his bow.
 
 Narrator | battlefield | For twenty-three days, teacher and pupil traded blows.
 
@@ -244,13 +294,19 @@ Narrator | amba | Even Bhishma's teacher couldn't give Amba her future back.
 
 ## **Episode 14: Amba's Second Life**
 
-Narrator | forest | How could Amba face Bhishma in another lifetime?
+Narrator | forest | Amba watched both warriors leave the field alive.
+
+Amba | amba | How long must I wait for someone else to fight for me?
 
 Narrator | amba | She laid aside every comfort and prayed to Shiva.
 
 Narrator | stars | At last, she received a promise.
 
 Narrator | arrows | In another birth, she would bring about Bhishma's fall.
+
+Narrator | amba | Amba had asked for justice in this life.
+
+Narrator | stars | To see that promise fulfilled, she would have to remember it in the next.
 
 Narrator | palace | Far away in Panchala, a child was born to King Drupada.
 
@@ -270,7 +326,13 @@ Narrator | court | Years later, a marriage dispute threatened to bring an army t
 
 Narrator | forest | Shikhandi fled into the woods and met a spirit named Sthuna.
 
-Narrator | stars | The spirit offered to exchange their forms for a little while.
+Narrator | forest | The spirit found Shikhandi alone, far from any path.
+
+Narrator | palace | Back at the palace, an entire kingdom feared the coming battle.
+
+Narrator | stars | Sthuna offered to exchange their forms for a little while.
+
+Narrator | forest | Shikhandi promised to return as soon as the danger passed.
 
 Narrator | sunrise | The exchange lasted for the rest of Shikhandi's life.
 
@@ -278,11 +340,15 @@ Narrator | arrows | The warrior returned home. A long road still led to Bhishma.
 
 ## **Episode 16: An Empty Throne**
 
-Narrator | throne | Who could save a dynasty when its last king left no child?
+Narrator | throne | Long before that meeting, another promise had left a throne empty.
+
+Narrator | palace | To understand it, we must go back to the two sisters Amba left behind.
 
 Narrator | ambika+ambalika | Vichitravirya married Amba's sisters, Ambika and Ambalika.
 
 Narrator | vichitravirya | Then illness took the young king.
+
+Narrator | throne | He left no child to take his place.
 
 Narrator | satyavati | His mother turned to the one prince still alive.
 
@@ -290,7 +356,11 @@ Satyavati | satyavati+bhishma | Take the throne. Give this house an heir.
 
 Bhishma | bhishma | Mother, you know the promise that brought you here.
 
-Narrator | crown | The vow that once secured her children's future now barred the way.
+Satyavati | satyavati | My father asked for that promise for the sake of my sons.
+
+Satyavati | satyavati+bhishma | Both my sons are gone. Who does it protect now?
+
+Narrator | crown | Bhishma would keep his word, even if the throne stood empty.
 
 Narrator | satyavati | Satyavati had one other son. Almost nobody knew about him.
 
