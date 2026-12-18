@@ -16,6 +16,7 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from youtube_metadata import short_details, compilation_details
 
 ROOT = Path(__file__).resolve().parent
 PYTHON = ROOT / ".venv" / "bin" / "python"
@@ -260,6 +261,7 @@ def upload_to_youtube(
         print(f"[dry-run] Would upload: {video_path.name}")
         print(f"          Title: {safe_title}")
         print(f"          Privacy: {status_body['privacyStatus']}")
+        print(f"          Tags: {tags}")
         print(f"          Description:\n{description}\n")
         return "DRY_RUN"
 
@@ -347,17 +349,14 @@ def main():
             if youtube is None and not args.dry_run:
                 youtube = get_youtube_client()
             short_yt_title = f"Mahabharata Ep {ep_num:02d}: {ep_title} #Shorts"
-            short_desc = (
-                f"Episode {ep_num}: {ep_title}\n\n"
-                "Stories from the Mahabharata.\n"
-                "#Mahabharata #Shorts #IndianEpic #Storytelling"
-            )
+            short_desc, short_tags = short_details(
+                ep_num, ep_title, BOOK_PATH.read_text(encoding="utf-8-sig"))
             vid = upload_to_youtube(
                 youtube,
                 short_path,
                 title=short_yt_title,
                 description=short_desc,
-                tags=["Mahabharata", "Shorts", "Epic", "Indian Mythology", f"Episode {ep_num}"],
+                tags=short_tags,
                 privacy=args.privacy,
                 category_id=args.category_id,
                 publish_at=args.publish_at,
@@ -434,13 +433,7 @@ def main():
     comp_path = COMPILATIONS_DIR / comp_slug
     comp_path, chapters = compile_landscape(ready_landscape, comp_path)
 
-    chapter_lines = "\n".join(f"{ts} Episode {n}: {t}" for ts, n, t in chapters)
-    comp_title = f"Mahabharata Episodes {start_ep}–{end_ep} | Full Story Compilation"
-    comp_desc = (
-        f"Watch Episodes {start_ep} to {end_ep} of the Mahabharata back to back.\n\n"
-        f"Chapters:\n{chapter_lines}\n\n"
-        "#Mahabharata #FullStory #IndianEpic"
-    )
+    comp_title, comp_desc, comp_tags = compilation_details(chapters)
 
     comp_record = {
         "episodes": [n for n, _, _ in ready_landscape],
@@ -455,7 +448,7 @@ def main():
             comp_path,
             title=comp_title,
             description=comp_desc,
-            tags=["Mahabharata", "Full Story", "Compilation", "Indian Mythology"],
+            tags=comp_tags,
             privacy=args.privacy,
             category_id=args.category_id,
             dry_run=args.dry_run,

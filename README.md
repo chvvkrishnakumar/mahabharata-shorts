@@ -2,12 +2,14 @@
 
 The Daily Mahabharata workflow is scheduled for 09:00 India time (03:30 UTC). Each run selects the next pending episode in Mahabharata.txt. Scheduled uploads are private. When five Shorts are ready, the runner renders their landscape versions and combines them with timestamps in the YouTube description.
 
+[Browse the 175 episodes by story and compilation](EPISODES.md)
+
 ## Add an episode
 
 Append a numbered section to Mahabharata.txt and push it to main. Keep previously uploaded sections in place so the landscape renderer can reuse them. Use the existing episode as a guide for supported speakers and scenes.
 
 ```text
-## **Episode 2: A Promise by the River**
+## **Episode 176: A Promise by the River**
 
 Narrator | river | What could make a king break his promise?
 
