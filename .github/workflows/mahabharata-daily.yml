@@ -99,12 +99,25 @@ jobs:
         run: |
           python -B - <<'PYTHON'
           import daily as d
+          from pathlib import Path
+          samples=[('narrator','Why did a king come home afraid to face his son?'),('shantanu',"I've already given that future to Devavrata."),('devavrata','I will never marry. I will never have children.')]
+          out=Path('voice-check')
+          out.mkdir(exist_ok=True)
+          for speaker,line in samples:
+              sid,speed=d.VOICES[speaker]
+              d.narrate(line,out/(speaker+'.wav'),sid,speed)
           for story in d.episodes().values():
               d.parse(story)
           PYTHON
           printf 'Test\nNarrator | river | A king stood beside the river.\n' > 'Daily Story.txt'
           python -B daily.py
           python -B daily.py --landscape
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-comparison
+          path: voice-check/*.wav
+          retention-days: 1
 
   render:
     needs: scheduler
