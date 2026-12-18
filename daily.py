@@ -27,7 +27,7 @@ ff = get_ffmpeg_exe()
 FPS, RATE = 24, 24000
 SAMPLES = RATE // FPS
 MODEL = ROOT / '.voice/kokoro-int8-multi-lang-v1_0'
-RUNNER = ROOT / '.voice/bin/sherpa-onnx-offline-tts'
+RUNNER = ROOT / '.voice' / ('linux' if sys.platform.startswith('linux') else '') / 'bin/sherpa-onnx-offline-tts'
 
 def narrate(line, path, sid=18, speed=1.07):
     text = line.strip('“”').replace("’","'").replace('…',',')
@@ -162,7 +162,7 @@ def parse(text):
 def layout(line,n):
     words=line.split()
     for size in range(52,31,-2):
-        font=ImageFont.truetype('Georgia Bold.ttf',size)
+        font=ImageFont.truetype(os.getenv('SERIES_SERIF','Georgia Bold.ttf'),size)
         rows=[]
         for word in words:
             if rows and font.getlength(rows[-1]+' '+word)<=590:

@@ -1,6 +1,6 @@
 # Mahabharata Shorts
 
-Every 15 minutes, GitHub Actions checks the next 24 hours of YouTube releases. The macOS job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. Starting at Episode 7, automatic YouTube Shorts combine two consecutive chapters in one video, with one opening and a preview of the next chapter. A lone remaining chapter can publish on its own. Explicit episode selections still render a single chapter. A compilation can release at 4:45 PM IST after five distinct Shorts in the batch, including both chapters of each pair. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. Manual runs retain their existing visibility settings and default to dry runs.
+Every 15 minutes, GitHub Actions checks the next 24 hours of YouTube releases. The Ubuntu job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. Starting at Episode 7, automatic YouTube Shorts combine two consecutive chapters in one video, with one opening and a preview of the next chapter. A lone remaining chapter can publish on its own. Explicit episode selections still render a single chapter. A compilation can release at 4:45 PM IST after five distinct Shorts in the batch, including both chapters of each pair. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. Manual runs retain their existing visibility settings and default to dry runs.
 
 [Browse the 175 episodes by story and compilation](EPISODES.md)
 
@@ -38,7 +38,7 @@ Keep both JSON files out of Git. Setting the token enables scheduled uploads. Wi
 
 ## Upload history
 
-Only automation_state.json is committed by the workflow. This public history includes video IDs. Keep it intact to prevent duplicate uploads. Generated media stays on the temporary macOS runner.
+Only automation_state.json is committed by the workflow. This public history includes video IDs. Keep it intact to prevent duplicate uploads. Generated media stays on the temporary Ubuntu runner.
 
 ## Scheduled Instagram Reels
 

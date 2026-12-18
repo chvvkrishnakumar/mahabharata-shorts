@@ -8,11 +8,17 @@ on:
     paths:
       - .github/workflows/mahabharata-daily.yml
       - .github/workflows/release-clock.yml
+      - .engine/setup-linux.sh
+      - daily.py
       - automate.py
       - publish_schedule.py
       - test_publish_schedule.py
   workflow_dispatch:
     inputs:
+      queue_due:
+        description: Fill outstanding YouTube slots only (uncheck dry_run to upload privately)
+        type: boolean
+        default: false
       dry_run:
         description: Render without uploading or saving state
         type: boolean
@@ -57,7 +63,7 @@ jobs:
         id: slots
         if: github.event_name != 'workflow_dispatch'
         run: python3 -B publish_schedule.py
-      - name: Decide whether to start macOS
+      - name: Decide whether to render
         id: gate
         env:
           MODE: ${{ steps.slots.outputs.mode }}
@@ -74,6 +80,32 @@ jobs:
             push) echo 'Validation only. Publishing disabled.' ;;
           esac
 
+  verify-linux:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install verified speech engine
+        env:
+          VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
+        run: bash .engine/setup-linux.sh
+      - name: Check every script and render a sample in both formats
+        run: |
+          python -B - <<'PYTHON'
+          import daily as d
+          for story in d.episodes().values():
+              d.parse(story)
+          PYTHON
+          printf 'Test\nNarrator | river | A king stood beside the river.\n' > 'Daily Story.txt'
+          python -B daily.py
+          python -B daily.py --landscape
+
   render:
     needs: scheduler
     if: github.event_name != 'push' && needs.scheduler.outputs.ready == 'yes'
@@ -83,8 +115,8 @@ jobs:
       group: mahabharata-uploads
       cancel-in-progress: false
     # Recheck main after acquiring the upload lock in case another run finished.
-    runs-on: macos-latest
-    timeout-minutes: 50
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
     env:
       DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
@@ -98,13 +130,13 @@ jobs:
 
       - name: Check outstanding slots against latest main
         id: slots
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.queue_due
         run: python -B publish_schedule.py
 
       - name: Check authorization
         id: gate
         env:
-          HAS_REELS: ${{ steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
+          HAS_REELS: ${{ github.event_name == 'schedule' && steps.slots.outputs.reel == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USERNAME != '' }}
           HAS_TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON != '' }}
           MODE: ${{ steps.slots.outputs.mode }}
         run: |
@@ -127,19 +159,9 @@ jobs:
         if: steps.gate.outputs.ready == 'yes'
         env:
           VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
-          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          test "$(uname -m)" = arm64
-          brew list cairo >/dev/null 2>&1 || brew install cairo
-          python -m pip install -r .engine/requirements.txt imageio-ffmpeg
+          bash .engine/setup-linux.sh
           if [[ "$DRY" != true ]]; then python -m pip install -r requirements-youtube.txt; fi
-          touch 'Daily Story.txt'
-          cd "$RUNNER_TEMP"
-          curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$VOICE_MODEL_URL" -o voice.tar.gz
-          echo '68cae573629a1fdd1bb4ba7afcda814504463be181beacec4b4f648f81c35b40  voice.tar.gz' | shasum -a 256 -c -
-          mkdir -p "$GITHUB_WORKSPACE/.voice"
-          tar -xzf voice.tar.gz -C "$GITHUB_WORKSPACE/.voice"
-          chmod +x "$GITHUB_WORKSPACE/.voice/bin/sherpa-onnx-offline-tts"
 
       - name: Render episode and process landscape batch
         id: episode
@@ -147,13 +169,18 @@ jobs:
         env:
           YOUTUBE_TOKEN_JSON: ${{ env.DRY != 'true' && secrets.YOUTUBE_TOKEN_JSON || '' }}
           MODE: ${{ steps.slots.outputs.mode }}
+          QUEUE_DUE: ${{ inputs.queue_due }}
           EPISODE: ${{ inputs.episode }}
           BATCH: ${{ inputs.batch_size || '5' }}
           PRIVACY: ${{ inputs.privacy || 'public' }}
           COMPILE_NOW: ${{ inputs.compile_now || false }}
         run: |
           args=(--stateless-landscape "--batch-size=$BATCH" "--privacy=$PRIVACY")
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$QUEUE_DUE" == true && "$DRY" == true ]]; then
+            echo 'Preview only. See the slot check above.'
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$QUEUE_DUE" == true ]]; then
             exec python -B -u publish_schedule.py --fill
           fi
           if [[ -n "$EPISODE" ]]; then args+=("--episode=$EPISODE"); fi

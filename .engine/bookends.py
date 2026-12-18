@@ -1,4 +1,5 @@
 """Series title overlay, end preview and two soft original bell notes."""
+import os
 from functools import lru_cache
 from math import pi, sin, exp
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +10,7 @@ GOLD='#ffd480'
 
 @lru_cache(None)
 def font(size,serif=False):
-    return ImageFont.truetype('Georgia Bold.ttf' if serif else 'Arial Bold.ttf',size)
+    return ImageFont.truetype(os.getenv('SERIES_SERIF','Georgia Bold.ttf') if serif else os.getenv('SERIES_SANS','Arial Bold.ttf'),size)
 
 def title(draw,text,y,size):
     while size>22 and font(size,True).getlength(text)>610:
