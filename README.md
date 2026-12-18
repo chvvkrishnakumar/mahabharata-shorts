@@ -1,0 +1,39 @@
+# Mahabharata Shorts
+
+The Daily Mahabharata workflow is scheduled for 09:00 India time (03:30 UTC). Each run selects the next pending episode in Mahabharata.txt. Scheduled uploads are private. When five Shorts are ready, the runner renders their landscape versions and combines them with timestamps in the YouTube description.
+
+## Add an episode
+
+Append a numbered section to Mahabharata.txt and push it to main. Keep previously uploaded sections in place so the landscape renderer can reuse them. Use the existing episode as a guide for supported speakers and scenes.
+
+```text
+## **Episode 2: A Promise by the River**
+
+Narrator | river | What could make a king break his promise?
+
+Shantanu | shantanu+ganga | Tell me why.
+```
+
+Use a unique episode number, one spoken line per row and a blank line between rows. The workflow reads supplied stories. It does not write new episodes.
+
+## Test a render
+
+Open Actions → Daily Mahabharata → Run workflow on main. Leave dry_run checked. Select compile_now to try a landscape compilation before five Shorts are available. Check the logs for the filenames and chapter times. A dry run skips YouTube and leaves the upload history unchanged.
+
+## Connect a channel
+
+1. Enable YouTube Data API v3 in Google Cloud. Configure Google Auth Platform and add the channel owner as a test user if the app is in testing.
+2. Create a Desktop app OAuth client. Save the download privately as client_secret.json in this folder.
+3. In a local Python virtual environment run the following commands and select the intended Google account and YouTube channel.
+
+```sh
+python -m pip install -r requirements-youtube.txt
+python automate.py --auth-only
+gh secret set YOUTUBE_TOKEN_JSON < token.json
+```
+
+Keep both JSON files out of Git. Setting the token enables scheduled uploads. Without it, scheduled runs skip rendering. VOICE_MODEL_URL points to the voice archive on the voice-v1 release. The workflow verifies its SHA-256 digest before extraction.
+
+## Upload history
+
+Only automation_state.json is committed by the workflow. This public history includes video IDs. Keep it intact to prevent duplicate uploads. Generated media stays on the temporary macOS runner.

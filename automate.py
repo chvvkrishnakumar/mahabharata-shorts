@@ -230,7 +230,7 @@ def get_youtube_client():
                     "and save them as client_secret.json in this folder."
                 )
             flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_SECRET_PATH), SCOPES)
-            creds = flow.run_local_server(host="127.0.0.1", port=0, authorization_prompt_message="Complete authorization in your browser.", access_type="offline", prompt="consent")
+            creds = flow.run_local_server(host="127.0.0.1", port=0, authorization_prompt_message="Complete authorization in your browser.", access_type="offline", prompt="select_account consent")
             store_credentials(creds)
 
     return build("youtube", "v3", credentials=creds)
