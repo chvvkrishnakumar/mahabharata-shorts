@@ -55,7 +55,7 @@ def caption(n, title):
     desc, _ = short_details(n, title, BOOK_PATH.read_text(encoding="utf-8-sig"))
     hook = desc.split("\n\n")[0]
     tags = desc.splitlines()[-1].replace("#Shorts", "#MahabharataStories")
-    return f"{hook}\n\nEpisode {n} · {title}\nMahabharata in English\n\n{tags}"
+    return f"{hook}\n\nEpisode {n} · {title}\nMahabharata in English\nWatch on YouTube · youtube.com/@playeruknown007\n\n{tags}"
 
 
 def portrait(n):
