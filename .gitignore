@@ -1,0 +1,19 @@
+.venv/
+output/
+__pycache__/
+.voice/
+.DS_Store
+.github/modernize/
+client_secret*.json
+*token*.json
+credentials*.json
+.env*
+*.mp4
+*.wav
+*.pem
+*.key
+*.zip
+*.tar.gz
+.render-*/
+.auth-venv/
+Daily Story.txt
