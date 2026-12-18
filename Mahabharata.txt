@@ -378,6 +378,12 @@ Vyasa | vyasa+satyavati | Mother, think of me whenever you need me.
 
 Narrator | palace | Now the throne stood empty. Satyavati remembered his words.
 
+Narrator | river | The last time she had needed him, he was a boy on a riverbank.
+
+Narrator | palace | Now she was a queen with a palace full of people.
+
+Narrator | satyavati | Yet only that boy could answer her.
+
 Narrator | satyavati+vyasa | She called. He came.
 
 Narrator | throne | The storyteller himself had come to save the family in his tale.
@@ -394,6 +400,12 @@ Narrator | dhritarashtra | Her son Dhritarashtra was born blind.
 
 Narrator | ambalika | Ambalika turned pale. Her boy was called Pandu, the pale one.
 
+Narrator | palace | For the next visit, a woman who served the queen went in her place.
+
+Narrator | stars | She knew exactly whom she would meet.
+
+Narrator | palace | She made him welcome and offered him a seat.
+
 Narrator | attendant | An attendant met the sage with quiet kindness.
 
 Narrator | vidura | Her son Vidura grew famous for his wisdom.
@@ -409,6 +421,12 @@ Narrator | forest | Thieves hid stolen goods at the hermitage of the sage Mandav
 Narrator | court | The king's men wrongly punished the silent sage along with them.
 
 Narrator | stars | Mandavya survived and demanded an explanation from Dharma.
+
+Narrator | forest | For years he had kept a vow of silence.
+
+Narrator | forest | Now he had a question even the lord of justice had to answer.
+
+Narrator | stars | What could he possibly have done to deserve this?
 
 Narrator | lotus | As a little boy, he had once hurt an insect.
 
@@ -428,6 +446,12 @@ Narrator | pandu | Pandu could lead an army and command a bow.
 
 Narrator | vidura | And Vidura could see the flaw in almost any argument.
 
+Narrator | court | Imagine the three brothers at a single council table.
+
+Narrator | crown | Each had something a kingdom needed.
+
+Narrator | throne | Yet there was only one seat at the head of that table.
+
 Narrator | court | The elders ruled out Dhritarashtra because he was blind.
 
 Narrator | throne | They denied Vidura the throne because his mother was an attendant.
@@ -446,6 +470,12 @@ Narrator | palace | She asked about the prince she was traveling so far to marry
 
 Narrator | dhritarashtra | He had never seen the light of day.
 
+Narrator | river | She had seen the roads and rivers on the way to her new home.
+
+Narrator | palace | Soon she would know the palace by its sounds.
+
+Narrator | heart | A footstep would tell her who had entered a room.
+
 Narrator | blindfold | Gandhari took a strip of cloth and folded it over her eyes.
 
 Gandhari | gandhari | I will share the world my husband knows.
@@ -459,6 +489,12 @@ Narrator | court | In a palace full of witnesses, she would see with her judgmen
 Narrator | kunti | Why did the girl called Pritha grow up with another name?
 
 Narrator | palace | Her father had promised his first child to a cousin without children.
+
+Narrator | palace | The promise was made before the little girl could speak.
+
+Narrator | heart | For the adults it was a debt of honor.
+
+Narrator | palace | For Pritha it meant learning to call another man her father.
 
 Narrator | boat | Pritha left her father's household and became Kuntibhoja's daughter.
 
@@ -480,6 +516,12 @@ Narrator | forest | Pleased with her patience, he taught her a sacred invocation
 
 Narrator | stars | She could call upon a god and receive a child.
 
+Narrator | stars | The sage left. The words stayed with her.
+
+Narrator | sunrise | Each morning she watched the same light reach her window.
+
+Narrator | kunti | One morning curiosity got the better of her.
+
 Kunti | kunti | Would the sun himself really hear me?
 
 Narrator | sunrise | She whispered the words. Light filled the room.
@@ -493,6 +535,12 @@ Narrator | kunti | The prayer had worked. Now who could she tell?
 Narrator | river | Who found the child Kunti couldn't keep?
 
 Narrator | kunti | Unmarried and afraid, Kunti lined a basket and sealed it carefully.
+
+Narrator | river | She checked the seams with her fingers.
+
+Narrator | kunti | A drop of water inside could mean the end of his journey.
+
+Narrator | river | Only when she was sure it would float did she let go.
 
 Kunti | river | May the waters carry you to someone who will love you.
 
@@ -514,6 +562,12 @@ Narrator | pandu+kunti | Pandu married Kunti, and later Madri, princess of Madra
 
 Narrator | chariot | After his victories, he took both queens into the hills.
 
+Narrator | forest | A king could leave his court behind and still take his bow.
+
+Narrator | forest | In the quiet of the hills, Pandu caught a movement among the trees.
+
+Narrator | arrows | He took aim.
+
 Narrator | arrows | One day, he shot a deer beside its mate.
 
 Narrator | forest | A human voice cried out. The deer was a sage in disguise.
@@ -532,6 +586,12 @@ Narrator | pandu | He watched the other fathers in the hermitage with growing so
 
 Narrator | kunti+pandu | Kunti took him aside and told him about the sage's gift.
 
+Narrator | heart | She had carried that secret since she was a girl.
+
+Narrator | kunti | She could give Pandu a choice that no king could offer him.
+
+Narrator | stars | What quality would he wish for in a child?
+
 Kunti | kunti | Tell me whom to call.
 
 Pandu | pandu | Let our first son know what is right, even when it's hard.
@@ -547,6 +607,12 @@ Narrator | stars | Which two rivals were born on the very same day?
 Narrator | kunti | In the mountains, Kunti called on the wind for a powerful son.
 
 Narrator | bhima | She named him Bhima. Even as a baby he could shatter stone.
+
+Narrator | lake | Once, Kunti lost her grip on the little boy.
+
+Narrator | bhima | He fell against a rock. She rushed to pick him up.
+
+Narrator | lake | The baby was fine. The rock had split.
 
 Narrator | palace | In Hastinapura, Gandhari's long wait was ending.
 
@@ -566,6 +632,12 @@ Narrator | stars | Jackals answered the baby's cry. Birds shrieked over the pala
 
 Narrator | vidura | Vidura heard danger in those sounds.
 
+Narrator | crown | All his life, the king had known what it meant to be passed over.
+
+Narrator | throne | Now his eldest son lay before him.
+
+Narrator | heart | Vidura was asking him to give up far more than a crown.
+
 Vidura | vidura+dhritarashtra | Let this child go, or our whole family may perish.
 
 Narrator | dhritarashtra | Dhritarashtra held his first son closer.
@@ -581,6 +653,12 @@ Narrator | gandhari | Was every child born from Gandhari's jars a boy?
 Narrator | vyasa | The sage had promised a hundred sons. Gandhari wanted something more.
 
 Gandhari | gandhari | If I could hold a daughter, too!
+
+Narrator | palace | She could already picture the boys growing up together.
+
+Narrator | heart | But there was another voice she longed to hear among them.
+
+Narrator | lotus | Was there room for one more child?
 
 Narrator | lotus | After a hundred portions, a little remained. Vyasa prepared another jar.
 
@@ -602,6 +680,12 @@ Narrator | arjuna | Then Kunti called on Indra. Arjuna was born.
 
 Narrator | madri+kunti | Madri asked Kunti for one chance to use the invocation.
 
+Narrator | madri | Kunti had spoken the words three times for three sons.
+
+Narrator | stars | Madri would have just one turn.
+
+Narrator | madri | She thought carefully about whom she could call with a single prayer.
+
 Madri | madri | I call upon the twin healers of heaven.
 
 Narrator | nakula+sahadeva | One prayer brought two boys, Nakula and Sahadeva.
@@ -622,6 +706,12 @@ Narrator | madri+kunti | Madri entrusted her twins to Kunti before joining Pandu
 
 Madri | madri | I know you'll love them as you love your own.
 
+Narrator | forest | Until that morning the boys had run between two mothers.
+
+Narrator | heart | Now the youngest two had lost the voice that called them home.
+
+Narrator | kunti | Kunti opened her arms.
+
 Narrator | kunti | Kunti gathered all five children around her.
 
 Narrator | palace | When they reached Hastinapura, she called every one of them her son.
@@ -635,6 +725,12 @@ Narrator | bhima | Bhima loved a race. He loved winning even more.
 Narrator | forest | When his cousins climbed a tree, he shook them out like fruit.
 
 Narrator | duryodhana | Everyone laughed. Duryodhana picked himself up from the dirt.
+
+Narrator | forest | For Bhima, the game ended when the boys got up.
+
+Narrator | heart | For his cousin, it went on long after the laughter stopped.
+
+Narrator | crown | He imagined those same boys as men in the royal court.
 
 Narrator | throne | He already feared the eldest Pandava might inherit the crown.
 
@@ -654,6 +750,12 @@ Narrator | bhima | When Bhima fell asleep, his cousins bound him with vines.
 
 Narrator | river | They rolled him into the Ganga. He sank into the realm of serpents.
 
+Narrator | river | The vines held his arms tight against his sides.
+
+Narrator | stars | Even under the water he could feel the burning in his limbs.
+
+Narrator | bhima | Then his eyes opened.
+
 Narrator | stars | The serpents struck. Their venom countered the poison in his body.
 
 Bhima | bhima | Who tied these knots?
@@ -667,6 +769,12 @@ Narrator | sunrise | The bites meant to kill an intruder had woken a warrior.
 Narrator | kunti | What did Bhima bring back after eight days underwater?
 
 Narrator | palace | At home, Kunti kept looking for one more boy at the door.
+
+Narrator | palace | She had counted four faces when the boys came back.
+
+Narrator | kunti | Had he run ahead of them? Had anyone seen him leave?
+
+Narrator | heart | Each brother thought he had gone home with another.
 
 Narrator | river | Below the river, a serpent elder recognized a distant relative.
 
@@ -685,6 +793,12 @@ Narrator | duryodhana | Duryodhana had sent away a strong boy. He got back a gia
 Narrator | forest | How did a stranger win a job with a handful of grass?
 
 Narrator | brothers | The princes had lost their ball down a deep well.
+
+Narrator | lake | They could see it floating far below them.
+
+Narrator | arrows | An arrow could reach it easily enough.
+
+Narrator | lake | But how could they bring it back up?
 
 Narrator | drona | A thin stranger peered over the edge and laughed.
 
@@ -706,6 +820,12 @@ Narrator | forest | His little son once begged for milk. Drona couldn't afford i
 
 Narrator | ashwatthama | Other boys gave him flour and water and laughed as he drank.
 
+Narrator | heart | The little boy ran about delighted. He thought he knew how milk tasted.
+
+Narrator | palace | His father heard the other children laughing.
+
+Narrator | heart | Drona remembered a promise made when he too was a boy.
+
 Narrator | drona | Drona sought help from Drupada, his old school friend.
 
 Narrator | throne | Drupada was king now. He said friendship required equals.
@@ -726,6 +846,12 @@ Narrator | ashwatthama | His own son received a wide one. He could fill it much 
 
 Narrator | drona+ashwatthama | While the others were away, father and son had extra time for lessons.
 
+Narrator | river | The river was the same distance from the school for everyone.
+
+Narrator | arjuna | Arjuna watched the water trickle through the neck of his pot.
+
+Narrator | river | Every drop was costing him a lesson.
+
 Narrator | arjuna | Arjuna noticed the difference and found his own answer.
 
 Narrator | arrows | He summoned water with a celestial weapon and filled his pot at once.
@@ -739,6 +865,12 @@ Narrator | arjuna | What did Arjuna learn when the lamp went out at dinner?
 Narrator | stars | A gust of wind blew through the dining hall.
 
 Narrator | arjuna | His hand kept finding his mouth in the dark.
+
+Narrator | palace | He stopped with his hand halfway to his mouth.
+
+Narrator | arjuna | He had made that movement thousands of times.
+
+Narrator | stars | His eyes had never needed to guide it.
 
 Arjuna | arjuna | If my fingers can learn this, why can't they learn the bow?
 
@@ -762,6 +894,12 @@ Yudhishthira | yudhishthira | The bird, the branches, my brothers, and you.
 
 Narrator | drona | Drona told him to lower his bow. Others gave the same answer.
 
+Narrator | arrows | One by one the finest young archers in the kingdom stepped aside.
+
+Narrator | lake | The bird still sat on its branch.
+
+Narrator | arjuna | A single arrow had yet to leave a bow.
+
 Narrator | arjuna | Then Arjuna took his place.
 
 Arjuna | arjuna | Only the bird's head, teacher.
@@ -778,6 +916,12 @@ Narrator | drona | Drona refused him a place among the royal pupils.
 
 Narrator | ekalavya | The boy went home and shaped a teacher out of clay.
 
+Narrator | forest | The clay figure could never tell him when his elbow dropped.
+
+Narrator | arrows | He had to read each mistake in the flight of the arrow.
+
+Narrator | forest | Then he drew the string again.
+
 Ekalavya | ekalavya | Every morning, I'll bow to you. Then I'll practice.
 
 Narrator | arrows | One day, a barking dog startled him. Seven arrows silenced it.
@@ -793,6 +937,12 @@ Narrator | arjuna | What did Drona's promise to Arjuna cost another boy?
 Narrator | arjuna+ekalavya | Arjuna met the forest archer and asked who taught him.
 
 Ekalavya | ekalavya | Drona. I am his pupil.
+
+Narrator | forest | He pointed to the figure beneath the trees.
+
+Narrator | arjuna | Arjuna knew that face as well as he knew his own.
+
+Narrator | arrows | Had his teacher been giving secret lessons in the forest?
 
 Narrator | drona+arjuna | Arjuna reminded his teacher of the promise that he'd have no equal.
 
@@ -814,6 +964,12 @@ Narrator | forest | Karna traveled to the mountains to study under Parashurama.
 
 Narrator | karna | He introduced himself as a Brahmin descended from the sage Bhrigu.
 
+Narrator | forest | It was the first test of his new life.
+
+Narrator | karna | That answer would open the door to every lesson he wanted.
+
+Narrator | stars | One day his own body would give him away.
+
 Narrator | arrows | His new teacher accepted him. Karna proved a tireless student.
 
 Narrator | stars | Two things happened during his training that would cost him dearly.
@@ -827,6 +983,12 @@ Narrator | wheel | Why would the earth one day seize Karna's chariot wheel?
 Narrator | forest | During his years of training, Karna accidentally killed a Brahmin's cow.
 
 Narrator | karna | He went to the owner, confessed, and offered to replace what he'd taken.
+
+Narrator | arrows | He knew the price of a fine animal.
+
+Narrator | heart | He had no idea how to measure what this particular cow meant to her owner.
+
+Narrator | forest | He kept raising his offer.
 
 Narrator | court | No number of cattle could satisfy the grieving man.
 
@@ -843,6 +1005,12 @@ Narrator | karna | How could a student's devotion cost him his greatest lesson?
 Narrator | forest | While Parashurama slept, a burrowing insect pierced Karna's thigh.
 
 Narrator | stars | Karna held perfectly still. He wouldn't wake his teacher.
+
+Narrator | lake | He could have brushed the insect away with one hand.
+
+Narrator | karna | But even that small movement might disturb the head resting on his lap.
+
+Narrator | forest | He waited for the pain to pass.
 
 Narrator | river | Warm blood touched the sage's face. He opened his eyes.
 
@@ -864,6 +1032,12 @@ Narrator | arrows | A thunderous slap of arms sounded at the gate.
 
 Narrator | karna | In walked a stranger wearing golden armor and earrings.
 
+Narrator | crown | From her seat above the crowd, Kunti saw the flash of gold.
+
+Narrator | kunti | She had last seen those earrings beside a river.
+
+Narrator | arrows | Now the boy wearing them faced Arjuna.
+
 Karna | karna+arjuna | Anything you've done here, I can do, too.
 
 Narrator | duel | One by one, he repeated Arjuna's feats.
@@ -879,6 +1053,12 @@ Narrator | crown | How long does it take to make a king?
 Narrator | court | Before Karna could duel Arjuna, the elders asked his lineage.
 
 Narrator | karna | Karna lowered his head. How could he name a royal father?
+
+Narrator | battlefield | A moment earlier, every eye had followed the bow in his hands.
+
+Narrator | karna | Now the crowd wanted to know where he had been born.
+
+Narrator | crown | One prince saw a way to change the question.
 
 Narrator | duryodhana | Duryodhana stood up before the crowd could turn away.
 
@@ -900,6 +1080,12 @@ Narrator | court | After Karna's coronation, an old charioteer hurried into the 
 
 Narrator | crown | Adhiratha saw his boy wearing a crown, still wet from the ceremony.
 
+Narrator | crown | The water on that crown was a sign of royal power.
+
+Narrator | karna | But as the old man came closer, the new king stepped down.
+
+Narrator | heart | The crowd watched to see how he would greet him.
+
 Narrator | karna | Karna bent to touch his father's feet. Adhiratha wrapped him in his arms.
 
 Narrator | bhima | Bhima mocked the idea that a charioteer's son could rule a kingdom.
@@ -915,6 +1101,12 @@ Narrator | throne | How did Drona force a king to call him friend again?
 Narrator | drona | The princes had finished their lessons. Their teacher named his fee.
 
 Drona | drona | Bring me Drupada, king of Panchala.
+
+Narrator | court | The boys had expected a gift of gold or cattle to settle their debt.
+
+Narrator | chariot | Instead, their last lesson would take them to war.
+
+Narrator | arrows | Their teacher wanted a king brought back alive.
 
 Narrator | battlefield | Duryodhana charged first. Drupada drove him back.
 
@@ -934,6 +1126,12 @@ Narrator | crown | Yudhishthira had been named heir. The city loved him.
 
 Narrator | duryodhana | Duryodhana heard people asking when the prince would be king.
 
+Narrator | palace | The talk came from the streets outside the palace.
+
+Narrator | crown | Each word of praise for his cousin sounded like a door closing.
+
+Narrator | throne | He took his fears to the one man who could send the brothers away.
+
 Duryodhana | duryodhana+dhritarashtra | Father, send them to the festival at Varanavata.
 
 Narrator | dhritarashtra | Dhritarashtra agreed. A new house would be waiting there.
@@ -952,6 +1150,12 @@ Vidura | vidura+yudhishthira | A weapon needn't be made of iron to kill.
 
 Narrator | forest | He spoke of a creature that survives a forest fire underground.
 
+Narrator | forest | Anyone listening might have heard a story about a little mouse.
+
+Narrator | heart | His nephew heard instructions for keeping six people alive.
+
+Narrator | stars | He answered just as carefully.
+
 Yudhishthira | yudhishthira | I understand, uncle.
 
 Narrator | palace | At the new house, Yudhishthira caught the smell of fat and resin.
@@ -967,6 +1171,12 @@ Narrator | stars | How did six people vanish while a whole town watched?
 Narrator | palace | For months, the brothers slept above a secret tunnel.
 
 Narrator | kunti | One night, a feast filled the house. Six guests stayed behind.
+
+Narrator | palace | The last lamps of the feast were burning low.
+
+Narrator | stars | Now a mother and her five sons lay asleep inside.
+
+Narrator | heart | There were two families of six under that roof.
 
 Narrator | bhima | Bhima set the house ablaze before their enemy could strike.
 
@@ -986,6 +1196,12 @@ Narrator | bhima | Bhima stood guard while his family slept under a banyan tree.
 
 Narrator | stars | A forest demon sent his sister Hidimbi to fetch them for his meal.
 
+Narrator | forest | The smell of strangers had drawn her through the trees.
+
+Narrator | bhima | One young man alone was awake.
+
+Narrator | forest | He stood between her and the sleeping family.
+
 Narrator | lotus | She saw Bhima, fell in love, and told him to run.
 
 Bhima | bhima | Look at them. Would you wake them after the night they've had?
@@ -1001,6 +1217,12 @@ Narrator | stars | Who promised to come running whenever the Pandavas thought of
 Narrator | kunti | Kunti listened as Hidimbi asked to marry Bhima.
 
 Narrator | yudhishthira | The family agreed. Bhima would return to them each evening.
+
+Narrator | lake | Each day gave him two homes.
+
+Narrator | forest | In one he was a son and a brother.
+
+Narrator | stars | In the other he was about to become a father.
 
 Narrator | forest | In the hills, the couple had a son with a head like a round pot.
 
@@ -1020,6 +1242,12 @@ Narrator | stars | One night, Kunti heard their host's family arguing over who s
 
 Narrator | forest | A monster called Baka demanded a cart of food and its driver.
 
+Narrator | heart | If the father went, who would care for the children?
+
+Narrator | palace | If their mother went, how would they bear it?
+
+Narrator | kunti | Kunti listened until she could bear no more.
+
 Kunti | kunti+bhima | My son will take the cart tomorrow.
 
 Narrator | yudhishthira | Yudhishthira was horrified. Kunti knew exactly whom she'd sent.
@@ -1035,6 +1263,12 @@ Narrator | stars | What did a king receive when he asked for revenge?
 Narrator | throne | Drupada still remembered the humiliation of losing half his kingdom.
 
 Narrator | court | He summoned priests to perform a sacrifice for a son.
+
+Narrator | stars | Years ago he had turned away a poor friend at his door.
+
+Narrator | crown | Now he asked the fire for someone who could defeat that friend.
+
+Narrator | arrows | The answer came ready for battle.
 
 Narrator | battlefield | Out of the flames stepped an armed warrior, Dhrishtadyumna.
 
@@ -1054,6 +1288,12 @@ Narrator | court | In Panchala, a target hung above a spinning device.
 
 Narrator | draupadi | Five arrows had to pass through its opening and strike the mark.
 
+Narrator | arrows | An archer had to watch two things at once.
+
+Narrator | stars | The opening kept moving. The target waited beyond it.
+
+Narrator | arrows | A perfect shot at the wrong moment would still miss.
+
 Narrator | crown | One after another, royal suitors stepped back defeated.
 
 Narrator | arjuna | Then a young man in a student's robes stood up.
@@ -1071,6 +1311,12 @@ Narrator | kunti | How did a greeting at the door change Draupadi's marriage?
 Narrator | arjuna | Outside a potter's house, the brothers called out to their mother.
 
 Arjuna | arjuna+bhima | Come and see what we've brought home!
+
+Narrator | palace | Their mother was inside, busy with the work of the day.
+
+Narrator | kunti | She had heard that excited call so many times before.
+
+Narrator | heart | She answered without turning around.
 
 Kunti | kunti | Whatever it is, share it equally.
 
@@ -1094,6 +1340,12 @@ Narrator | throne | Duryodhana would keep the old capital.
 
 Narrator | forest | The Pandavas received Khandavaprastha, land that needed rebuilding.
 
+Narrator | throne | One family had inherited streets, gates and a royal court.
+
+Narrator | sunrise | The other would have to decide where the first street should go.
+
+Narrator | palace | For once, the brothers could build without asking their cousins.
+
 Narrator | krishna+yudhishthira | Krishna stood beside Yudhishthira as they planned their city.
 
 Narrator | palace | Wells, gardens and broad streets rose behind its walls.
@@ -1112,6 +1364,12 @@ Narrator | arrows | Then thieves drove off a man's cattle. He begged Arjuna for 
 
 Narrator | yudhishthira+draupadi | Arjuna's weapons were in the room with Yudhishthira and Draupadi.
 
+Narrator | palace | On one side of the door stood a man asking for protection.
+
+Narrator | arjuna | On the other lay the bow Arjuna needed to help him.
+
+Narrator | heart | Either way, someone would have to pay for his choice.
+
 Narrator | chariot | He went in, took his bow, and brought the cattle back.
 
 Yudhishthira | yudhishthira+arjuna | You did your duty. Stay.
@@ -1125,6 +1383,12 @@ Narrator | river | Who pulled Arjuna beneath the Ganga during his exile?
 Narrator | arjuna | He'd gone into the water to bathe when a stranger caught his hand.
 
 Narrator | lake | Below the surface lived Ulupi, a serpent princess.
+
+Narrator | river | The current had carried him far from the riverbank.
+
+Narrator | arjuna | He had left home to keep a promise to his brothers.
+
+Narrator | stars | He could hardly have imagined where that promise would take him.
 
 Narrator | lotus | She told him why she'd brought him there and asked him to stay.
 
@@ -1144,6 +1408,12 @@ Narrator | throne | Her father had only one child. She was heir to his line.
 
 Narrator | court | Any son she bore would have to stay and carry on that family.
 
+Narrator | crown | The king had raised his daughter to carry the family name.
+
+Narrator | heart | A marriage could take her husband far away.
+
+Narrator | palace | It could never take the next ruler away from this land.
+
 Narrator | arjuna | Arjuna agreed. He lived there for three years.
 
 Narrator | crown | Their little boy, Babruvahana, would grow up to rule Manipur.
@@ -1157,6 +1427,12 @@ Narrator | chariot | Why did Krishna help Arjuna ride away with his own sister?
 Narrator | arjuna | Near the end of his travels, Arjuna reached the western coast.
 
 Narrator | subhadra | There, at a festival, he saw Subhadra.
+
+Narrator | stars | The festival was filled with music and conversation.
+
+Narrator | arjuna | Arjuna had gone quiet in the middle of it all.
+
+Narrator | heart | Krishna followed the direction of his friend's gaze.
 
 Krishna | krishna+arjuna | My friend, you've hardly heard a word I've said.
 
@@ -1178,6 +1454,12 @@ Narrator | stars | He was Agni, god of fire. He wanted to consume the Khandava f
 
 Narrator | arjuna | To hold back Indra's rain, Arjuna needed a stronger bow.
 
+Narrator | arrows | A bow could stop a warrior. How could it stop a storm?
+
+Narrator | arjuna | He would have to shoot fast enough to build a roof of arrows.
+
+Narrator | stars | And he could never afford to run out.
+
 Narrator | arrows | Varuna supplied Gandiva and two quivers that never ran empty.
 
 Narrator | battlefield | Arjuna roofed the sky with arrows. Countless creatures died below.
@@ -1193,6 +1475,12 @@ Narrator | crown | Why couldn't Yudhishthira hold his great royal sacrifice?
 Narrator | krishna | Krishna named the obstacle. Jarasandha, the powerful king of Magadha.
 
 Narrator | palace | He held scores of defeated kings prisoner.
+
+Narrator | palace | Each locked door meant another kingdom waiting for its ruler.
+
+Narrator | crown | Some of those men had once been rivals.
+
+Narrator | battlefield | Now they all had the same enemy.
 
 Narrator | krishna+bhima | Krishna took Bhima and Arjuna to his gates in disguise.
 
@@ -1214,6 +1502,12 @@ Narrator | sisters | He divided it between his two queens.
 
 Narrator | palace | Each queen gave birth to half a child. Both halves were carried away.
 
+Narrator | heart | Each mother had hoped to hear a newborn cry.
+
+Narrator | stars | Instead, the palace had fallen silent.
+
+Narrator | forest | Outside its walls, someone was about to hear a remarkable sound.
+
 Narrator | forest | A wandering being named Jara picked them up and put them together.
 
 Narrator | sunrise | A baby cried so loudly the king came running.
@@ -1229,6 +1523,12 @@ Narrator | crown | At Yudhishthira's royal sacrifice, one guest would receive th
 Narrator | elder | Bhishma chose Krishna. King Shishupala rose in fury.
 
 Narrator | krishna | Years earlier, Krishna had promised his aunt a hundred pardons for her son.
+
+Narrator | palace | His aunt had asked how long her child would be safe.
+
+Narrator | heart | Krishna had given her a number she could hold on to.
+
+Narrator | court | Now an entire assembly would learn what that promise cost.
 
 Narrator | throne | Now that very cousin poured insult after insult across the hall.
 
@@ -1250,6 +1550,12 @@ Narrator | lake | Then he stepped onto what looked like crystal and fell into wa
 
 Narrator | bhima | Bhima laughed. Servants hurried over with dry clothes.
 
+Narrator | palace | The water would dry. The sound of laughter would follow him home.
+
+Narrator | crown | He remembered who owned this glittering hall.
+
+Narrator | heart | His cousins had built it on the land his father had given them.
+
 Narrator | duryodhana | Even on his way home, Duryodhana could hear that laughter.
 
 Narrator | shakuni+duryodhana | His uncle Shakuni listened and offered him a way to win it all.
@@ -1268,6 +1574,12 @@ Narrator | vidura | Vidura begged the king to stop the match before it began.
 
 Narrator | dhritarashtra | Instead, Dhritarashtra sent Vidura himself to deliver the invitation.
 
+Narrator | heart | Vidura knew exactly what would happen if he carried that message.
+
+Narrator | court | He also knew what it meant to refuse a direct order from his king.
+
+Narrator | palace | The messenger himself was caught in the game.
+
 Yudhishthira | yudhishthira+vidura | Uncle, who will be playing?
 
 Narrator | shakuni+duryodhana | Duryodhana would put up the stakes. Shakuni would throw for him.
@@ -1283,6 +1595,12 @@ Narrator | yudhishthira | First went a necklace. Then gold, chariots, servants a
 Narrator | shakuni | Every throw seemed to end with the same two words.
 
 Shakuni | shakuni | I've won.
+
+Narrator | court | At first a servant could have written each loss in a list of treasures.
+
+Narrator | crown | Soon the list would need the names of men.
+
+Narrator | heart | The brothers were sitting close enough to hear every word.
 
 Narrator | nakula+sahadeva | Yudhishthira staked the twins and lost.
 
@@ -1302,6 +1620,12 @@ Narrator | palace | A messenger told Draupadi she'd been lost at dice.
 
 Draupadi | draupadi | Go back. Ask him which he lost first. Himself, or me?
 
+Narrator | palace | A servant had brought her an order.
+
+Narrator | heart | She sent him back with a question that could undo the whole game.
+
+Narrator | court | Everyone in the room had watched the throws in order.
+
 Narrator | dushasana | When no answer came, Dushasana dragged her into the hall.
 
 Narrator | draupadi+elder | She put the question directly to Bhishma.
@@ -1319,6 +1643,12 @@ Narrator | court | Did any of Duryodhana's brothers defend Draupadi?
 Narrator | draupadi | Her question hung unanswered while the elders looked away.
 
 Narrator | duryodhana | Then a younger Kaurava named Vikarna stood up.
+
+Narrator | court | He had grown up beside the very men he was about to challenge.
+
+Narrator | heart | He looked to the elders first.
+
+Narrator | throne | When none of them spoke, he gave his own judgment.
 
 Narrator | dice | He argued that Yudhishthira had lost himself before he staked his wife.
 
@@ -1342,6 +1672,12 @@ Narrator | krishna | Somewhere beyond that hall, her prayer was heard.
 
 Narrator | petals | More cloth appeared with every pull. Fabric piled on the floor.
 
+Narrator | court | The men who had been watching began to rise from their seats.
+
+Narrator | heart | The hands pulling at the cloth were growing tired.
+
+Narrator | palace | Still there was no end to it.
+
 Narrator | court | At last Dushasana sank down, exhausted.
 
 Narrator | bhima | Bhima rose, shaking with anger, and swore revenge.
@@ -1357,6 +1693,12 @@ Narrator | court | Frightened by terrible omens, Dhritarashtra offered her a boo
 Draupadi | draupadi+dhritarashtra | Free Yudhishthira. Let my son have a free father.
 
 Narrator | dhritarashtra | The king offered another.
+
+Narrator | crown | She could have asked for the kingdom in a single breath.
+
+Narrator | heart | Instead she counted the four men still waiting to be set free.
+
+Narrator | chariot | Freedom alone would leave them unable to defend themselves.
 
 Draupadi | draupadi | Free his four brothers, with their weapons and chariots.
 
@@ -1378,6 +1720,12 @@ Shakuni | shakuni+yudhishthira | Twelve years in the forest. One more year in di
 
 Narrator | forest | If discovered in that final year, the losers would start again.
 
+Narrator | forest | A stranger might recognize a face or the sound of a voice.
+
+Narrator | arrows | Someone might know the way a certain archer drew his bow.
+
+Narrator | stars | One careless moment could cost them another thirteen years.
+
 Narrator | dice | Shakuni threw. Yudhishthira lost.
 
 Narrator | draupadi | Draupadi walked out of the city in grief.
@@ -1391,6 +1739,12 @@ Narrator | forest | How could a family in exile feed a crowd of hungry followers
 Narrator | yudhishthira | People had followed Yudhishthira out of the city with almost nothing.
 
 Narrator | draupadi | Each evening, Draupadi had more mouths to feed.
+
+Narrator | forest | Even the children waited for her to eat.
+
+Narrator | heart | How could a king send them hungry to bed?
+
+Narrator | sunrise | He turned to the light that helped every seed grow.
 
 Narrator | sunrise | Yudhishthira prayed to the sun and received a copper vessel.
 
@@ -1412,6 +1766,12 @@ Narrator | stars | The sage told him of Nala, a king who understood the language
 
 Narrator | lotus | One day Nala caught a golden swan. It offered him a bargain.
 
+Narrator | lake | What could a bird possibly give a king who already had a kingdom?
+
+Narrator | stars | The swan knew the answer.
+
+Narrator | lotus | It could fly straight into a garden the king could only dream of entering.
+
 Narrator | petals | Set me free, and I'll tell Princess Damayanti all about you.
 
 Narrator | sunrise | The swan flew away. Soon two strangers were in love.
@@ -1425,6 +1785,12 @@ Narrator | petals | How did Damayanti find the man she loved among five identica
 Narrator | court | Four gods had come to her wedding disguised as Nala.
 
 Narrator | stars | Damayanti folded her hands and asked them to reveal themselves.
+
+Narrator | stars | She had come to choose the man she loved.
+
+Narrator | heart | Now she had to look for the smallest signs of an ordinary human life.
+
+Narrator | lotus | She studied the flowers around each neck.
 
 Narrator | lotus | Four garlands stayed fresh. Four pairs of eyes never blinked.
 
@@ -1441,6 +1807,12 @@ Narrator | forest | Why did a queen wake in the wilderness holding half a garmen
 Narrator | dice | Nala had lost his kingdom to his brother Pushkara at dice.
 
 Narrator | stars | Damayanti followed him into exile. Soon they shared a single cloth.
+
+Narrator | forest | Once their palace had held a room for every need.
+
+Narrator | stars | Now when one of them turned in sleep, the other felt the cloth move.
+
+Narrator | heart | Even in sleep they were tied together.
 
 Narrator | forest | While she slept, Nala convinced himself she'd be safer without him.
 
@@ -1462,6 +1834,12 @@ Narrator | court | She sent word of a wedding to his employer, King Rituparna.
 
 Narrator | sunrise | The ceremony would be tomorrow, impossibly far away.
 
+Narrator | chariot | A king could order the finest horses in the land.
+
+Narrator | stars | He could never order another day before the wedding.
+
+Narrator | heart | She was counting on what one driver could do in a single day.
+
 Narrator | chariot | Only Nala could drive a team of horses there in a single day.
 
 Narrator | stars | That evening, Damayanti heard familiar wheels outside the palace.
@@ -1473,6 +1851,10 @@ Narrator | palace | How did Damayanti prove the stranger at her door was Nala?
 Narrator | lotus | She sent their children to meet the mysterious driver.
 
 Narrator | stars | He gathered them into his arms and wept.
+
+Narrator | heart | He could change his name and hide the face his wife remembered.
+
+Narrator | palace | But the moment he held his children, the careful disguise began to fall apart.
 
 Narrator | court | When husband and wife finally spoke, both told what they'd endured.
 
@@ -1489,6 +1871,12 @@ Narrator | arrows | Who could beat Arjuna with his own bow?
 Narrator | forest | High in the mountains, Arjuna prayed for a weapon powerful enough for war.
 
 Narrator | duel | A wild boar charged. Two arrows struck it at once.
+
+Narrator | arrows | One shaft was his. The other had come from among the trees.
+
+Narrator | forest | Arjuna looked from the fallen animal to the man among the trees.
+
+Narrator | arrows | Neither archer was willing to give way.
 
 Arjuna | arjuna | That was my quarry!
 
@@ -1510,6 +1898,12 @@ Narrator | forest | An old monkey lay across the path and asked him to move its 
 
 Bhima | bhima | Just the tail? Of course.
 
+Narrator | bhima | He had carried his brothers through a forest.
+
+Narrator | forest | How much effort could it take to clear a little space on the path?
+
+Narrator | bhima | He reached down almost without looking.
+
 Narrator | duel | One hand failed. Then two. Sweat ran down his face.
 
 Narrator | forest | The monkey smiled and revealed himself as Hanuman.
@@ -1527,6 +1921,12 @@ Narrator | forest | Hanuman had just revealed that he was Bhima's elder brother.
 Narrator | bhima | Bhima had heard the story of Hanuman's leap across the sea to find Sita.
 
 Bhima | bhima | Show me the shape you wore when you made that leap.
+
+Narrator | stars | For Bhima it was a story he had heard since childhood.
+
+Narrator | forest | For the quiet figure sitting beside him it was a memory.
+
+Narrator | sunrise | Slowly the light began to disappear behind his brother.
 
 Narrator | stars | Hanuman grew until his body seemed to fill the mountain.
 
@@ -1546,6 +1946,12 @@ Narrator | gandharva | The quarrel became a battle. Duryodhana was captured.
 
 Narrator | bhima | Bhima thought the whole thing served his cousin right.
 
+Narrator | lake | All those years of insults came back to him.
+
+Narrator | heart | The man who had sent them into exile now needed their help.
+
+Narrator | forest | Bhima was ready to sit back down.
+
 Yudhishthira | yudhishthira+bhima | We can settle our quarrels at home. Bring him back.
 
 Narrator | arrows | Arjuna and his brothers freed the very man who'd exiled them.
@@ -1559,6 +1965,12 @@ Narrator | draupadi | How do you feed thousands after the last plate has been wa
 Narrator | forest | The sage Durvasa arrived with his disciples and went to bathe.
 
 Narrator | draupadi | Draupadi had already eaten. Her miraculous vessel was empty.
+
+Narrator | palace | On any other day she would have fed them one by one.
+
+Narrator | heart | Today she could hear the guests approaching and had nothing to offer.
+
+Narrator | lotus | Even the last bowl had been cleared away.
 
 Narrator | krishna+draupadi | She called for Krishna. He arrived asking for lunch.
 
@@ -1582,6 +1994,12 @@ Narrator | stars | The sage Narada warned her that Satyavan had only one year le
 
 Narrator | court | Her father asked her to choose again.
 
+Narrator | forest | There were princes who could offer her a palace and a long life.
+
+Narrator | heart | She pictured the young man guiding his father along a forest path.
+
+Narrator | stars | Now she knew how short their life together would be.
+
 Narrator | petals | Savitri answered that she had already made her choice.
 
 Narrator | sunrise | She married Satyavan. Every morning, she knew how many days remained.
@@ -1595,6 +2013,12 @@ Narrator | forest | On the last day of the year, Savitri went gathering wood wit
 Narrator | lotus | Satyavan felt a sudden pain and rested his head in her lap.
 
 Narrator | stars | Yama came for his life. Savitri got up and followed.
+
+Narrator | forest | The ground grew rough beneath her feet.
+
+Narrator | stars | Each step took her farther from the body beneath the tree.
+
+Narrator | heart | Each step also kept her beside the one who carried his life.
 
 Narrator | forest | He urged her to turn back. She kept walking, speaking to him of friendship.
 
@@ -1614,6 +2038,12 @@ Narrator | lotus | Then she asked for a hundred sons of her own with Satyavan.
 
 Narrator | stars | Yama granted that wish, too.
 
+Narrator | forest | Savitri stopped. She had heard the promise she needed.
+
+Narrator | stars | The lord of death had given his word.
+
+Narrator | heart | She asked him to think about the father of those children.
+
 Narrator | forest | Savitri stopped. How could his word come true unless her husband lived?
 
 Narrator | sunrise | Yama released Satyavan. Under the trees, he woke in her arms.
@@ -1627,6 +2057,12 @@ Narrator | sunrise | The sun warned him that Indra would come disguised as a beg
 Narrator | arjuna | Indra wanted his son Arjuna safe from Karna's arrows.
 
 Narrator | karna | He asked for the armor and earrings Karna had worn from birth.
+
+Narrator | karna | These were the only gifts he had brought into the world.
+
+Narrator | sunrise | He had never known the weight of a day without them.
+
+Narrator | arrows | He thought of the weapon in the hands of his guest.
 
 Karna | karna | Take them. But give me your spear in exchange.
 
@@ -1648,6 +2084,12 @@ Narrator | arrows | The brothers raced after them. Bhima and Arjuna caught him.
 
 Narrator | bhima | Bhima wanted to kill him. Yudhishthira thought of their cousin Duhshala.
 
+Narrator | heart | In his mind he saw Duhshala as a little girl.
+
+Narrator | chariot | As children they had played together in the palace.
+
+Narrator | heart | What news would they send home to their sister?
+
 Narrator | yudhishthira | Killing her husband would leave their only Kaurava sister a widow.
 
 Narrator | battlefield | Jayadratha went free. He would face them again on the worst day of the war.
@@ -1664,6 +2106,12 @@ Narrator | arrows | Shiva refused him victory over Arjuna.
 
 Narrator | sunrise | But for one day, Jayadratha could hold the other four at bay.
 
+Narrator | arrows | A single day sounds small beside a lifetime of training.
+
+Narrator | chariot | But imagine a narrow gate with four warriors trying to enter.
+
+Narrator | battlefield | How long would a fifth man survive alone on the other side?
+
 Narrator | chariot | To make that gift useful, he would need Arjuna somewhere else.
 
 Narrator | wheel | One day, outside a spinning formation, he would get exactly that chance.
@@ -1677,6 +2125,12 @@ Narrator | forest | A long chase had left the Pandavas parched.
 Narrator | nakula | Nakula found water first. A voice stopped him at the edge.
 
 Yaksha | yaksha | Answer my questions before you drink.
+
+Narrator | lake | The water was close enough to touch.
+
+Narrator | forest | His brothers were waiting for him to bring some back.
+
+Narrator | lake | Surely one handful could do no harm.
 
 Narrator | fallen | He drank anyway and fell. Sahadeva followed.
 
@@ -1696,6 +2150,12 @@ Yaksha | yaksha | What travels faster than the wind?
 
 Yudhishthira | king | The mind.
 
+Narrator | forest | His brothers lay still beside him.
+
+Narrator | stars | Yet in a moment his thoughts could cross the forest and reach his mother.
+
+Narrator | lake | The voice had one more question.
+
 Yaksha | yaksha | And what, of all things, surprises you most?
 
 Narrator | fallen | Yudhishthira looked at the four bodies beside him.
@@ -1713,6 +2173,12 @@ Narrator | fallen | If you could bring back one brother, whom would you choose?
 Narrator | yaksha | The guardian expected the mighty Bhima or the archer Arjuna.
 
 Yudhishthira | yudhishthira | Give me Nakula.
+
+Narrator | lake | The guardian paused. Why Nakula?
+
+Narrator | arrows | Arjuna could win a battle from a distance.
+
+Narrator | bhima | Bhima could carry the whole family to safety.
 
 Yaksha | yaksha | Why leave your strongest protectors lying here?
 
@@ -1732,6 +2198,12 @@ Narrator | arjuna | Outside Virata's city, Arjuna spotted a great tree near a bu
 
 Narrator | arrows | The brothers unstrung their weapons and wrapped them together.
 
+Narrator | arrows | Each weapon could tell a stranger exactly who owned it.
+
+Narrator | forest | They needed a place near enough to reach in a hurry.
+
+Narrator | stars | It also had to keep their secret for a year.
+
 Narrator | nakula | Nakula climbed high and fastened the bundle where rain couldn't reach it.
 
 Narrator | stars | Nearby, a dead body discouraged anyone from coming close.
@@ -1747,6 +2219,12 @@ Narrator | court | Where can six famous people hide for a year?
 Narrator | forest | The brothers wrapped their weapons and hid them high in a tree.
 
 Narrator | dice | At King Virata's court, Yudhishthira became a companion at dice.
+
+Narrator | court | Once a game of dice had cost him a kingdom.
+
+Narrator | stars | Now a seat at another king's game might keep his family safe.
+
+Narrator | palace | His brothers found very different ways to earn their meals.
 
 Narrator | bhima | Bhima found work in the kitchen.
 
@@ -1765,6 +2243,12 @@ Narrator | draupadi | Who waited in the dark when Kichaka came to meet Draupadi?
 Narrator | court | The queen's brother had harassed her, even in front of the king.
 
 Narrator | palace | No one at court dared challenge the powerful commander.
+
+Narrator | palace | Every witness knew how much power he held.
+
+Narrator | heart | To speak might cost them their place in the palace.
+
+Narrator | stars | To stay silent left her to face him alone.
 
 Narrator | draupadi+bhima | That night Draupadi went to the one person she knew would listen.
 
@@ -1788,6 +2272,12 @@ Narrator | arjuna | Brihannala took the reins. Then the prince saw the enemy.
 
 Narrator | elder+drona | Bhishma and Drona stood at the head of an enormous army.
 
+Narrator | chariot | From the safety of the palace he had imagined a glorious return.
+
+Narrator | battlefield | Now he could see the banners of men he knew only from stories.
+
+Narrator | heart | His hands began to shake.
+
 Narrator | forest | Uttara jumped down and ran. His driver caught him.
 
 Arjuna | arjuna | Let's trade places. You drive. I'll fight.
@@ -1801,6 +2291,12 @@ Narrator | arrows | How did an entire army recognize a man before seeing his fac
 Narrator | forest | Uttara climbed the tree and uncovered the Pandavas' weapons.
 
 Arjuna | arjuna | That bow is mine. My name is Arjuna.
+
+Narrator | forest | A moment before, the prince had been giving orders to his driver.
+
+Narrator | arrows | Now he stood beside the archer every young warrior dreamed of meeting.
+
+Narrator | chariot | They changed places.
 
 Narrator | chariot | The prince took the reins. Arjuna drew Gandiva and let it sing.
 
@@ -1822,6 +2318,12 @@ Narrator | arjuna | Arjuna remembered the girl he had taught to dance.
 
 Arjuna | arjuna | She trusted me as she would a father.
 
+Narrator | palace | He had guided her first steps across the floor of the dance hall.
+
+Narrator | heart | The trust she had placed in him mattered more than a royal wedding.
+
+Narrator | lotus | There was another way to join the families.
+
 Narrator | subhadra+abhimanyu | He proposed another match. His son Abhimanyu would marry her.
 
 Narrator | petals | The wedding brought old friends and allies together.
@@ -1840,6 +2342,12 @@ Narrator | palace | Along the road, hosts served wonderful food and prepared pla
 
 Narrator | court | Delighted, Shalya promised the man responsible anything he wished.
 
+Narrator | court | The king expected to thank his own relatives.
+
+Narrator | heart | He had given his word before he had even seen the face of his host.
+
+Narrator | palace | Now that host came forward to collect.
+
 Narrator | duryodhana | Out stepped Duryodhana. He asked for Shalya's army.
 
 Narrator | yudhishthira | Shalya told Yudhishthira what had happened and offered one last favor.
@@ -1855,6 +2363,12 @@ Narrator | duryodhana | Duryodhana found Krishna sleeping and sat beside his hea
 Narrator | arjuna | Arjuna came later and stood quietly at his feet.
 
 Narrator | krishna | When Krishna opened his eyes, he saw Arjuna first.
+
+Narrator | palace | One guest had arrived first. The other had been seen first.
+
+Narrator | heart | Both could make a claim.
+
+Narrator | stars | Krishna settled it with a rule that gave the younger man a voice.
 
 Krishna | krishna+arjuna | You're also the younger. You may choose first.
 
@@ -1874,6 +2388,12 @@ Narrator | forest | Now, after thirteen years away, he lowered his demand.
 
 Yudhishthira | yudhishthira | Give us five villages. A place for each brother.
 
+Narrator | forest | Each brother had once lived in a palace.
+
+Narrator | river | Now a patch of land beside a river would be enough.
+
+Narrator | heart | Their children could grow up without learning to fight their cousins.
+
 Narrator | court | Krishna went to the Kuru court to plead for peace.
 
 Narrator | duryodhana | Duryodhana refused even as much land as a needle's point could cover.
@@ -1890,6 +2410,12 @@ Narrator | duryodhana | Duryodhana had arranged a magnificent welcome for the vi
 
 Narrator | krishna | Krishna declined. His work at court was unfinished.
 
+Narrator | court | A place at the royal table carried a message of its own.
+
+Narrator | palace | By morning everyone would know whose guest he had been.
+
+Narrator | heart | Krishna wanted his purpose to be clear.
+
 Narrator | court | He explained that people accept food out of affection or desperate need.
 
 Narrator | krishna+duryodhana | He felt no affection behind this invitation. And he wasn't hungry enough.
@@ -1905,6 +2431,12 @@ Narrator | court | How do you put chains on someone who fills the universe?
 Narrator | shakuni+duryodhana | Duryodhana and his allies plotted to seize Krishna, the peace envoy.
 
 Narrator | vidura | Word reached Vidura. The court erupted in alarm.
+
+Narrator | court | A messenger stood in the middle of a room full of armed men.
+
+Narrator | stars | The men at the doors thought they could keep him there.
+
+Narrator | court | Krishna looked around at their faces.
 
 Krishna | krishna | You think I'm here alone?
 
@@ -1926,6 +2458,12 @@ Krishna | krishna | Kunti gave birth to you before she married Pandu.
 
 Narrator | karna | That made Karna the eldest brother, with a claim ahead of Yudhishthira.
 
+Narrator | crown | The crown he had once needed just to enter a contest was his by birth.
+
+Narrator | karna | He thought of the two people who had given him a home.
+
+Narrator | heart | Neither one had a crown to give.
+
 Karna | karna | Radha raised me. Adhiratha held my hand when I learned to walk.
 
 Narrator | duryodhana+karna | And Duryodhana had stood beside him when the whole arena laughed.
@@ -1941,6 +2479,12 @@ Narrator | river | How could Karna promise Kunti five sons while planning to fig
 Narrator | sunrise | She waited by the river until he'd finished his morning prayers.
 
 Kunti | kunti+karna | Come home. Stand beside your brothers.
+
+Narrator | river | Once she had stood beside a river and watched him drift away.
+
+Narrator | sunrise | Now she stood close enough to touch him.
+
+Narrator | karna | He had waited a lifetime to ask her one question.
 
 Karna | karna | Where were you when they asked me who my father was?
 
@@ -1964,6 +2508,12 @@ Narrator | stars | Vyasa granted divine sight to Sanjaya, the king's trusted adv
 
 Narrator | battlefield | Distance, darkness and dust could no longer hide the fighting from him.
 
+Narrator | palace | The king could stay in his own hall and hear every word.
+
+Narrator | battlefield | He would know when a son stepped forward to fight.
+
+Narrator | heart | He would also know when that son would never return.
+
 Narrator | court | He would tell the king what the warriors did and what they said.
 
 Narrator | chariot | Through Sanjaya, we hear the conversation in Arjuna's chariot.
@@ -1980,6 +2530,12 @@ Narrator | krishna | Balarama knew Krishna would never leave Arjuna.
 
 Narrator | battlefield | But he couldn't bear to watch his two pupils try to kill each other.
 
+Narrator | arrows | He knew the reach of each man's arms and the force of every blow.
+
+Narrator | heart | He had taught them where to strike.
+
+Narrator | river | He chose to spend the days of war beside sacred rivers.
+
 Narrator | river | He set off on a pilgrimage along the sacred rivers.
 
 Narrator | stars | When he came back, the very duel he'd dreaded was about to begin.
@@ -1995,6 +2551,12 @@ Narrator | battlefield | Krishna drew the horses to a halt.
 Narrator | elder | There stood Bhishma, who'd once let him climb into his lap.
 
 Narrator | drona | Beside him stood the teacher who had guided his hands.
+
+Narrator | arjuna | He knew those faces before he knew how to hold a bow.
+
+Narrator | heart | For years he had looked to them for approval after a perfect shot.
+
+Narrator | arrows | Now a perfect shot could take them away.
 
 Arjuna | arjuna | My fingers are slipping. My mouth is dry.
 
@@ -2014,6 +2576,12 @@ Narrator | arrows | An archer can steady his hand and take careful aim.
 
 Narrator | forest | He cannot order the wind to stay still.
 
+Narrator | arjuna | Suppose the wind blows the arrow past its mark.
+
+Narrator | arrows | Does that excuse the archer from taking care with the next one?
+
+Narrator | stars | Each shot still asks for his full attention.
+
 Krishna | krishna | Don't let the prize rule you. Don't let fear keep you idle.
 
 Narrator | stars | The lesson at the heart of the Gita began there.
@@ -2032,6 +2600,12 @@ Narrator | krishna | Krishna agreed. The restless mind was difficult to master.
 
 Krishna | krishna | When it wanders, bring it back. Practice letting go.
 
+Narrator | lake | Imagine trying to watch a single ripple cross a lake.
+
+Narrator | stars | In a moment you may find yourself thinking about home.
+
+Narrator | lake | The moment you notice, you can look at the water again.
+
 Narrator | forest | A person learning to aim will miss the mark many times.
 
 Narrator | arrows | Each return to the target is part of the practice.
@@ -2048,6 +2622,12 @@ Narrator | arjuna | Arjuna listened as his friend explained why such small offer
 
 Narrator | river | Water drawn from a river costs nothing.
 
+Narrator | river | Picture a traveler kneeling at the bank with empty hands.
+
+Narrator | lotus | A moment later those hands are full.
+
+Narrator | heart | Even far from home the traveler has something to give.
+
 Narrator | petals | A flower can fit in the palm of a child's hand.
 
 Narrator | krishna | What Krishna promised to receive was the devotion behind the gift.
@@ -2059,6 +2639,12 @@ Narrator | krishna | What did Arjuna see that made him beg Krishna to look ordin
 Narrator | chariot | Arjuna asked to see the full nature of his friend.
 
 Narrator | stars | Krishna gave him divine sight. A thousand suns seemed to rise together.
+
+Narrator | chariot | A moment ago Arjuna could reach out and touch his friend's shoulder.
+
+Narrator | stars | Now he searched in every direction for the end of what he saw.
+
+Narrator | battlefield | He recognized faces in the light.
 
 Narrator | battlefield | Whole armies rushed into the mouths of a vast, blazing form.
 
@@ -2078,6 +2664,12 @@ Narrator | arjuna | His brothers hurried after him. Was he surrendering?
 
 Narrator | elder | The unarmed king bent down at Bhishma's feet.
 
+Narrator | battlefield | Both armies had watched him put his weapons down.
+
+Narrator | heart | Only when he bent his head did the purpose of that walk become clear.
+
+Narrator | crown | The king had come as a grandson.
+
 Yudhishthira | yudhishthira+elder | Grandfather, we're about to fight you. Give us your blessing.
 
 Elder | elder | Had you come without asking, my heart would have broken.
@@ -2095,6 +2687,12 @@ Narrator | sunrise | Whose family paid dearly on the very first day of war?
 Narrator | palace | King Virata had sheltered the Pandavas for a year.
 
 Narrator | chariot | Now his young son Uttara rode to battle on an elephant.
+
+Narrator | chariot | Once he had ridden out beside a dancing teacher to recover stolen cattle.
+
+Narrator | arrows | That day, Arjuna had stood between the prince and danger.
+
+Narrator | battlefield | Today the young man rode into the fighting himself.
 
 Narrator | battlefield | King Shalya's spear struck him down.
 
@@ -2114,6 +2712,12 @@ Narrator | forest | Years earlier, the serpent princess Ulupi had borne him a so
 
 Narrator | chariot | Iravan came to Kurukshetra to fight beside his father's people.
 
+Narrator | river | His mother came from a world beneath the water.
+
+Narrator | battlefield | Here among the chariots, he carried the name of a father often far away.
+
+Narrator | arrows | Now he could fight for that family.
+
 Narrator | battlefield | On the eighth day, he defeated several brothers of Shakuni.
 
 Narrator | stars | Then the demon Alambusha took the shape of a mighty bird.
@@ -2129,6 +2733,12 @@ Narrator | wheel | What drove Krishna to reach for a weapon after promising he w
 Narrator | battlefield | Day after day, Bhishma cut through the Pandava ranks.
 
 Narrator | arjuna | Krishna watched Arjuna hold back against his beloved grandfather.
+
+Narrator | arrows | Each time the old man raised his bow, more soldiers fell.
+
+Narrator | chariot | Krishna could feel the hesitation behind him.
+
+Narrator | heart | How many men would pay for an archer's love?
 
 Narrator | chariot | At last, Krishna leapt from the chariot and charged Bhishma.
 
@@ -2147,6 +2757,12 @@ Narrator | stars | Who told the Pandavas how to defeat their greatest enemy?
 Narrator | yudhishthira | On the ninth night, they entered Bhishma's camp without weapons.
 
 Yudhishthira | yudhishthira+elder | We can't win while you stand. What must we do?
+
+Narrator | stars | They had come to him for advice since they were children.
+
+Narrator | heart | Once again he listened to their problem.
+
+Narrator | arrows | This time the problem was the bow in his own hands.
 
 Narrator | elder | Bhishma spoke of Shikhandi, the warrior who had once been Amba.
 
@@ -2168,6 +2784,12 @@ Narrator | arjuna | Arjuna kept firing until the great warrior fell from his cha
 
 Narrator | arrows | So many shafts held him up that he lay above the earth.
 
+Narrator | heart | His father had given him a choice all those years ago.
+
+Narrator | stars | As long as he wished to stay, even this bed of arrows could hold him.
+
+Narrator | sunrise | He looked toward the sun.
+
 Narrator | stars | Both armies put down their weapons and gathered around him.
 
 Narrator | shantanu | Long ago, his father had given him power over his final hour.
@@ -2184,6 +2806,12 @@ Narrator | court | The kings hurried to bring cushions. Bhishma smiled and refus
 
 Elder | elder+arjuna | Arjuna, you know what belongs on a bed like this.
 
+Narrator | arrows | Arjuna had spent the day trying to bring the old man down.
+
+Narrator | heart | Now the same hands had to find a way to lift his head.
+
+Narrator | arjuna | He understood what his grandfather meant.
+
 Narrator | arjuna | His grandson wiped his eyes and strung Gandiva.
 
 Narrator | arrows | Three arrows entered the ground at just the right angle.
@@ -2199,6 +2827,12 @@ Narrator | karna | Why did Karna wait until Bhishma lay wounded to join the figh
 Narrator | elder | The old commander had belittled him before the assembled warriors.
 
 Narrator | karna | Karna refused to fight under him. Now he came alone to his bedside.
+
+Narrator | stars | All day kings had crowded around the fallen commander.
+
+Narrator | karna | This visitor waited until the noise of the camp had faded.
+
+Narrator | heart | There were things they could finally say to each other alone.
 
 Elder | elder+karna | I know whose son you are. Go to your brothers while you can.
 
@@ -2218,6 +2852,12 @@ Narrator | duryodhana | Duryodhana asked him to capture the eldest Pandava.
 
 Narrator | dice | A captive king could be sent back into exile with another game.
 
+Narrator | crown | A dead rival would leave four brothers hungry for revenge.
+
+Narrator | court | A living rival might still sit down at a table.
+
+Narrator | stars | The king had never forgotten how easily the dice had done his work.
+
 Drona | drona+duryodhana | I can take him only if Arjuna is far away.
 
 Narrator | arjuna | A band of sworn warriors challenged Arjuna to fight them elsewhere.
@@ -2236,6 +2876,12 @@ Narrator | chariot | Arjuna was fighting far away. Nobody nearby could break thr
 
 Abhimanyu | abhimanyu | I know how to get inside. I can't promise I can get out.
 
+Narrator | chariot | The young man could see where the turning ranks would open.
+
+Narrator | battlefield | The gap would last only as long as it took the next line to close.
+
+Narrator | arrows | Someone had to keep that way open behind him.
+
 Bhima | bhima+abhimanyu | Make an opening. We'll be right behind you.
 
 Narrator | arrows | Abhimanyu charged. The circle opened, then closed behind him.
@@ -2253,6 +2899,12 @@ Narrator | battlefield | Surrounded by experienced warriors, he kept breaking th
 Narrator | karna | Karna cut his bow. Other fighters struck down his horses.
 
 Narrator | arrows | Abhimanyu drew a sword. That, too, was shattered.
+
+Narrator | battlefield | He looked around for something he could still lift.
+
+Narrator | chariot | A shattered chariot lay beside him.
+
+Narrator | arrows | Even the wreckage of a battle could serve as a weapon.
 
 Narrator | wheel | He tore a wheel from a broken chariot and raised it overhead.
 
@@ -2274,6 +2926,12 @@ Narrator | abhimanyu | Arjuna pictured his son looking back for help that never 
 
 Arjuna | arjuna | Before sunset tomorrow, Jayadratha falls. Or I enter the fire.
 
+Narrator | stars | Everyone who heard him knew exactly when the vow would end.
+
+Narrator | battlefield | His enemies could lose ground all day and still win.
+
+Narrator | sunrise | They only had to keep one man alive until dark.
+
 Narrator | krishna | Krishna heard the danger in that promise.
 
 Narrator | battlefield | The enemy needed only to hide one man for one day.
@@ -2290,6 +2948,12 @@ Narrator | krishna | Krishna felt his exhausted horses falter beneath the reins.
 
 Krishna | krishna+arjuna | They need water. And I need time to tend their wounds.
 
+Narrator | chariot | Every moment they stopped gave their enemies time to gather.
+
+Narrator | arjuna | The men could understand a vow made at sunset.
+
+Narrator | heart | The horses knew only thirst and the weight of the chariot.
+
 Narrator | arrows | Arjuna stepped down and built a shelter of arrows under attack.
 
 Narrator | lake | A shaft pierced the earth. Water rose for the horses.
@@ -2305,6 +2969,12 @@ Narrator | arjuna | Why did Arjuna's pupil leave the king he had promised to gua
 Narrator | battlefield | On the fourteenth day, Yudhishthira heard Krishna's conch from far away.
 
 Narrator | arrows | He could no longer hear the answering twang of Gandiva.
+
+Narrator | battlefield | Amid thousands of weapons, one sound had always told him his brother was alive.
+
+Narrator | arrows | He waited for it again.
+
+Narrator | heart | This time all he heard was the battle closing around him.
 
 Narrator | yudhishthira | Fearing for Arjuna, he asked the warrior Satyaki to follow him.
 
@@ -2326,6 +2996,12 @@ Narrator | court | For a moment Bhima was back in the dice hall.
 
 Narrator | draupadi | There stood the young man who'd defended Draupadi when powerful elders froze.
 
+Narrator | court | A man from the other side had spoken up for his family.
+
+Narrator | bhima | Bhima had remembered every insult for thirteen years.
+
+Narrator | heart | He had remembered that kindness just as clearly.
+
 Bhima | bhima | I swore to fight all of you. Why did it have to include you?
 
 Narrator | stars | Bhima had kept his vow. He wished he'd been able to spare one voice.
@@ -2337,6 +3013,12 @@ Narrator | duel | Why did Arjuna shoot a man who was fighting somebody else?
 Narrator | battlefield | The exhausted Satyaki had fallen beneath his rival Bhurishrava.
 
 Narrator | arrows | A sword rose above him. Krishna called Arjuna's attention to the danger.
+
+Narrator | battlefield | He could never reach his friend in time on foot.
+
+Narrator | arrows | An arrow could cross the distance in a breath.
+
+Narrator | heart | He had that long to decide whether to interfere.
 
 Narrator | arjuna | Arjuna shot away the arm that held the sword.
 
@@ -2358,6 +3040,12 @@ Narrator | krishna | Krishna veiled the light. Darkness spread over the field.
 
 Narrator | duryodhana | The Kauravas thought the deadline had passed.
 
+Narrator | stars | Men who had spent the day watching Arjuna turned to watch the sky.
+
+Narrator | battlefield | A whole army began to breathe again.
+
+Narrator | arjuna | One archer kept his bow drawn.
+
 Narrator | arjuna | Jayadratha raised his face to look at the sky.
 
 Krishna | krishna+arjuna | Now, Arjuna! There's your opening.
@@ -2375,6 +3063,12 @@ Narrator | forest | Ghatotkacha answered the family's call and joined the night 
 Narrator | battlefield | His illusions threw the Kaurava army into chaos.
 
 Narrator | karna | The soldiers begged Karna to use the spear he'd saved for Arjuna.
+
+Narrator | karna | He had given up the armor he was born with for this single throw.
+
+Narrator | stars | Once the spear left his hand, he could never call it back.
+
+Narrator | battlefield | Around him the cries grew louder.
 
 Narrator | arrows | He threw it. Ghatotkacha fell. The spear returned to Indra.
 
@@ -2394,6 +3088,12 @@ Narrator | bhima | Bhima killed an elephant named Ashwatthama and shouted the na
 
 Narrator | ashwatthama | Drona feared he meant his son. He turned to the most honest man there.
 
+Narrator | heart | For years a single word from this king had settled every doubt.
+
+Narrator | arrows | Now both armies were counting on that trust.
+
+Narrator | stars | The king knew exactly which question his teacher meant to ask.
+
 Yudhishthira | yudhishthira+drona | Ashwatthama is dead.
 
 Narrator | yudhishthira | Under his breath, he added that it was the elephant.
@@ -2411,6 +3111,12 @@ Narrator | battlefield | Furious at Drona's death, Ashwatthama released the Nara
 Narrator | arrows | Blazing shafts multiplied wherever a soldier raised a bow.
 
 Krishna | krishna | Get down! Lay your weapons aside.
+
+Narrator | arrows | A soldier had spent years learning to reach for his weapon at the first sign of danger.
+
+Narrator | battlefield | Now the smallest act of resistance drew the fire closer.
+
+Narrator | chariot | Krishna had to make them trust him.
 
 Narrator | bhima | Bhima alone kept fighting. The fire gathered around his chariot.
 
@@ -2430,6 +3136,12 @@ Narrator | chariot | Karna needed a driver who could match him. He asked for Kin
 
 Narrator | nakula+sahadeva | Shalya was the twins' uncle, bound by a promise to the other side.
 
+Narrator | chariot | A driver had to read the ground while the archer watched the enemy.
+
+Narrator | arrows | One turn could save a life or spoil a shot.
+
+Narrator | heart | The two men would have to trust each other with every turn.
+
 Narrator | battlefield | He agreed on one condition. He could say whatever he pleased.
 
 Narrator | karna | All day he praised Arjuna and questioned Karna's skill.
@@ -2445,6 +3157,12 @@ Narrator | dice | The rattle of dice still carried him back thirteen years.
 Narrator | dushasana | He remembered Dushasana laughing as he dragged Draupadi into court.
 
 Narrator | draupadi | And he remembered his own terrible promise of revenge.
+
+Narrator | court | Everyone in that hall knew the strength of his arms.
+
+Narrator | heart | Yet he had stood there unable to help her.
+
+Narrator | bhima | He had carried the memory of that helplessness into every battle.
 
 Narrator | battlefield | Now Dushasana faced him on the field.
 
@@ -2464,6 +3182,12 @@ Narrator | arrows | Hidden in the shaft was a serpent who'd survived the Khandav
 
 Narrator | forest | He wanted revenge for his mother's death.
 
+Narrator | forest | Years before, Arjuna had stood between a burning forest and the rain.
+
+Narrator | arrows | Now a life that escaped those flames was flying straight at him.
+
+Narrator | chariot | Krishna saw the danger first.
+
 Narrator | chariot | As the arrow flew, Krishna pressed the chariot down into the soil.
 
 Narrator | arjuna | The shaft tore the crown from Arjuna's head.
@@ -2479,6 +3203,12 @@ Narrator | wheel | What did Krishna say when Karna asked for a pause?
 Narrator | karna | A wheel sank into the earth. Karna struggled to lift it free.
 
 Karna | karna+arjuna | Wait until I'm back on my chariot. Remember the rules of war.
+
+Narrator | battlefield | For a moment the battle came down to a question about fairness.
+
+Narrator | karna | Karna stood on the ground before an armed opponent.
+
+Narrator | chariot | His appeal reached the driver as clearly as it reached the archer.
 
 Narrator | krishna | Krishna remembered the dice hall and a boy surrounded by warriors.
 
@@ -2502,6 +3232,12 @@ Narrator | shakuni | Shakuni still moved among the horsemen, looking for a way t
 
 Narrator | sahadeva | The youngest Pandava had been looking for him for thirteen years.
 
+Narrator | court | He remembered every throw and the smile that followed it.
+
+Narrator | arrows | Out here there was no board between them.
+
+Narrator | battlefield | For once, the man with the dice would have to face him alone.
+
 Sahadeva | sahadeva+shakuni | Remember the hall, uncle? It's time to finish our game.
 
 Narrator | arrows | Sahadeva's arrows struck. The architect of the game fell.
@@ -2515,6 +3251,12 @@ Narrator | lake | Where could a king hide when his entire army was gone?
 Narrator | duryodhana | Duryodhana entered a lake and used his powers to still the water.
 
 Narrator | forest | Hunters overheard his allies calling to him and brought word to Bhima.
+
+Narrator | lake | The men gathered at the edge and looked down.
+
+Narrator | stars | No banners marked the hiding place of the king.
+
+Narrator | heart | Only the voices of his last few friends had given him away.
 
 Yudhishthira | yudhishthira | Come out, cousin. Choose one of us and choose your weapon.
 
@@ -2532,6 +3274,12 @@ Narrator | bhima+duryodhana | Bhima had the strength. Duryodhana had the footwor
 
 Narrator | battlefield | Their maces struck sparks. Neither could land a decisive blow.
 
+Narrator | lake | Each knew how the other would move before the blow came.
+
+Narrator | bhima | The same teacher had trained them both.
+
+Narrator | battlefield | As long as they fought by his rules, either man could win.
+
 Narrator | krishna+arjuna | Krishna reminded Arjuna of a vow made in the dice hall.
 
 Narrator | arjuna | Arjuna slapped his thigh where Bhima could see.
@@ -2548,6 +3296,12 @@ Narrator | river | Balarama had returned from his pilgrimage to watch his two st
 
 Narrator | bhima | He saw Bhima strike below the waist and reached for his plough.
 
+Narrator | battlefield | He had taught both men exactly where a mace could strike.
+
+Narrator | heart | The law of the contest mattered to him even on the last day of a war.
+
+Narrator | bhima | Now his own pupil had broken it.
+
 Narrator | krishna | Krishna threw his arms around his furious brother.
 
 Narrator | dice | He reminded him of the promise Bhima had made after the dice game.
@@ -2563,6 +3317,12 @@ Narrator | stars | What did a sleepless warrior learn from an owl?
 Narrator | ashwatthama | Drona's son Ashwatthama rested under a tree with two surviving allies.
 
 Narrator | forest | Crows slept on the branches. An owl swept in and killed them.
+
+Narrator | forest | In daylight a flock of crows could drive a single owl away.
+
+Narrator | stars | In the dark each bird was alone.
+
+Narrator | forest | Their numbers had offered them no protection at all.
 
 Narrator | ashwatthama | The sight gave him a terrible idea.
 
@@ -2582,6 +3342,12 @@ Narrator | ashwatthama | Ashwatthama entered the camp and killed Dhrishtadyumna,
 
 Narrator | battlefield | Then he killed Draupadi's five sons and many other sleeping warriors.
 
+Narrator | stars | Families had spent eighteen nights afraid of what the next day would bring.
+
+Narrator | heart | For once they had slept believing the danger was over.
+
+Narrator | sunrise | The first light showed what the night had cost.
+
 Narrator | chariot | A surviving charioteer carried the news at dawn.
 
 Narrator | draupadi | For thirteen years, Draupadi had imagined bringing her children home.
@@ -2600,6 +3366,12 @@ Narrator | arjuna | Arjuna released its equal to protect his brothers.
 
 Narrator | vyasa | The sages stood between the blazing weapons and ordered both men to stop.
 
+Narrator | stars | Sending such a weapon out was only half the knowledge a warrior needed.
+
+Narrator | arrows | The other half was knowing how to call it home.
+
+Narrator | battlefield | Both men had heard the same command.
+
 Arjuna | arjuna | I withdraw mine.
 
 Narrator | ashwatthama | Ashwatthama couldn't recall his. He turned it toward the unborn heirs.
@@ -2615,6 +3387,12 @@ Narrator | krishna | Krishna promised that the child of Uttara would live.
 Narrator | stars | He condemned Ashwatthama to wander for three thousand years.
 
 Narrator | arjuna | The defeated warrior surrendered the precious jewel from his forehead.
+
+Narrator | stars | The stone had marked him out since the day he was born.
+
+Narrator | heart | He would live through ages that none of the men beside him would see.
+
+Narrator | forest | He would walk through them alone.
 
 Narrator | bhima | Bhima carried it back to Draupadi.
 
@@ -2634,6 +3412,12 @@ Narrator | dhritarashtra+yudhishthira | He embraced Yudhishthira, then asked for
 
 Narrator | bhima | Bhima had killed his sons. Krishna heard the anger beneath the grief.
 
+Narrator | palace | The king spread his arms to receive his nephew.
+
+Narrator | bhima | Bhima stepped forward as a son might step toward a grieving father.
+
+Narrator | heart | Krishna saw how tightly those arms were about to close.
+
 Narrator | krishna | He quietly moved Bhima aside and offered an iron likeness instead.
 
 Narrator | duel | The king crushed it against his chest. Then he burst into tears.
@@ -2647,6 +3431,12 @@ Narrator | gandhari | Who did Gandhari blame when she walked among her dead sons
 Narrator | battlefield | On the field, mothers searched for faces they knew.
 
 Narrator | gandhari | Gandhari heard the widows grieving and turned toward Krishna.
+
+Narrator | battlefield | For years she had known her children by the sound of their voices.
+
+Narrator | heart | Now she heard wife after wife calling those same names.
+
+Narrator | stars | No voice came back.
 
 Gandhari | gandhari+krishna | You had the power to stop this. You let it happen.
 
@@ -2666,6 +3456,12 @@ Narrator | yudhishthira | The brothers stood in the Ganga remembering their dead
 
 Kunti | kunti | Offer water for Karna, too. He was my firstborn.
 
+Narrator | river | A handful of water was still running through their fingers.
+
+Narrator | heart | They had come to name the brothers and sons they had lost.
+
+Narrator | karna | Now they had to begin that list again.
+
 Narrator | arjuna | The man Arjuna had fought all his life was his elder brother.
 
 Narrator | yudhishthira | Yudhishthira remembered every insult and every chance they'd missed.
@@ -2681,6 +3477,12 @@ Narrator | crown | Why did Yudhishthira want to walk away from the throne he'd w
 Narrator | battlefield | Everywhere he looked, he saw the cost of sitting on it.
 
 Yudhishthira | yudhishthira | Let me go to the forest. Someone else can rule.
+
+Narrator | throne | He could picture a quiet place among the trees.
+
+Narrator | forest | No one there would ask him to sit in the seat so many had died for.
+
+Narrator | palace | But outside the palace, people were already waiting for his first decision.
 
 Draupadi | draupadi+yudhishthira | And who will look after the people who survived?
 
@@ -2699,6 +3501,12 @@ Narrator | elder | What did a dying warrior teach a king about peace?
 Narrator | arrows | Bhishma still lay on the arrows that had brought him down.
 
 Yudhishthira | yudhishthira+elder | Grandfather, where does a ruler begin?
+
+Narrator | crown | The young king had expected to hear about armies and taxes.
+
+Narrator | heart | His grandfather began much closer to home.
+
+Narrator | stars | He asked him to picture someone responsible for another life.
 
 Elder | elder | Think of a mother carrying a child.
 
@@ -2722,6 +3530,12 @@ Narrator | stars | The old warrior recited a thousand names of Vishnu.
 
 Narrator | sunrise | Some names spoke of creation. Others told of protection or peace.
 
+Narrator | stars | The names came one at a time, each carrying a different memory.
+
+Narrator | heart | A listener could hold on to a single name even after the others faded.
+
+Narrator | arrows | Even today, people speak those names in the same order.
+
 Narrator | lotus | Together they became the prayer known as the Vishnu Sahasranama.
 
 Narrator | elder | A dying man's answer would be remembered in countless homes.
@@ -2733,6 +3547,12 @@ Narrator | sunrise | What was Bhishma waiting for on his bed of arrows?
 Narrator | shantanu | Long ago, Shantanu had let his son choose the hour of death.
 
 Narrator | stars | Fifty-eight nights had passed since Bhishma fell.
+
+Narrator | arrows | The armies had gone home. A new king sat on the throne.
+
+Narrator | stars | Still the promise made by a father to his young son held firm.
+
+Narrator | sunrise | Bhishma alone could decide when it was time.
 
 Narrator | arrows | Now the sun had turned north. The old warrior called his family close.
 
@@ -2752,6 +3572,12 @@ Narrator | stars | The weapon Ashwatthama had unleashed struck the unborn boy.
 
 Narrator | subhadra | When Uttara gave birth, the room was silent. Subhadra pleaded with Krishna.
 
+Narrator | heart | Everyone in the palace was listening for the same small sound.
+
+Narrator | stars | The child's father had died inside the turning ranks of an army.
+
+Narrator | palace | Would his mother lose the last part of him she could still hold?
+
 Narrator | krishna | Krishna remembered the promise he'd made on the battlefield.
 
 Narrator | lotus | Life returned to the little boy.
@@ -2770,6 +3596,12 @@ Narrator | battlefield | Warriors rushed to avenge their fallen king. Arjuna dre
 
 Narrator | palace | Then his cousin Duhshala appeared with her little grandson.
 
+Narrator | crown | The child was small enough to stand in the shadow of his grandmother.
+
+Narrator | arjuna | Before him stood the man who had killed her husband.
+
+Narrator | heart | She had brought the little boy to ask for a future.
+
 Narrator | abhimanyu | Arjuna remembered what it meant to lose a son.
 
 Narrator | arjuna | His cousin had already lost her husband and her son.
@@ -2785,6 +3617,12 @@ Narrator | yudhishthira | Yudhishthira's royal horse had a year to wander.
 Narrator | arjuna | Arjuna followed it into Manipur, where his son Babruvahana ruled.
 
 Narrator | court | The young king greeted his father with gifts. Arjuna demanded a battle.
+
+Narrator | heart | The son had come prepared to welcome a father.
+
+Narrator | crown | The father had come expecting the challenge of a king.
+
+Narrator | arrows | Neither had imagined their meeting would end on the ground.
 
 Narrator | arrows | His son's arrow struck him down.
 
@@ -2804,6 +3642,12 @@ Narrator | forest | The mongoose told of a hungry family with one small measure 
 
 Narrator | lotus | A guest arrived. Each person gave him their own share.
 
+Narrator | heart | At first the guest had received a single portion.
+
+Narrator | palace | Each time he looked up hungry, another hand reached out.
+
+Narrator | stars | By the time he was satisfied, no one in the family had eaten.
+
 Narrator | stars | Rolling in the crumbs had turned half the mongoose's body to gold.
 
 Narrator | court | It rolled across the royal offering. Nothing happened.
@@ -2817,6 +3661,12 @@ Narrator | palace | Why did Kunti leave her sons just when they could care for h
 Narrator | dhritarashtra+gandhari | After years in the palace, the old king and Gandhari chose forest life.
 
 Narrator | kunti | Kunti stepped forward to guide them.
+
+Narrator | palace | Her sons could give her every comfort now.
+
+Narrator | forest | The road she had chosen would take her away from all of it.
+
+Narrator | heart | One of the brothers had to ask why.
 
 Bhima | bhima+kunti | Mother, why urge us to win if you meant to leave?
 
@@ -2836,6 +3686,12 @@ Narrator | vidura | His uncle had given up food and speech and wandered among th
 
 Narrator | yudhishthira | Yudhishthira recognized him in the distance and hurried after him.
 
+Narrator | forest | All his life the king had listened for that familiar voice in a crowded room.
+
+Narrator | stars | Here there was only the sound of his own steps.
+
+Narrator | heart | He was close enough now to call out.
+
 Narrator | vidura+yudhishthira | Vidura stopped beside a tree. His eyes met the king's.
 
 Narrator | stars | As Vidura's life ended, his strength entered Yudhishthira.
@@ -2851,6 +3707,12 @@ Narrator | forest | The brothers visited their elders in the forest. Vyasa joine
 Narrator | vyasa | Vyasa heard the mothers speak of those they still longed to see.
 
 Narrator | stars | At nightfall, he entered the Ganga and called the fallen warriors.
+
+Narrator | river | The families watched the surface of the river.
+
+Narrator | stars | Out of the dark came the sound of an army on the move.
+
+Narrator | heart | This time the people waiting on the bank ran toward it.
 
 Narrator | karna+arjuna | Karna and Arjuna met without anger. Fathers held their sons.
 
@@ -2870,6 +3732,12 @@ Narrator | court | Young men in Krishna's clan disguised Samba as an expectant m
 
 Narrator | palace | They asked visiting sages to predict what he would give birth to.
 
+Narrator | palace | The young men already knew the answer they expected to hear.
+
+Narrator | stars | Whatever the sages guessed, they planned to laugh.
+
+Narrator | heart | The laughter ended as soon as the sages spoke.
+
 Narrator | stars | The answer was an iron pestle that would destroy their people.
 
 Narrator | river | Terrified, they ground it to powder and scattered it in the sea.
@@ -2885,6 +3753,12 @@ Narrator | sunrise | How did Krishna's people fall without an enemy army?
 Narrator | court | At a seaside gathering, an old quarrel over the war flared up.
 
 Narrator | duel | An accusation became a killing. Men reached for the reeds.
+
+Narrator | lake | A moment earlier those plants had bent in the wind.
+
+Narrator | battlefield | The men on the shore had fought beside each other for years.
+
+Narrator | heart | Now each reached for the nearest thing his hand could grasp.
 
 Narrator | forest | In their fists, the reeds turned to iron clubs.
 
@@ -2902,6 +3776,12 @@ Narrator | forest | Krishna found Balarama seated beneath a tree in deep meditat
 
 Narrator | stars | As he watched, a great white serpent emerged from his brother's mouth.
 
+Narrator | lake | For a moment the shore lay quiet around the two brothers.
+
+Narrator | stars | One journey was ending there beside the waves.
+
+Narrator | river | Another was beginning beneath them.
+
 Narrator | river | It moved toward the ocean, where the serpent kings came to greet it.
 
 Narrator | lotus | Balarama was returning to his eternal form as the serpent Shesha.
@@ -2917,6 +3797,12 @@ Narrator | forest | What did Krishna say to the man who fired the last arrow?
 Narrator | krishna | Krishna rested under a tree. A hunter mistook his foot for a deer.
 
 Narrator | arrows | The iron tip of his arrow came from the last fragment of the cursed pestle.
+
+Narrator | forest | A piece of iron had survived the grinding stone and the sea.
+
+Narrator | arrows | In a hunter's hands it had found a place at the end of a shaft.
+
+Narrator | stars | Its long journey ended beneath a tree.
 
 Narrator | stars | The hunter Jara rushed forward. When he saw Krishna, he fell at his feet.
 
@@ -2936,6 +3822,12 @@ Narrator | river | Behind them, the sea rolled over the streets.
 
 Narrator | arrows | Raiders attacked on the road. Arjuna struggled to string Gandiva.
 
+Narrator | arjuna | Once the sound of that bow had told an army who was coming.
+
+Narrator | chariot | Now the people behind him waited for the sound that meant they were safe.
+
+Narrator | arrows | His fingers searched for the old familiar grip.
+
 Narrator | arjuna | The words for his divine weapons slipped from his memory.
 
 Narrator | vyasa | He went to Vyasa ashamed of the people he couldn't save.
@@ -2954,6 +3846,12 @@ Narrator | draupadi | Draupadi put away her ornaments. The brothers dressed in s
 
 Narrator | arjuna | Arjuna still carried Gandiva and his two quivers.
 
+Narrator | arrows | Those weapons had traveled with him through exile and war.
+
+Narrator | arjuna | He had carried them so long that his hands knew every mark on the bow.
+
+Narrator | river | Now he had to open those hands.
+
 Narrator | river | At the water's edge, he returned them to Varuna.
 
 Narrator | forest | The six travelers turned toward the mountains, their hands empty.
@@ -2969,6 +3867,12 @@ Narrator | forest | Draupadi stumbled and fell. She never rose again.
 Bhima | bhima+yudhishthira | Brother, she walked through every hardship with us. Why her first?
 
 Narrator | yudhishthira | Yudhishthira believed she'd held Arjuna a little closer than the others.
+
+Narrator | heart | Bhima had carried her when the forest paths grew hard.
+
+Narrator | stars | On this journey every traveler had to take each step alone.
+
+Narrator | bhima | He looked back along the path they had climbed.
 
 Narrator | nakula+sahadeva | Then Sahadeva fell, and after him his twin Nakula.
 
@@ -2990,6 +3894,12 @@ Narrator | bhima | A little farther on, Bhima felt his legs give way.
 
 Bhima | bhima | Brother, look at me. What was my fault?
 
+Narrator | bhima | He had once carried his whole family away from a burning house.
+
+Narrator | forest | He had moved trees and broken stone.
+
+Narrator | heart | Now it took all his strength to call to his brother.
+
 Yudhishthira | yudhishthira | You loved a feast. And you loved to boast of your strength.
 
 Narrator | stars | The voice that had called after him so often fell silent.
@@ -3005,6 +3915,12 @@ Narrator | sunrise | Indra came in a shining chariot to collect Yudhishthira.
 Narrator | forest | The dog that had followed him across the world stood beside his feet.
 
 Narrator | stars | Indra told him the animal must stay behind.
+
+Narrator | heart | The animal had asked for no reward along the way.
+
+Narrator | stars | It had simply kept walking whenever the king took another step.
+
+Narrator | crown | Now he could enter heaven only if he left it behind.
 
 Yudhishthira | yudhishthira | He trusted me when I had nothing. How can I abandon him now?
 
@@ -3026,6 +3942,12 @@ Narrator | stars | A guide led him down a terrible path. Familiar voices begged 
 
 Narrator | draupadi | He heard Draupadi. He heard Karna and his brothers.
 
+Narrator | stars | In the dark he could see none of their faces.
+
+Narrator | heart | Yet he knew each voice as clearly as he had known it around a fire in exile.
+
+Narrator | forest | He stopped walking.
+
 Yudhishthira | yudhishthira | Go back without me. If I ease their pain, I'll remain.
 
 Narrator | sunrise | The darkness vanished. The ordeal was over.
@@ -3042,6 +3964,12 @@ Narrator | arrows | One day, hunting a wounded deer, he stopped at a hermitage.
 
 Narrator | forest | A sage sat in silence. Parikshit asked where the deer had gone.
 
+Narrator | forest | The king was tired and thirsty from the chase.
+
+Narrator | stars | He had no way of knowing the sage had taken a vow of silence.
+
+Narrator | crown | He took the silence as a personal insult.
+
 Narrator | stars | No answer came. Angrily, he draped a dead snake around the sage's neck.
 
 Narrator | palace | When the sage's son heard of the insult, he cursed the king.
@@ -3055,6 +3983,12 @@ Narrator | palace | How did a serpent enter a tower guarded against snakes?
 Narrator | crown | Warned of the curse, Parikshit surrounded himself with guards and healers.
 
 Narrator | stars | Six days passed. On the seventh, visitors brought fruit to the king.
+
+Narrator | palace | Guards had watched every entrance for nearly a week.
+
+Narrator | stars | Every visitor had seemed a possible danger.
+
+Narrator | lotus | Who would think to fear a gift small enough to rest in one hand?
 
 Narrator | lotus | Inside one piece, Parikshit spotted a tiny worm.
 
@@ -3076,6 +4010,12 @@ Narrator | forest | The priests began chanting. Snakes fell from trees and rose 
 
 Narrator | stars | Even those who'd never seen the king's father were pulled toward the flames.
 
+Narrator | forest | A single serpent had taken a single life.
+
+Narrator | stars | Now whole families were being drawn from places far beyond the palace.
+
+Narrator | heart | One of those families had a relative who could speak to the king.
+
 Narrator | river | One mother sent her son Astika to save her people.
 
 Narrator | palace | To stop a king, the boy would first have to get past the guards.
@@ -3089,6 +4029,12 @@ Narrator | palace | Astika won over the guards and praised the king's great asse
 Narrator | crown | Delighted, Janamejaya offered him a reward.
 
 Narrator | stars | Above the fire, Takshaka was being drawn closer to the flames.
+
+Narrator | crown | He could have asked for land or as much gold as he could carry.
+
+Narrator | stars | The priests were still speaking the words that drew the serpent down.
+
+Narrator | heart | The boy had only a moment to name his gift.
 
 Narrator | court | Astika asked for one thing. Stop the sacrifice.
 
@@ -3107,6 +4053,18 @@ Narrator | court | At Janamejaya's serpent sacrifice, the king met his ancestor 
 Narrator | vyasa | He asked how his own family had come to fight itself.
 
 Narrator | forest | Vyasa asked his student Vaishampayana to tell him the story.
+
+Narrator | river | Remember the mother who let a little basket drift away?
+
+Narrator | arrows | Remember the boy who learned to shoot beside a figure made of clay?
+
+Narrator | heart | Each had a choice to make long before the armies met.
+
+Narrator | court | Now a king who had nearly ended a whole race was listening.
+
+Narrator | stars | He had already done what so many in his family found impossible.
+
+Narrator | heart | He had heard a young voice ask him to stop, and he had stopped.
 
 Narrator | river | It began long before the battle, with a king beside a river.
 
