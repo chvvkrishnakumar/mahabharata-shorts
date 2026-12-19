@@ -24,7 +24,7 @@ on:
         type: boolean
         default: false
       episode:
-        description: Episode number (blank selects next pending)
+        description: Episode • Enter a number from 1 to 175, e.g. 12, or leave blank for the next pending episode. The script is already saved.
         type: string
         required: false
       batch_size:
