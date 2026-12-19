@@ -97,7 +97,7 @@ def format_timestamp(seconds: float) -> str:
     return f"{m:02d}:{s:02d}"
 
 
-def run_daily(episode: int, landscape: bool = False, pair: bool = False) -> Path:
+def run_daily(episode: int, landscape: bool = False, pair: bool = False, continues: bool = False) -> Path:
     """Invoke daily.py for a single episode and return the path to the generated MP4."""
     python_exe = str(PYTHON) if PYTHON.exists() else sys.executable
     cmd = [python_exe, "-B", str(DAILY_PY), "--episode", str(episode)]
@@ -105,6 +105,8 @@ def run_daily(episode: int, landscape: bool = False, pair: bool = False) -> Path
         cmd.append("--pair")
     if landscape:
         cmd.append("--landscape")
+        if continues:
+            cmd.append("--continues")
 
     mode = "landscape" if landscape else "portrait"
     print(f"[generate] Episode {episode:02d} ({mode}) ...")
@@ -467,7 +469,7 @@ def main():
         batch_nums = [n for group in selected for n in group]
         ready_landscape = []
         for num in batch_nums:
-            path = run_daily(num, landscape=True)
+            path = run_daily(num, landscape=True, continues=num != batch_nums[-1])
             ready_landscape.append((num, episodes[num], path))
     else:
         ready_landscape = []

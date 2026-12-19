@@ -18,7 +18,8 @@ os.environ.setdefault('DYLD_FALLBACK_LIBRARY_PATH','/opt/homebrew/lib:/usr/local
 from cairosvg.surface import PNGSurface
 from cairosvg.parser import Tree
 from imageio_ffmpeg import get_ffmpeg_exe
-from bookends import decorate, ring, TAIL
+from storypot import Bookends
+from bhaagalu import name as episode_name
 import widescreen
 from epic import CAST, ALIASES, PLACES, epic
 from lake_art import vow_scene, scene, g, o, lotus, halo, G, C, ease, doc, lake
@@ -85,13 +86,14 @@ def shade():
     return im
 
 
-def encode_movie(dest,wav,ends,samples,draw_frame,wide=False):
+def encode_movie(dest,cards,ends,samples,draw_frame,wide=False):
     name=dest.stem
     temp=dest.with_name(name+'-partial.mp4')
-    cmd=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720' if wide else '720x1280','-r',str(FPS),'-i','-','-i',wav,
+    cmd=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720' if wide else '720x1280','-r',str(FPS),'-i','-','-i',cards.audio,
          '-c:v','libx264','-threads','3','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',temp]
     start=0
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
+        cards.write(proc.stdin)
         for i,end in enumerate(ends):
             print(name,i+1,flush=True)
             for k in range(start,end):
@@ -100,6 +102,7 @@ def encode_movie(dest,wav,ends,samples,draw_frame,wide=False):
                 frame=draw_frame(i,(k-start)/max(1,end-start-1),level)
                 proc.stdin.write(frame.tobytes())
             start=end
+        cards.write(proc.stdin,closing=True)
     if proc.returncode: raise RuntimeError('encoding failed')
     subprocess.run([ff,'-v','error','-xerror','-i',temp,'-map','0:v','-map','0:a','-f','null','-'],check=True)
     temp.replace(dest)
@@ -205,15 +208,13 @@ def record(beats,folder,series=False):
         gap=12 if i==len(beats)-1 else (6 if line.endswith('?') else 3)
         if series:
             if i==len(beats)-1:
-                gap=TAIL+7
+                gap=12
             elif i==len(beats)-2:
                 gap=8
             elif i==0:
                 gap=7
         pcm.extend([0]*((-len(pcm))%SAMPLES+gap*SAMPLES))
         ends.append(len(pcm)//SAMPLES)
-    if series:
-        ring(pcm,RATE,SAMPLES)
     subprocess.run([ff,'-v','error','-f','s16le','-ar',str(RATE),'-ac','1','-i','-',
                     '-af','highpass=f=65,loudnorm=I=-20:TP=-4:LRA=8','-ar','48000',
                     folder/'narration.wav'],input=pcm.tobytes(),check=True)
@@ -319,7 +320,6 @@ def main():
         if answer not in ('','p','portrait','l','landscape'):
             raise ValueError('Use P for portrait or L for landscape.')
         wide=answer in ('l','landscape')
-    decorate_card=widescreen.decorate if wide else decorate
     if '--check' in sys.argv:
         print(title, len(beats), 'scenes', '1280x720' if wide else '720x1280')
         return
@@ -332,24 +332,25 @@ def main():
         folder=Path(work)
         ends,pcm=record(beats,folder,number is not None)
         def draw(i,t,v):
-            if number is None or i not in (0,len(beats)-1):
-                return frame(beats[i],t,v,wide)
-            length=ends[i]-(ends[i-1] if i else 0)
-            k=round(t*(length-1))
-            last=i==len(beats)-1
-            progress=min(1,k/max(1,length-TAIL-1)) if last else t
-            image=frame(beats[i],progress,v,wide)
-            return decorate_card(image,-1 if last else 0,k,length,last_number if last else number,
-                            book[number].splitlines()[0],book.get(last_number+1,'').partition('\n')[0],
-                            **({'pair_end':last_number} if last_number != number else {}))
+            return frame(beats[i],t,v,wide)
+        if number is None:
+            title_take = folder/'title.wav'
+            narrate(title,title_take,*VOICES['narrator'])
+            takes = [title_take]
+            display = title
+        else:
+            indices = range(number,last_number+1)
+            takes = [ROOT/'title_audio'/f'{i:03}.mp3' for i in indices]
+            display = ' · '.join(episode_name(i) for i in indices)
         video=folder/(slug+'.mp4')
         audio = folder/'narration.wav'
         if number is not None and '--no-bgm' not in sys.argv:
             from score import mix
             audio = mix(ff, folder, pcm, [end/FPS for end in ends],
                         [beat[3] for beat in beats], number)
-        encode_movie(video,audio,ends,pcm,
-                     draw,wide)
+        cards = Bookends(audio,takes,display,'Mahabharatam',FPS,ends[-1],
+                         portrait=not wide,closing='--continues' not in sys.argv)
+        encode_movie(video,cards,ends,pcm,draw,wide)
         dest=out/(datetime.now().strftime('%Y-%m-%d_%H%M%S_%f_')+slug+'.mp4')
         video.rename(dest)
     print('Saved',dest)
