@@ -16,13 +16,13 @@ on:
   workflow_dispatch:
     inputs:
       queue_due:
-        description: Fill outstanding YouTube slots only (uncheck dry_run to upload privately)
+        description: Queue upcoming public releases at their scheduled times
         type: boolean
         default: false
       dry_run:
-        description: Render without uploading or saving state
+        description: Preview only, skip YouTube publishing and saving state
         type: boolean
-        default: true
+        default: false
       episode:
         description: Episode number (blank selects next pending)
         type: string
