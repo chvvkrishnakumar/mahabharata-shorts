@@ -16,7 +16,7 @@ import sys
 import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from youtube_metadata import short_details, compilation_details
+from bhaagalu import short_metadata, chapters_metadata
 
 ROOT = Path(__file__).resolve().parent
 PYTHON = ROOT / ".venv" / "bin" / "python"
@@ -397,7 +397,6 @@ def main():
         if ep_num not in episodes:
             raise ValueError(f"Episode {ep_num} not found in Mahabharata.txt (available: {list(episodes)})")
 
-        ep_title = episodes[ep_num]
         key = str(ep_num)
 
         # 1. Generate & upload vertical Short
@@ -416,21 +415,7 @@ def main():
         if not args.no_upload and not short_entry.get("youtube_id"):
             if youtube is None and not args.dry_run:
                 youtube = get_youtube_client()
-            short_yt_title = f"Mahabharata Ep {ep_num:02d}: {ep_title} #Shorts"
-            short_desc, short_tags = short_details(
-                ep_num, ep_title, BOOK_PATH.read_text(encoding="utf-8-sig"))
-            if pair:
-                second = episodes[ep_num+1]
-                label = f"Mahabharata Ep {ep_num:02d}–{ep_num+1:02d}"
-                short_yt_title = f"{label}: {ep_title} & {second} #Shorts"
-                if len(short_yt_title) > 100:
-                    short_yt_title = f"{label}: {ep_title[:65]} #Shorts"
-                _, extra = short_details(ep_num+1, second, BOOK_PATH.read_text(encoding="utf-8-sig"))
-                short_tags = list(dict.fromkeys(short_tags + extra))
-                while sum(len(t)+3 for t in short_tags) > 450:
-                    short_tags.pop()
-                short_desc = (f"{label}\n{ep_num}. {ep_title}\n{ep_num+1}. {second}\n\n"
-                              + short_desc.split("\n\n")[0] + "\n\n#Mahabharata #Shorts")
+            short_yt_title, short_desc, short_tags = short_metadata(ep_num, pair)
             vid, confirmed = upload_to_youtube(
                 youtube,
                 short_path,
@@ -509,7 +494,7 @@ def main():
     comp_path = COMPILATIONS_DIR / comp_slug
     comp_path, chapters = compile_landscape(ready_landscape, comp_path)
 
-    comp_title, comp_desc, comp_tags = compilation_details(chapters)
+    comp_title, comp_desc, comp_tags = chapters_metadata(chapters)
 
     if args.scheduled and scheduled_limit(state, True, datetime.now(IST)):
         print("Compilation missed its publishing window. Keeping the batch queued.")
