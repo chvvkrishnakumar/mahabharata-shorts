@@ -21,6 +21,8 @@ from imageio_ffmpeg import get_ffmpeg_exe
 from storypot import Bookends
 from bhaagalu import name as episode_name
 import widescreen
+import staging
+import cinema
 from epic import CAST, ALIASES, PLACES, epic
 from lake_art import vow_scene, scene, g, o, lotus, halo, G, C, ease, doc, lake
 
@@ -284,7 +286,7 @@ def episodes():
 
 
 def main():
-    text=(ROOT/'Daily Story.txt').read_text(encoding='utf-8-sig')
+    text='' if '--episode' in sys.argv else (ROOT/'Daily Story.txt').read_text(encoding='utf-8-sig')
     number=None
     choice=re.fullmatch(r'episode +([0-9]+)',text.strip(),re.I)
     if '--episode' in sys.argv or choice:
@@ -306,12 +308,14 @@ def main():
         number=int(answer)
         text=f'Episode {number:02d} '+book[number]
     title,beats=parse(text)
+    shots=staging.plan(beats,number)
     last_number = number
     if '--pair' in sys.argv:
         if number is None or number + 1 not in book or '--landscape' in sys.argv:
             raise ValueError('Pairing needs two consecutive portrait episodes.')
         last_number = number + 1
         _, second = parse(book[last_number])
+        shots.extend(staging.plan(second,last_number))
         beats.extend(second)
         title = f'Episodes {number:02d}-{last_number:02d} ' + book[number].splitlines()[0]
     wide='--landscape' in sys.argv
@@ -331,8 +335,12 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT,prefix='.render-') as work:
         folder=Path(work)
         ends,pcm=record(beats,folder,number is not None)
+        classic='--classic' in sys.argv
         def draw(i,t,v):
-            return frame(beats[i],t,v,wide)
+            if classic:return frame(beats[i],t,v,wide)
+            start=ends[i-1] if i else 0
+            seconds=(start+t*(ends[i]-start-1))/FPS
+            return cinema.render(shots[i],beats[i],t,seconds,v,wide)
         if number is None:
             title_take = folder/'title.wav'
             narrate(title,title_take,*VOICES['narrator'])
@@ -350,6 +358,7 @@ def main():
                         [beat[3] for beat in beats], number)
         cards = Bookends(audio,takes,display,'Mahabharatam',FPS,ends[-1],
                          portrait=not wide,closing='--continues' not in sys.argv)
+        if not classic:cards.shot=shots[0]
         encode_movie(video,cards,ends,pcm,draw,wide)
         dest=out/(datetime.now().strftime('%Y-%m-%d_%H%M%S_%f_')+slug+'.mp4')
         video.rename(dest)

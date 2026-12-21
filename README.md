@@ -47,3 +47,19 @@ Only scheduled main runs with both INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USERNAME
 The workflow checks the username and uses the next pending Instagram episode. If YouTube rendered the same portrait during the run, it reuses that file. Otherwise it renders a fresh portrait. Landscape compilations stay on YouTube. Instagram gets its own caption and hashtags.
 
 The reels-transfer prerelease briefly hosts the public MP4 so Meta can fetch it. The workflow tries to delete that asset before publishing. Check for leftover assets if a job is interrupted. Check Instagram before clearing any uncertain pending_reel entry. Upload history in automation_state.json is public. Never commit access tokens.
+
+## Cinematic renderer
+
+The scheduled Shorts, individual chapters, Reels and landscape compilations share the same renderer. Run a local preview with the installed voice archive and renderer dependencies.
+
+```sh
+python daily.py --episode 31 --pair
+python daily.py --episode 25 --landscape
+python -m unittest test_cinema test_publish_schedule
+```
+
+The optional `--classic` flag selects the original visual treatment for a local comparison. It keeps the same narration and music. No upload is performed by daily.py.
+
+The story text is unchanged. The staging module reads the original shot labels, identifies characters in the surrounding dialogue and creates a shot plan per chapter. The plans stay separate when two chapters share a title and soundtrack. Chapters 25, 31–34 and 39 have dedicated sequences. Other chapters use the shared staging rules and selected story-specific cutaways. Check new scripts for ambiguous speakers, ages and props before scheduling.
+
+The renderer composites hand-coded animated figures, props and effects over original AI-generated background paintings. The two scenery sheets contain four settings each, with a separate underwater painting. The title illustrations for Chapters 25, 31 and 39 are more detailed than the moving stage figures. The production engine uses the same 24 fps timing, portrait and landscape dimensions and voice files in both modes.

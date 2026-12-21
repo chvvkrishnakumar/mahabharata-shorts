@@ -172,5 +172,10 @@ class Bookends:
 
     def write(self,pipe,closing=False):
         count=self.tail if closing else self.start
-        for data in frames(self.size,self.series,self.title,count,self.fps,closing):
+        if hasattr(self,'shot'):
+            from cinema import titles
+            stream=titles(self.size,self.title,count,self.fps,self.shot,closing)
+        else:
+            stream=frames(self.size,self.series,self.title,count,self.fps,closing)
+        for data in stream:
             pipe.write(data)
