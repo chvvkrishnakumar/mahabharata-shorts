@@ -1,4 +1,4 @@
-"""Turn one English story into a captioned short using the existing offline voices."""
+"""Render the series in Telugu with English captions, or an English standalone story."""
 import math
 import re
 import subprocess
@@ -23,6 +23,7 @@ from bhaagalu import name as episode_name
 import widescreen
 import staging
 import cinema
+import telugu
 from epic import CAST, ALIASES, PLACES, epic
 from lake_art import vow_scene, scene, g, o, lotus, halo, G, C, ease, doc, lake
 
@@ -88,11 +89,11 @@ def shade():
     return im
 
 
-def encode_movie(dest,cards,ends,samples,draw_frame,wide=False):
+def encode_movie(dest,cards,ends,samples,draw_frame,wide=False,language="tel"):
     name=dest.stem
     temp=dest.with_name(name+'-partial.mp4')
     cmd=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720' if wide else '720x1280','-r',str(FPS),'-i','-','-i',cards.audio,
-         '-c:v','libx264','-threads','3','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',temp]
+         '-c:v','libx264','-threads','3','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-metadata:s:a:0','language='+language,'-disposition:a:0','default','-movflags','+faststart',temp]
     start=0
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         cards.write(proc.stdin)
@@ -184,7 +185,10 @@ def layout(line,n):
     raise ValueError(f'Line {n} is too long. Split it across two scene lines.')
 
 
-def record(beats,folder,series=False):
+def record(beats,folder,dialogue=None):
+    series = dialogue is not None
+    if series and len(dialogue) != len(beats):
+        raise ValueError("Dialogue and shot counts differ")
     pcm=array('h')
     ends=[]
     for i,(n,voice,shot,line,(_,rows)) in enumerate(beats):
@@ -193,10 +197,10 @@ def record(beats,folder,series=False):
             pcm.extend([0]*(4*SAMPLES))
         take=folder/'voice.wav'
         try:
-            sid,speed=VOICES[voice]
-            if series and voice=='narrator' and i in (0,len(beats)-1):
-                speed=1.02 if i==0 else .99
-            narrate(line,take,sid,speed)
+            if series:
+                telugu.speak(dialogue[i],voice,take)
+            else:
+                narrate(line,take,*VOICES[voice])
         except ValueError as exc:
             skipped=re.findall(r"OOV word skipped: '(.+?)'\s*\n",str(exc))
             if skipped:
@@ -309,6 +313,7 @@ def main():
         text=f'Episode {number:02d} '+book[number]
     title,beats=parse(text)
     shots=staging.plan(beats,number)
+    dialogue = list(telugu.lines(number, beats)) if number is not None else None
     last_number = number
     if '--pair' in sys.argv:
         if number is None or number + 1 not in book or '--landscape' in sys.argv:
@@ -316,6 +321,7 @@ def main():
         last_number = number + 1
         _, second = parse(book[last_number])
         shots.extend(staging.plan(second,last_number))
+        dialogue.extend(telugu.lines(last_number, second))
         beats.extend(second)
         title = f'Episodes {number:02d}-{last_number:02d} ' + book[number].splitlines()[0]
     wide='--landscape' in sys.argv
@@ -334,7 +340,7 @@ def main():
         slug+='-Landscape'
     with tempfile.TemporaryDirectory(dir=ROOT,prefix='.render-') as work:
         folder=Path(work)
-        ends,pcm=record(beats,folder,number is not None)
+        ends,pcm=record(beats,folder,dialogue)
         classic='--classic' in sys.argv
         def draw(i,t,v):
             if classic:return frame(beats[i],t,v,wide)
@@ -361,7 +367,7 @@ def main():
         if not classic:
             cards.shot=shots[0]
             cards.final_shot=shots[-1]
-        encode_movie(video,cards,ends,pcm,draw,wide)
+        encode_movie(video,cards,ends,pcm,draw,wide,'tel' if number is not None else 'eng')
         dest=out/(datetime.now().strftime('%Y-%m-%d_%H%M%S_%f_')+slug+'.mp4')
         video.rename(dest)
     print('Saved',dest)

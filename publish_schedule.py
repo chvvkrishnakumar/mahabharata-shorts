@@ -17,6 +17,11 @@ def release(item):
 
 def plan(state, episodes, now):
     now = now.astimezone(IST)
+    start = datetime.fromisoformat(state["start_at"]) if state.get("start_at") else None
+    horizon = now + timedelta(days=1)
+    # Once launch day enters the queue, reserve its five Shorts together.
+    if start and now < start <= horizon:
+        horizon = max(horizon, datetime.combine(start.date(), SHORT_TIMES[-1], IST))
     shorts = state["shorts"]
     # Both editions occupy real YouTube slots. Only the active edition
     # contributes chapter progress or material for a compilation.
@@ -39,7 +44,8 @@ def plan(state, episodes, now):
         if len(uploaded) < len(episodes) and len(times) < len(SHORT_TIMES):
             for clock in SHORT_TIMES:
                 at = datetime.combine(day, clock, IST)
-                if now + LEAD <= at <= now + timedelta(days=1) and at > max(videos.values(), default=now):
+                if (now + LEAD <= at <= horizon
+                        and (start is None or at >= start) and at > max(videos.values(), default=now)):
                     return "short", at
         at = datetime.combine(day, time(16, 45), IST)
         if (now + LEAD <= at <= now + timedelta(days=1) and day not in comp_days
@@ -49,6 +55,8 @@ def plan(state, episodes, now):
 
 
 def reel_due(state, now):
+    if state.get("start_at") and now < datetime.fromisoformat(state["start_at"]):
+        return False
     return time(7) <= now.time() < time(14, 15) and not any(
         item.get("date") == now.date().isoformat() for item in state.get("reels", {}).values())
 

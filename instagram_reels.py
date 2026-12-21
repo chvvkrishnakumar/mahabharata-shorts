@@ -11,8 +11,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from automate import BOOK_PATH, OUTPUT_DIR, load_state, parse_episodes, run_daily, save_state
-from youtube_metadata import short_details
+from automate import OUTPUT_DIR, load_state, parse_episodes, run_daily, save_state
+from bhaagalu import discover, spoken_name
 
 RELEASE = "reels-transfer"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -52,10 +52,8 @@ def transfer(path):
 
 
 def caption(n, title):
-    desc, _ = short_details(n, title, BOOK_PATH.read_text(encoding="utf-8-sig"))
-    hook = desc.split("\n\n")[0]
-    tags = desc.splitlines()[-1].replace("#Shorts", "#MahabharataStories")
-    return f"{hook}\n\nEpisode {n} · {title}\nMahabharata in English\nWatch on YouTube · youtube.com/@playeruknown007\n\n{tags}"
+    hook, hashtags, _ = discover([n], "reel")
+    return f"{hook}\n\n{spoken_name(n)} · Mahabharatam in Telugu · Episode {n}\nWatch on YouTube · youtube.com/@storypot07\n\n{hashtags}"
 
 
 def portrait(n):

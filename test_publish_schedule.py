@@ -85,6 +85,9 @@ class ScheduleTests(unittest.TestCase):
                 result = upload_to_youtube(api, Path("test.mp4"), "Test", "", [],
                                            privacy="public", publish_at=target.isoformat())
             self.assertEqual(result, ("test", confirmed))
+            snippet = insert.call_args.kwargs["body"]["snippet"]
+            self.assertEqual(snippet["defaultAudioLanguage"], "te")
+            self.assertEqual(snippet["defaultLanguage"], "te")
             sent = insert.call_args.kwargs["body"]["status"]
             self.assertEqual(sent["privacyStatus"], "private")
             self.assertEqual(sent["publishAt"], target.isoformat())

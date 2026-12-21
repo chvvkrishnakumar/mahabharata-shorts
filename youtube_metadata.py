@@ -27,11 +27,11 @@ Vishnu Parikshit Janamejaya Astika Kurukshetra Chakravyuha Indraprastha
 def keywords(topics, text, short):
     names = list(dict.fromkeys(w for w in re.findall(r"[A-Za-z]+", " ".join(topics)+" "+text)
                                if w in NAMES))
-    tags = ["Mahabharata", "Mahabharat", "Mahabharata in English",
+    tags = ["Mahabharata", "Mahabharat", "Mahabharata in Telugu",
             "Mahabharata Shorts" if short else "Mahabharata compilation", *topics]
     if any(t in ("Karma Yoga", "The restless mind", "Bhakti Yoga", "Vishvarupa",
                  "Arjuna's dilemma") for t in topics):
-        tags.extend(["Bhagavad Gita", "Bhagavad Gita in English"])
+        tags.extend(["Bhagavad Gita", "Bhagavad Gita in Telugu"])
         names.insert(0, "BhagavadGita")
     tags.extend(n for n in names[:5] if n != "BhagavadGita")
     tags.extend(SPELLINGS[n] for n in names[:3] if n in SPELLINGS)
@@ -54,7 +54,7 @@ def short_details(number, title, book):
     hook = lines[0] if lines else title
     if len(lines)>1 and lines[1].split()[0] not in {"He", "She", "They", "His", "Her", "It", "That", "Then"}:
         hook += " " + lines[1]
-    description = (f"{hook}\n\nMahabharata in English · Episode {number} · {topic}\n"
+    description = (f"{hook}\n\nMahabharata in Telugu · Episode {number} · {topic}\n"
                    f"An illustrated retelling of the Indian epic.\n\n{hashtags}")
     return description, tags
 
@@ -73,7 +73,7 @@ def compilation_details(chapters):
     tags, hashtags = keywords(topics, "", False)
     title = f"{headline} | Mahabharata {label}"
     if len(title)>100:
-        title = f"Mahabharata in English | {label}"
+        title = f"Mahabharata in Telugu | {label}"
     times = "\n".join(f"{ts} Episode {n} · {t}" for ts,n,t in chapters)
-    desc = f"{headline}\nMahabharata in English · {label}\n\nChapters\n{times}\n\n{hashtags}"
+    desc = f"{headline}\nMahabharata in Telugu · {label}\n\nChapters\n{times}\n\n{hashtags}"
     return title, desc, tags

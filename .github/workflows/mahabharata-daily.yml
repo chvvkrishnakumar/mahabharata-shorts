@@ -9,6 +9,9 @@ on:
       - .github/workflows/mahabharata-daily.yml
       - .github/workflows/release-clock.yml
       - '.engine/**'
+      - telugu.json
+      - bhaagalu.py
+      - test_telugu.py
       - test_motion.py
       - test_cinema.py
       - storypot.py
@@ -86,42 +89,21 @@ jobs:
   verify-linux:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.14"
       - name: Install verified speech engine
-        env:
-          VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
         run: bash .engine/setup-linux.sh
       - name: Check every script and render a sample in both formats
         run: |
-          python -B -m unittest test_cinema test_motion
-          python -B - <<'PYTHON'
-          import daily as d
-          from pathlib import Path
-          samples=[('narrator','Why did a king come home afraid to face his son?'),('shantanu',"I've already given that future to Devavrata."),('devavrata','I will never marry. I will never have children.')]
-          out=Path('voice-check')
-          out.mkdir(exist_ok=True)
-          for speaker,line in samples:
-              sid,speed=d.VOICES[speaker]
-              d.narrate(line,out/(speaker+'.wav'),sid,speed)
-          for story in d.episodes().values():
-              d.parse(story)
-          PYTHON
-          printf 'Test\nNarrator | river | A king stood beside the river.\n' > 'Daily Story.txt'
-          python -B daily.py
-          python -B daily.py --landscape
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voice-comparison
-          path: voice-check/*.wav
-          retention-days: 1
+          python -B -m unittest test_cinema test_motion test_telugu
+          python -B daily.py --episode 1
+          python -B daily.py --episode 1 --landscape
 
   render:
     needs: scheduler
@@ -143,7 +125,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.14"
 
       - name: Check outstanding slots against latest main
         id: slots
@@ -174,8 +156,6 @@ jobs:
       - name: Prepare renderer and verify voice download
         id: prepare
         if: steps.gate.outputs.ready == 'yes'
-        env:
-          VOICE_MODEL_URL: ${{ secrets.VOICE_MODEL_URL }}
         run: |
           bash .engine/setup-linux.sh
           if [[ "$DRY" != true ]]; then python -m pip install -r requirements-youtube.txt; fi

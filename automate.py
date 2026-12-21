@@ -170,6 +170,7 @@ def compile_landscape(ep_files: list[tuple[int, str, Path]], out_path: Path) -> 
                 "-map", "[v]", "-map", "[a]",
                 "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                "-metadata:s:a:0", "language=tel", "-disposition:a:0", "default",
                 "-movflags", "+faststart",
                 str(out_path),
             ]
@@ -280,6 +281,8 @@ def upload_to_youtube(
             "description": description[:5000],
             "tags": tags,
             "categoryId": category_id,
+            "defaultLanguage": "te",
+            "defaultAudioLanguage": "te",
         },
         "status": status_body,
     }
@@ -300,6 +303,8 @@ def upload_to_youtube(
         print(f"::warning::Requested {requested}, received {actual}. Check YouTube Studio.")
     video_id = response["id"]
     print(f"[upload] Done: https://youtu.be/{video_id}")
+    audio_language = response.get("snippet", {}).get("defaultAudioLanguage")
+    print(f"[upload] YouTube audio language: {audio_language or 'unreported'}")
     confirmed = True
     if publish_at:
         reported = response.get("status", {}).get("publishAt") or ""

@@ -1,12 +1,14 @@
 # Mahabharata Shorts
 
-Every 15 minutes, GitHub Actions checks the next 24 hours of YouTube releases. The Ubuntu job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. Starting at Episode 7, automatic YouTube Shorts combine two consecutive chapters in one video, with one opening and a preview of the next chapter. A lone remaining chapter can publish on its own. Explicit episode selections still render a single chapter. A compilation can release at 4:45 PM IST after five distinct Shorts in the batch, including both chapters of each pair. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. New manual runs publish publicly by default. Check dry_run for a preview.
+Numbered chapters use Telugu narration and character voices with English captions. The Telugu edition starts at Chapter 1 on December 22, 2026 at 7 AM IST. The previous English cinematic uploads are preserved under `english_cinematic` in automation_state.json. Their visibility must be managed in YouTube Studio.
+
+The release clock requests a check every 15 minutes. GitHub may run these checks late. Once the first release is within 24 hours the uploader prepares all five launch-day Shorts. After launch it checks the next 24 hours of YouTube releases. The Ubuntu job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. Starting at Episode 7, automatic YouTube Shorts combine two consecutive chapters in one video, with one opening and a preview of the next chapter. A lone remaining chapter can publish on its own. Explicit episode selections still render a single chapter. A compilation can release at 4:45 PM IST after five distinct Shorts in the batch, including both chapters of each pair. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. New manual runs publish publicly by default. Check dry_run for a preview.
 
 [Browse the 175 episodes by story and compilation](EPISODES.md)
 
 ## Add an episode
 
-Append a numbered section to Mahabharata.txt and push it to main. Keep previously uploaded sections in place so the landscape renderer can reuse them. Use the existing episode as a guide for supported speakers and scenes.
+Keep the English captions and shot cues in Mahabharata.txt. Add one Telugu line per cue in telugu.json. Each chapter's source field holds the SHA-256 of the trimmed English dialogue joined with line feeds and no final newline. Changing the source requires checking the translation and updating this field. Update spoken.txt, bhaagalu.txt, title_audio, topics.json and the shot directions for new chapters. Run `python -m unittest test_telugu` before pushing to main. Keep previously uploaded sections in place so the landscape renderer can reuse them. Use the existing episode as a guide for supported speakers and scenes.
 
 ```text
 ## **Episode 176: A Promise by the River**
@@ -34,7 +36,7 @@ python automate.py --auth-only
 gh secret set YOUTUBE_TOKEN_JSON < token.json
 ```
 
-Keep both JSON files out of Git. Setting the token enables scheduled uploads. Without it, scheduled runs skip rendering. VOICE_MODEL_URL points to the voice archive on the voice-v1 release. The workflow verifies its SHA-256 digest before extraction.
+Keep both JSON files out of Git. Setting the token enables scheduled uploads. Without it, scheduled runs skip rendering. The series uses the Hima Telugu ONNX model. On Python 3.14 install `python -m pip install -r .engine/requirements.txt imageio-ffmpeg` and run `python .engine/get_telugu.py`. The installer checks files against .engine/voice-files.json. The legacy English engine is used only for unnumbered standalone stories. The first ten chapters have hand-written Telugu adaptations. Later chapters use local IndicTrans2 translations with selected edits and may need additional review.
 
 ## Upload history
 
@@ -64,6 +66,6 @@ All 175 chapters have line-by-line staging. The six original directed sequences 
 
 Run `python -m unittest test_motion` to render three small foreground samples of every shot in both formats in memory. This catches identical sampled sequences and frozen subjects without relying on text or scenery. It cannot measure perceived similarity or certify every video frame.
 
-The cinematic run starts at Chapter 1. The original YouTube ledger lives under `original` and stays separate from new uploads and compilation batches. Instagram progress stays independent.
+The original YouTube ledger lives under `original` and stays separate from new uploads and compilation batches. Instagram progress stays independent.
 
 The renderer composites hand-coded animated figures, props and effects over original AI-generated background paintings. The two scenery sheets contain four settings each, with a separate underwater painting. The title illustrations for Chapters 25, 31 and 39 are more detailed than the moving stage figures. The production engine uses the same 24 fps timing, portrait and landscape dimensions and voice files in both modes.
