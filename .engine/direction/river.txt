@@ -1,0 +1,10 @@
+1 N:vyasa:unroll F:vyasa:stride F:vyasa:summon H:shantanu+attendant+fisherman:enter H:shantanu:lineage R:shantanu:deer R:shantanu+ganga:approach R:ganga+shantanu:warn G:shantanu+ganga:vow G:ganga+shantanu:wed R:ganga:lotusBirth
+2 H:shantanu:refuse:grief R:ganga+shantanu:carry R:ganga:ripples N:shantanu:grieve R:ganga:cradle R:shantanu+ganga:stop R:ganga+shantanu:exit R:shantanu:reach
+3 R:ganga:turn R:ganga+shantanu:reveal M:vasu:theft M:hermit+vasu:command M:ganga+vasu:listen N:ganga:stars R:shantanu+ganga:plead R:vasu:lower R:ganga:lift
+4 R:devavrata:draw R:shantanu:stride R:devavrata:dam R:devavrata:vanish R:shantanu:summon R:ganga+devavrata:enter R:ganga+devavrata+shantanu:offer H:devavrata+shantanu:salute
+5 H:bharata:crown F:youngbharata:chase F:youngbharata:cub H:shakuntala+youngbharata+dushyanta:enter H:shakuntala+dushyanta:point H:dushyanta:recoil H:bharata:rise G:shantanu:branch
+6 W:kuru:kneel M:kuru:enter M:kuru:plough M:indra+kuru:approach M:kuru+indra:plead M:indra+kuru:bless M:kuru:harvest W:arjuna+duryodhana:clash
+7 N:shantanu:retreat R:satyavati+attendant:sail R:shantanu+satyavati:offer R:satyavati+shantanu:point R:fisherman+shantanu:approach R:fisherman+shantanu:answer R:shantanu+fisherman:refuse R:fisherman+shantanu:argue G:shantanu:lotus R:shantanu:price F:shantanu:horse H:shantanu+devavrata:hide
+8 F:devavrata+shantanu:ride F:devavrata+adhiratha:listen R:devavrata:stride R:devavrata+fisherman:approach R:devavrata+fisherman:offer R:fisherman+devavrata:warn R:fisherman+devavrata:point R:devavrata:lower R:devavrata:turn R:devavrata:vow M:devavrata:shower R:bhishma:salute
+9 W:elder:arrows H:bhishma+satyavati+shantanu:enter H:shantanu+bhishma:recoil H:shantanu+bhishma:grieve H:bhishma+shantanu:embrace H:shantanu:offer H:bhishma:bow H:shantanu+bhishma:bless M:bhishma:hour W:elder:shield N:elder:pray
+10 G:satyavati+youngchitrangada+youngvichitravirya:embrace N:bhishma:mourn H:chitrangada:crown M:gandharva:listen M:gandharva:reveal W:gandharva+chitrangada:draw W:chitrangada+gandharva:argue W:gandharva+chitrangada:volley W:chitrangada+gandharva:fall H:satyavati:grieve H:youngvichitravirya+bhishma:rise

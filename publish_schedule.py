@@ -18,21 +18,27 @@ def release(item):
 def plan(state, episodes, now):
     now = now.astimezone(IST)
     shorts = state["shorts"]
+    # Both editions occupy real YouTube slots. Only the active edition
+    # contributes chapter progress or material for a compilation.
+    original = state.get("original", {})
+    reserved = [] if original.get("shorts_private") else list(original.get("shorts", {}).values())
+    compilations = state["compilations"] + original.get("compilations", [])
     if any(item.get("schedule_confirmed") is False
-           for item in [*shorts.values(), *state["compilations"]]):
+           for item in [*shorts.values(), *reserved, *compilations]):
         print("::warning::YouTube queue paused. Review unconfirmed release in YouTube Studio.")
         return "idle", None
     uploaded = {n: release(shorts[str(n)]) for n in episodes
                 if shorts.get(str(n), {}).get("youtube_id")}
     batch = pending_groups(episodes, state)[:5]
     videos = {shorts[str(n)]["youtube_id"]: at for n, at in uploaded.items()}
-    comp_days = {release(c).date() for c in state["compilations"] if c.get("youtube_id")}
+    videos.update({item["youtube_id"]: release(item) for item in reserved if item.get("youtube_id")})
+    comp_days = {release(c).date() for c in compilations if c.get("youtube_id")}
     for day in (now.date(), now.date() + timedelta(days=1)):
         times = [dt for dt in videos.values() if dt.date() == day]
         if len(uploaded) < len(episodes) and len(times) < len(SHORT_TIMES):
             for clock in SHORT_TIMES:
                 at = datetime.combine(day, clock, IST)
-                if now + LEAD <= at <= now + timedelta(days=1) and at > max(times, default=now):
+                if now + LEAD <= at <= now + timedelta(days=1) and at > max(videos.values(), default=now):
                     return "short", at
         at = datetime.combine(day, time(16, 45), IST)
         if (now + LEAD <= at <= now + timedelta(days=1) and day not in comp_days

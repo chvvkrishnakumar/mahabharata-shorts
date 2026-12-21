@@ -1,333 +1,340 @@
 {
-  "shorts": {
-    "1": {
-      "youtube_id": "SwHjaq9IDjE",
-      "uploaded_at": "2026-12-18T06:13:03.302597+00:00"
+  "original": {
+    "shorts": {
+      "1": {
+        "youtube_id": "SwHjaq9IDjE",
+        "uploaded_at": "2026-12-18T06:13:03.302597+00:00"
+      },
+      "2": {
+        "youtube_id": "BoSx6yJFFME",
+        "uploaded_at": "2026-12-18T06:35:16.015228+00:00"
+      },
+      "3": {
+        "youtube_id": "h1CDfg4te6c",
+        "publish_at": "2026-12-18T10:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T09:56:19.826830+00:00",
+        "schedule_source": "studio_user_confirmed"
+      },
+      "4": {
+        "youtube_id": "wKG4HcP5pDk",
+        "publish_at": "2026-12-18T10:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T09:57:16.092174+00:00",
+        "schedule_source": "studio_user_confirmed"
+      },
+      "5": {
+        "youtube_id": "OWOTfKg_sA0",
+        "publish_at": "2026-12-18T11:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T09:58:12.578385+00:00",
+        "schedule_source": "studio_user_confirmed"
+      },
+      "6": {
+        "youtube_id": "u9YFwoHyTHU",
+        "publish_at": "2026-12-19T08:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T09:59:11.121097+00:00"
+      },
+      "7": {
+        "youtube_id": "yA-tg-X-SjM",
+        "publish_at": "2026-12-19T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
+        "episodes": [
+          7,
+          8
+        ]
+      },
+      "8": {
+        "youtube_id": "yA-tg-X-SjM",
+        "publish_at": "2026-12-19T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
+        "episodes": [
+          7,
+          8
+        ]
+      },
+      "9": {
+        "youtube_id": "C0AeandyJNk",
+        "publish_at": "2026-12-20T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T02:47:18.998740+00:00",
+        "episodes": [
+          9,
+          10
+        ]
+      },
+      "10": {
+        "youtube_id": "C0AeandyJNk",
+        "publish_at": "2026-12-20T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T02:47:18.998740+00:00",
+        "episodes": [
+          9,
+          10
+        ]
+      },
+      "11": {
+        "youtube_id": "_3kBS9MBhL4",
+        "publish_at": "2026-12-20T04:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:42:33.765039+00:00",
+        "episodes": [
+          11,
+          12
+        ]
+      },
+      "12": {
+        "youtube_id": "_3kBS9MBhL4",
+        "publish_at": "2026-12-20T04:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:42:33.765039+00:00",
+        "episodes": [
+          11,
+          12
+        ]
+      },
+      "13": {
+        "youtube_id": "Xs33dTaEM4s",
+        "publish_at": "2026-12-20T07:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:45:03.027493+00:00",
+        "episodes": [
+          13,
+          14
+        ]
+      },
+      "14": {
+        "youtube_id": "Xs33dTaEM4s",
+        "publish_at": "2026-12-20T07:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:45:03.027493+00:00",
+        "episodes": [
+          13,
+          14
+        ]
+      },
+      "15": {
+        "youtube_id": "LgIP5nbf9jU",
+        "publish_at": "2026-12-20T08:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:47:39.801249+00:00",
+        "episodes": [
+          15,
+          16
+        ]
+      },
+      "16": {
+        "youtube_id": "LgIP5nbf9jU",
+        "publish_at": "2026-12-20T08:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T08:47:39.801249+00:00",
+        "episodes": [
+          15,
+          16
+        ]
+      },
+      "17": {
+        "youtube_id": "TLAzGcSUm-0",
+        "publish_at": "2026-12-20T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T12:02:12.947746+00:00",
+        "episodes": [
+          17,
+          18
+        ]
+      },
+      "18": {
+        "youtube_id": "TLAzGcSUm-0",
+        "publish_at": "2026-12-20T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-19T12:02:12.947746+00:00",
+        "episodes": [
+          17,
+          18
+        ]
+      },
+      "19": {
+        "youtube_id": "IFa44mquZYY",
+        "publish_at": "2026-12-21T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T05:45:07.826586+00:00",
+        "episodes": [
+          19,
+          20
+        ]
+      },
+      "20": {
+        "youtube_id": "IFa44mquZYY",
+        "publish_at": "2026-12-21T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T05:45:07.826586+00:00",
+        "episodes": [
+          19,
+          20
+        ]
+      },
+      "21": {
+        "youtube_id": "3Bv3eqg667Y",
+        "publish_at": "2026-12-21T04:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T05:47:30.445959+00:00",
+        "episodes": [
+          21,
+          22
+        ]
+      },
+      "22": {
+        "youtube_id": "3Bv3eqg667Y",
+        "publish_at": "2026-12-21T04:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T05:47:30.445959+00:00",
+        "episodes": [
+          21,
+          22
+        ]
+      },
+      "23": {
+        "youtube_id": "nu7KbLyUmm0",
+        "publish_at": "2026-12-21T07:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:16:06.375865+00:00",
+        "episodes": [
+          23,
+          24
+        ]
+      },
+      "24": {
+        "youtube_id": "nu7KbLyUmm0",
+        "publish_at": "2026-12-21T07:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:16:06.375865+00:00",
+        "episodes": [
+          23,
+          24
+        ]
+      },
+      "25": {
+        "youtube_id": "bZEQ4DgHO1I",
+        "publish_at": "2026-12-21T08:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:18:23.756774+00:00",
+        "episodes": [
+          25,
+          26
+        ]
+      },
+      "26": {
+        "youtube_id": "bZEQ4DgHO1I",
+        "publish_at": "2026-12-21T08:45:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:18:23.756774+00:00",
+        "episodes": [
+          25,
+          26
+        ]
+      },
+      "27": {
+        "youtube_id": "-diJ-h8KCiw",
+        "publish_at": "2026-12-21T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:20:46.194140+00:00",
+        "episodes": [
+          27,
+          28
+        ]
+      },
+      "28": {
+        "youtube_id": "-diJ-h8KCiw",
+        "publish_at": "2026-12-21T10:00:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-20T11:20:46.194140+00:00",
+        "episodes": [
+          27,
+          28
+        ]
+      },
+      "29": {
+        "youtube_id": "3v_XKNTS34M",
+        "publish_at": "2026-12-22T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-21T02:46:15.284194+00:00",
+        "episodes": [
+          29,
+          30
+        ]
+      },
+      "30": {
+        "youtube_id": "3v_XKNTS34M",
+        "publish_at": "2026-12-22T01:30:00+00:00",
+        "schedule_confirmed": true,
+        "uploaded_at": "2026-12-21T02:46:15.284194+00:00",
+        "episodes": [
+          29,
+          30
+        ]
+      }
     },
-    "2": {
-      "youtube_id": "BoSx6yJFFME",
-      "uploaded_at": "2026-12-18T06:35:16.015228+00:00"
-    },
-    "3": {
-      "youtube_id": "h1CDfg4te6c",
-      "publish_at": "2026-12-18T10:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T09:56:19.826830+00:00",
-      "schedule_source": "studio_user_confirmed"
-    },
-    "4": {
-      "youtube_id": "wKG4HcP5pDk",
-      "publish_at": "2026-12-18T10:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T09:57:16.092174+00:00",
-      "schedule_source": "studio_user_confirmed"
-    },
-    "5": {
-      "youtube_id": "OWOTfKg_sA0",
-      "publish_at": "2026-12-18T11:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T09:58:12.578385+00:00",
-      "schedule_source": "studio_user_confirmed"
-    },
-    "6": {
-      "youtube_id": "u9YFwoHyTHU",
-      "publish_at": "2026-12-19T08:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T09:59:11.121097+00:00"
-    },
-    "7": {
-      "youtube_id": "yA-tg-X-SjM",
-      "publish_at": "2026-12-19T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
-      "episodes": [
-        7,
-        8
-      ]
-    },
-    "8": {
-      "youtube_id": "yA-tg-X-SjM",
-      "publish_at": "2026-12-19T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-18T10:29:41.393655+00:00",
-      "episodes": [
-        7,
-        8
-      ]
-    },
-    "9": {
-      "youtube_id": "C0AeandyJNk",
-      "publish_at": "2026-12-20T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T02:47:18.998740+00:00",
-      "episodes": [
-        9,
-        10
-      ]
-    },
-    "10": {
-      "youtube_id": "C0AeandyJNk",
-      "publish_at": "2026-12-20T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T02:47:18.998740+00:00",
-      "episodes": [
-        9,
-        10
-      ]
-    },
-    "11": {
-      "youtube_id": "_3kBS9MBhL4",
-      "publish_at": "2026-12-20T04:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:42:33.765039+00:00",
-      "episodes": [
-        11,
-        12
-      ]
-    },
-    "12": {
-      "youtube_id": "_3kBS9MBhL4",
-      "publish_at": "2026-12-20T04:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:42:33.765039+00:00",
-      "episodes": [
-        11,
-        12
-      ]
-    },
-    "13": {
-      "youtube_id": "Xs33dTaEM4s",
-      "publish_at": "2026-12-20T07:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:45:03.027493+00:00",
-      "episodes": [
-        13,
-        14
-      ]
-    },
-    "14": {
-      "youtube_id": "Xs33dTaEM4s",
-      "publish_at": "2026-12-20T07:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:45:03.027493+00:00",
-      "episodes": [
-        13,
-        14
-      ]
-    },
-    "15": {
-      "youtube_id": "LgIP5nbf9jU",
-      "publish_at": "2026-12-20T08:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:47:39.801249+00:00",
-      "episodes": [
-        15,
-        16
-      ]
-    },
-    "16": {
-      "youtube_id": "LgIP5nbf9jU",
-      "publish_at": "2026-12-20T08:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T08:47:39.801249+00:00",
-      "episodes": [
-        15,
-        16
-      ]
-    },
-    "17": {
-      "youtube_id": "TLAzGcSUm-0",
-      "publish_at": "2026-12-20T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T12:02:12.947746+00:00",
-      "episodes": [
-        17,
-        18
-      ]
-    },
-    "18": {
-      "youtube_id": "TLAzGcSUm-0",
-      "publish_at": "2026-12-20T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-19T12:02:12.947746+00:00",
-      "episodes": [
-        17,
-        18
-      ]
-    },
-    "19": {
-      "youtube_id": "IFa44mquZYY",
-      "publish_at": "2026-12-21T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T05:45:07.826586+00:00",
-      "episodes": [
-        19,
-        20
-      ]
-    },
-    "20": {
-      "youtube_id": "IFa44mquZYY",
-      "publish_at": "2026-12-21T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T05:45:07.826586+00:00",
-      "episodes": [
-        19,
-        20
-      ]
-    },
-    "21": {
-      "youtube_id": "3Bv3eqg667Y",
-      "publish_at": "2026-12-21T04:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T05:47:30.445959+00:00",
-      "episodes": [
-        21,
-        22
-      ]
-    },
-    "22": {
-      "youtube_id": "3Bv3eqg667Y",
-      "publish_at": "2026-12-21T04:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T05:47:30.445959+00:00",
-      "episodes": [
-        21,
-        22
-      ]
-    },
-    "23": {
-      "youtube_id": "nu7KbLyUmm0",
-      "publish_at": "2026-12-21T07:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:16:06.375865+00:00",
-      "episodes": [
-        23,
-        24
-      ]
-    },
-    "24": {
-      "youtube_id": "nu7KbLyUmm0",
-      "publish_at": "2026-12-21T07:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:16:06.375865+00:00",
-      "episodes": [
-        23,
-        24
-      ]
-    },
-    "25": {
-      "youtube_id": "bZEQ4DgHO1I",
-      "publish_at": "2026-12-21T08:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:18:23.756774+00:00",
-      "episodes": [
-        25,
-        26
-      ]
-    },
-    "26": {
-      "youtube_id": "bZEQ4DgHO1I",
-      "publish_at": "2026-12-21T08:45:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:18:23.756774+00:00",
-      "episodes": [
-        25,
-        26
-      ]
-    },
-    "27": {
-      "youtube_id": "-diJ-h8KCiw",
-      "publish_at": "2026-12-21T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:20:46.194140+00:00",
-      "episodes": [
-        27,
-        28
-      ]
-    },
-    "28": {
-      "youtube_id": "-diJ-h8KCiw",
-      "publish_at": "2026-12-21T10:00:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-20T11:20:46.194140+00:00",
-      "episodes": [
-        27,
-        28
-      ]
-    },
-    "29": {
-      "youtube_id": "3v_XKNTS34M",
-      "publish_at": "2026-12-22T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-21T02:46:15.284194+00:00",
-      "episodes": [
-        29,
-        30
-      ]
-    },
-    "30": {
-      "youtube_id": "3v_XKNTS34M",
-      "publish_at": "2026-12-22T01:30:00+00:00",
-      "schedule_confirmed": true,
-      "uploaded_at": "2026-12-21T02:46:15.284194+00:00",
-      "episodes": [
-        29,
-        30
-      ]
-    }
+    "landscape": {},
+    "compilations": [
+      {
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "created_at": "2026-12-18T10:27:44.378467+00:00",
+        "publish_at": "2026-12-18T11:15:00+00:00",
+        "schedule_confirmed": true,
+        "youtube_id": "U01GxYur0oQ",
+        "uploaded_at": "2026-12-18T10:27:47.018123+00:00"
+      },
+      {
+        "episodes": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "created_at": "2026-12-19T12:10:33.683779+00:00",
+        "publish_at": "2026-12-20T11:15:00+00:00",
+        "schedule_confirmed": true,
+        "youtube_id": "S24le8GyUYY",
+        "uploaded_at": "2026-12-19T12:10:35.833240+00:00"
+      },
+      {
+        "episodes": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "created_at": "2026-12-20T11:33:50.254406+00:00",
+        "publish_at": "2026-12-21T11:15:00+00:00",
+        "schedule_confirmed": true,
+        "youtube_id": "XKqjb0BTWmQ",
+        "uploaded_at": "2026-12-20T11:33:52.275891+00:00"
+      }
+    ],
+    "shorts_private": true
   },
+  "shorts": {},
   "landscape": {},
-  "compilations": [
-    {
-      "episodes": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "created_at": "2026-12-18T10:27:44.378467+00:00",
-      "publish_at": "2026-12-18T11:15:00+00:00",
-      "schedule_confirmed": true,
-      "youtube_id": "U01GxYur0oQ",
-      "uploaded_at": "2026-12-18T10:27:47.018123+00:00"
-    },
-    {
-      "episodes": [
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ],
-      "created_at": "2026-12-19T12:10:33.683779+00:00",
-      "publish_at": "2026-12-20T11:15:00+00:00",
-      "schedule_confirmed": true,
-      "youtube_id": "S24le8GyUYY",
-      "uploaded_at": "2026-12-19T12:10:35.833240+00:00"
-    },
-    {
-      "episodes": [
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24
-      ],
-      "created_at": "2026-12-20T11:33:50.254406+00:00",
-      "publish_at": "2026-12-21T11:15:00+00:00",
-      "schedule_confirmed": true,
-      "youtube_id": "XKqjb0BTWmQ",
-      "uploaded_at": "2026-12-20T11:33:52.275891+00:00"
-    }
-  ]
+  "compilations": [],
+  "edition": "cinematic"
 }

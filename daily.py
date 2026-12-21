@@ -358,7 +358,9 @@ def main():
                         [beat[3] for beat in beats], number)
         cards = Bookends(audio,takes,display,'Mahabharatam',FPS,ends[-1],
                          portrait=not wide,closing='--continues' not in sys.argv)
-        if not classic:cards.shot=shots[0]
+        if not classic:
+            cards.shot=shots[0]
+            cards.final_shot=shots[-1]
         encode_movie(video,cards,ends,pcm,draw,wide)
         dest=out/(datetime.now().strftime('%Y-%m-%d_%H%M%S_%f_')+slug+'.mp4')
         video.rename(dest)

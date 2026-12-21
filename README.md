@@ -60,6 +60,10 @@ python -m unittest test_cinema test_publish_schedule
 
 The optional `--classic` flag selects the original visual treatment for a local comparison. It keeps the same narration and music. No upload is performed by daily.py.
 
-The story text is unchanged. The staging module reads the original shot labels, identifies characters in the surrounding dialogue and creates a shot plan per chapter. The plans stay separate when two chapters share a title and soundtrack. Chapters 25, 31–34 and 39 have dedicated sequences. Other chapters use the shared staging rules and selected story-specific cutaways. Check new scripts for ambiguous speakers, ages and props before scheduling.
+All 175 chapters have line-by-line staging. The six original directed sequences live in `.engine/staging.py`. The other chapters use cue sheets in `.engine/direction/`. Each numbered row maps consecutive spoken lines to a location, cast, action and optional mood. For example, `R:ganga+shantanu:warn` stages Ganga warning Shantanu at the river. Shared blocking lives in motion.py and each arc has its own Python module for chapter-specific actions. A cue count mismatch stops the render. Review the cue order when editing dialogue. Generic staging remains available for standalone stories.
+
+Run `python -m unittest test_motion` to render three small foreground samples of every shot in both formats in memory. This catches identical sampled sequences and frozen subjects without relying on text or scenery. It cannot measure perceived similarity or certify every video frame.
+
+The cinematic run starts at Chapter 1. The original YouTube ledger lives under `original` and stays separate from new uploads and compilation batches. Instagram progress stays independent.
 
 The renderer composites hand-coded animated figures, props and effects over original AI-generated background paintings. The two scenery sheets contain four settings each, with a separate underwater painting. The title illustrations for Chapters 25, 31 and 39 are more detailed than the moving stage figures. The production engine uses the same 24 fps timing, portrait and landscape dimensions and voice files in both modes.

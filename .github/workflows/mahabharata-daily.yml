@@ -8,7 +8,10 @@ on:
     paths:
       - .github/workflows/mahabharata-daily.yml
       - .github/workflows/release-clock.yml
-      - .engine/setup-linux.sh
+      - '.engine/**'
+      - test_motion.py
+      - test_cinema.py
+      - storypot.py
       - daily.py
       - automate.py
       - publish_schedule.py
@@ -97,6 +100,7 @@ jobs:
         run: bash .engine/setup-linux.sh
       - name: Check every script and render a sample in both formats
         run: |
+          python -B -m unittest test_cinema test_motion
           python -B - <<'PYTHON'
           import daily as d
           from pathlib import Path

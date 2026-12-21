@@ -212,7 +212,24 @@ def limb(d,a,b,c,skin,thick):
         d.stroke(ink,w*.84,b,c)
     d.stroke(tint(skin,1.22),thick*.17,(a[0],a[1]-thick*.3),(b[0],b[1]-thick*.3))
 
-def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=False):
+# Start and finish of each hand relative to the feet, and height of its arc.
+GESTURES = {
+    'offer': ((60,-182,129,-220,-12),(-12,-178,51,-212,-9)),
+    'point': ((54,-175,144,-265,-28),(-48,-153,-16,-195,12)),
+    'guard': ((91,-191,76,-282,12),(-32,-157,35,-226,-19)),
+    'lift': ((78,-184,65,-345,-19),(-9,-180,-26,-338,-5)),
+    'drawSword': ((39,-163,71,-327,-35),(-32,-172,7,-186,13)),
+    'strike': ((71,-327,142,-219,-21),(-63,-151,13,-222,4)),
+    'pray': ((78,-180,36,-265,-12),(-32,-165,27,-265,-5)),
+    'reach': ((69,-150,142,-232,-29),(-28,-174,37,-201,17)),
+    'shield': ((96,-170,114,-252,-8),(-17,-165,45,-224,8)),
+    'grief': ((64,-168,29,-303,-22),(-24,-181,21,-240,2)),
+    'pull': ((140,-236,56,-226,-20),(49,-224,-6,-206,-6)),
+    'push': ((56,-201,143,-239,7),(1,-202,62,-236,5)),
+}
+
+
+def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=False,bend=0,nod=0):
     base,cloth,_,kind=STAGE_CAST[who]
     woman=base in ('madri','kunti')
     sage=kind in ('sage','silver')
@@ -228,14 +245,14 @@ def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=
     stride=sin(phase)*walk
     hurt=feel in ('grief','fear')
     aiming=pose in ('aim','release')
-    dy=abs(stride)*5+sin(3*t+seed)*1.7
+    dy=bend*77+abs(stride)*5+sin(3*t+seed)*1.7
     metal=gold(-50,48)
     with d.at(x,y,s,flip=flip):
         d.oval(0,-1,81,10,(.08,.03,.08,.38))
         for side in [-1,1]:
             toe=side*(31+stride*45)+(17 if aiming and side>0 else 0)
-            foot=(toe,-10-23*walk*max(0,side*cos(phase)))
-            knee=(toe*.55+17+stride*side*13,-74+dy)
+            foot=(toe-54*bend,-10-23*walk*max(0,side*cos(phase)))
+            knee=(toe*.55+17+stride*side*13+38*bend,-74+dy-19*bend)
             hip=(side*14,-151+dy)
             limb(d,hip,knee,foot,skin,26)
             d.stroke(gold(toe-10,toe+10),10,(toe,foot[1]-8),(toe,foot[1]-22))
@@ -255,10 +272,11 @@ def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=
             for j in range(3):
                 d.stroke(tint(cloth,.55),2,(-25,-243),(-64,-219,-45-j*9,-103,-108+wind+j*22,-66))
             if woman or sage:
-                d.path(grad(-55,0,47,0,tint(cloth,.5),cloth,tint(cloth,1.45),cloth),
+                with d.at(sy=1-bend*.49):
+                    d.path(grad(-55,0,47,0,tint(cloth,.5),cloth,tint(cloth,1.45),cloth),
                        (-32,-169),(-51,-80,-36,-58,-57,-13),(0,-7,29,-5,57,-13),(27,-163),line=INK,w=2)
-                for k in range(-3,4):d.stroke(tint(cloth,.6),2,(k*5,-146),(k*12+stride*6,-19))
-                d.stroke(GOLD,5,(-53,-22),(-7,-15,25,-14,52,-22))
+                    for k in range(-3,4):d.stroke(tint(cloth,.6),2,(k*5,-146),(k*12+stride*6,-19))
+                    d.stroke(GOLD,5,(-53,-22),(-7,-15,25,-14,52,-22))
             pull=52-45*u if pose=='aim' else 7+76*min(1,u*6)
             released=pose=='release' and u>.045
             def arm(side):
@@ -280,6 +298,28 @@ def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=
                     if pose=='hold' and side<0:hand=(54,-218)
                     if pose=='heart' and side<0:hand=(6,-233)
                     if pose=='warn' and side>0:hand=(96,-282)
+                    if pose in GESTURES:
+                        target=GESTURES[pose][int(side<0)]
+                        if target:
+                            x0,y0,x1,y1,arc=target
+                            hand=(x0+(x1-x0)*u,y0+(y1-y0)*u+arc*sin(pi*u))
+                            # Two-link elbow follows the moving wrist along its arc.
+                            dx,dy=hand[0]-shoulder[0],hand[1]-shoulder[1]
+                            length=max(1,hypot(dx,dy))
+                            b=sqrt(max(0,55**2-(length/2)**2))/length
+                            if dx<0:b=-b
+                            elbow=(shoulder[0]+dx/2-dy*b,shoulder[1]+dy/2+dx*b)
+                            if side>0 and pose in ('drawSword','strike'):
+                                with d.at(*hand,r=(-.6+2.05*u if pose=='strike' else 1.48-1.96*u)):
+                                    d.stroke(INK,10,(0,10),(0,-34))
+                                    d.stroke(GOLD,7,(-21,-28),(21,-28))
+                                    d.path(grad(-10,0,10,0,'#b0d0dd','#fffbed','#5680ae'),(-10,-31),(-5,-144),(0,-166),(9,-138),(10,-31),line=INK,w=2)
+                            if side>0 and pose=='shield':
+                                with d.at(*hand):
+                                    d.oval(0,0,53,82,gold(-55,55),INK,3)
+                                    d.oval(0,0,45,73,cloth,LIGHT,2)
+                                    for j in range(10):d.gem(36*sin(j*pi/5),62*cos(j*pi/5),.75,GOLD)
+                                    d.oval(0,0,21,29,gold(-20,20),GOLD,2)
                 limb(d,shoulder,elbow,hand,skin,18 if woman else 24)
                 with d.at(*shoulder,r=atan2(elbow[1]-shoulder[1],elbow[0]-shoulder[0])-pi/2):
                     d.path(cloth if woman or sage or child else gold(-21,21),(-20,17),(-26,-27,25,-27,20,17),(14,24,-9,24,-20,17),line=INK,w=1.4)
@@ -292,7 +332,7 @@ def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=
                     d.gem(0,-19,.48,cloth)
                     d.oval(0,4,9,12,skin,INK,1)
                     for i in [-6,-2,2,6]:
-                        h=11 if aiming else 27 if pose=='warn' and i==6 else 17-abs(i)*.6
+                        h=11 if aiming else 27 if pose in ('warn','point') and i==6 else 17-abs(i)*.6
                         d.stroke(tint(skin,.64),4.4,(i,6),(i,h))
                         d.stroke(skin,3.4,(i,6),(i,h-1))
                     d.oval(-7,3,4,7,skin)
@@ -326,6 +366,6 @@ def warrior(d,who,x,y,s,flip,t,u,pose='rest',speech=0,feel='quiet',walk=0,child=
             d.gem(2,-231,1.1)
             if woman:
                 d.path(tint(cloth,.75),(-32,-320),(-58,-288,-54,-189,-75+wind,-149),(-44,-159),(-16,-275),line=GOLD,w=1.8)
-            with d.at(2,-310,1.42 if child else 1.13 if thick else 1.06,.14 if hurt else -.05+.033*sin(t*3+seed)):
+            with d.at(2,-310,1.42 if child else 1.13 if thick else 1.06,nod+(.14 if hurt else -.05+.033*sin(t*3+seed))):
                 head(d,who,skin,cloth,kind,woman,t,speech,feel,seed)
             arm(-1)

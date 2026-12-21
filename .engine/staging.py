@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import re
 from epic import CAST, ALIASES
 from performers import STAGE_CAST
+from direction import directed, SPECIAL
 
 @dataclass(frozen=True)
 class Shot:
@@ -12,6 +13,8 @@ class Shot:
     mood: str
     number: int
     index: int
+    arc: str = ""
+    children: tuple = ()
 
 HUNT=[
     ('forest','hook','pandu','focus'),
@@ -72,7 +75,7 @@ def plan(beats,number=None):
     if number==32 and len(beats)==11 and "children's game" in beats[0][3]:
         return [Shot(place,action,tuple(cast.split()),mood,32,i)
                 for i,(place,action,cast,mood) in enumerate([
-            ('garden','race','duryodhana bhima','quiet'), ('forest','race','bhima duryodhana','quiet'),
+            ('garden','race','duryodhana bhima','quiet'), ('forest','overtake','bhima duryodhana','quiet'),
             ('forest','tree','bhima duryodhana','quiet'), ('forest','rise','duryodhana','grief'),
             ('forest','children','bhima duryodhana','quiet'), ('forest','childClose','duryodhana','rage'),
             ('hall','pair','yudhishthira bhima arjuna','quiet'), ('hall','crown','yudhishthira','fear'),
@@ -96,6 +99,10 @@ def plan(beats,number=None):
             ('deep','bowl','bhima','quiet'), ('deep','children','bhima','quiet'),
             ('hall','return','kunti bhima','quiet'), ('hall','childClose','bhima','quiet'),
             ('hall','children','duryodhana bhima','fear')])]
+    if number and 1 <= number <= 175:
+        if number in SPECIAL:
+            raise ValueError(f'Chapter {number} no longer matches its choreography')
+        return directed(Shot, beats, number)
     people=[]
     for _,voice,shot,line,_ in beats:
         ids=shot.replace(':','+').split('+')

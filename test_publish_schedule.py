@@ -32,6 +32,22 @@ class ScheduleTests(unittest.TestCase):
         self.state["compilations"].append(dict(youtube_id="c", episodes=list(range(1,6)), publish_at=at.isoformat()))
         self.assertEqual(self.upcoming(), ("idle", None))
 
+    def test_fresh_edition_reserves_prior_slots_only(self):
+        from automate import next_pending_episode, pending_groups
+        old = dict(youtube_id="previous", publish_at="2026-12-19T07:00:00+05:30")
+        self.state["original"] = dict(shorts={"1":old, "2":old}, compilations=[])
+        episodes = range(1,21)
+        self.assertEqual(next_pending_episode(episodes, self.state), 1)
+        self.assertEqual(pending_groups(episodes, self.state), [])
+        self.assertEqual(self.upcoming(), ("short", datetime(2026,12,19,10,tzinfo=IST)))
+        self.state["original"]["shorts_private"] = True
+        self.assertEqual(self.upcoming(), ("short", self.now.replace(minute=30)))
+        self.state["original"]["shorts_private"] = False
+        self.state["shorts"]["1"] = dict(youtube_id="new", publish_at=self.upcoming()[1].isoformat())
+        self.assertEqual(next_pending_episode(episodes, self.state), 2)
+        self.assertEqual(pending_groups(episodes, self.state), [[1]])
+        self.assertEqual(self.upcoming()[1].hour, 13)
+
     def test_lead_time_and_pending_confirmation(self):
         self.now += timedelta(minutes=11)
         self.assertEqual(self.upcoming()[1].hour, 7)

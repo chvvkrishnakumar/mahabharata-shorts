@@ -174,7 +174,7 @@ class Bookends:
         count=self.tail if closing else self.start
         if hasattr(self,'shot'):
             from cinema import titles
-            stream=titles(self.size,self.title,count,self.fps,self.shot,closing)
+            stream=titles(self.size,self.title,count,self.fps,getattr(self,"final_shot",self.shot) if closing else self.shot,closing)
         else:
             stream=frames(self.size,self.series,self.title,count,self.fps,closing)
         for data in stream:

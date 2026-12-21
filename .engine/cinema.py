@@ -7,6 +7,7 @@ from PIL import Image,ImageDraw
 from performers import Pen, warrior, arrow, diadem, gold, GOLD,LIGHT,INK
 from props import stag, chariot, wheel, dice, lotus, horse, target, serpent, cradle
 from storypot import font,fit
+from direction.motion import Scene
 
 ART=Path(__file__).with_name('art')
 ATLAS=['hall','river','forest','war','mountain','night','garden','lake','deep']
@@ -86,6 +87,9 @@ def stage(d,q,t,u,level,voice,w,h):
     pan=.5+.24*sin(q.index*2.4+.7)+.16*(move-.5)
     if a in ('close','curse','medium','aim','hook','reveal'):z+=.19
     if a=='travel':pan=.35+.32*move
+    scene=Scene(d,q,t,u,level,voice,w,h)
+    pan=.5+.31*scene.bias+.13*(move-.5)*scene.depth
+    z+=.074*(1+scene.depth)
     landscape(d,realm,w,h,pan,z)
     def person(name,x,ground=base,k=scale,flip=False,pose='rest',v=u,walk=0,mood=q.mood):
         warrior(d,name,x,ground,k,flip,t,v,pose,level if voice==name else 0,mood,walk)
@@ -102,14 +106,16 @@ def stage(d,q,t,u,level,voice,w,h):
             y=(i*217-112*t)%h
             r=2+i%8
             d.oval(x,y,r,r,(.2,.85,1,.11),(.8,1,1,.57),.9)
-    if a in ('cradle','twoCradles'):
+    if q.arc:
+        scene.perform()
+    elif a in ('cradle','twoCradles'):
         if a=='twoCradles':
             for j,col in enumerate(['#158588','#b44c65']):
                 cradle(d,w*(.27+.46*j),h*(.4+j*.13),1.25,t+j,col)
         else:
             cradle(d,w*(.32+.36*u) if realm=='river' else cx,h*.50,1.92,t,'#962841')
     elif a=='snake':
-        serpent(d,cx,h*.56,scale*1.48,t)
+        serpent(d,cx+w*scene.bias*(.26-.29*move),h*(.61-.11*move),scale*(1.24+.29*scene.depth+.26*move),t,q.index==5)
     elif a=='picnic':
         boy('duryodhana',w*.29,base,scale*.85)
         boy('bhima',w*.71,base,scale*.95,True)
@@ -146,16 +152,19 @@ def stage(d,q,t,u,level,voice,w,h):
         if a=='memory':
             person('madri',w*.79,base-60,scale*.83,True,'open')
             person('kunti',w*.19,base-55,scale*.84,False,'open')
-        else:person('kunti',cx,base-24,scale,False,'open')
+        else:person('kunti',cx,base-24,scale,False,'open' if q.index else 'heart',walk=move if q.index==10 else 0)
         brothers=['yudhishthira','nakula','arjuna','sahadeva','bhima']
         if a=="four":brothers.remove("bhima")
         for i,n in enumerate(brothers):
             k=scale*[.64,.48,.57,.47,.66][i]
             x=cx+(i-2)*w*(.18 if wide else .193)
+            if a=='homecoming':
+                x=cx+(x-cx)*(.85+.11*move if q.index else 1.32-.27*move)
+                k*=.75+.26*move if q.index else 1.02
             if a=='gather':x=cx+(x-cx)*(1.56-.85*move)
             if a=='memory':x=(w+180)*((i*.2+t*.25)%1)-90
             y=base+17+28*(i%2)
-            boy(n,x,y,k,i>=3 and a!='memory',1 if a=='memory' else 1-move if a=='gather' else 0)
+            boy(n,x,y,k,i>=3 and a!='memory',1 if a in ('memory','homecoming') else 1-move if a=='gather' else 0)
     elif a=='spring':
         for j,n in enumerate(cast):
             person(n,w*(.02+.47*u+.36*j),base-j*17,scale*.92,False,walk=.95)
@@ -171,10 +180,14 @@ def stage(d,q,t,u,level,voice,w,h):
     elif a=='twins':
         for i,n in enumerate(cast):
             boy(n,w*(.31+.38*i),base,scale*.97,bool(i))
+    elif a=='overtake':
+        boy('duryodhana',w*(.39+.29*u),base-43,scale*.74,False,.89)
+        vault=sin(pi*smooth((u-.18)/.56))
+        warrior(d,'bhima',w*(.10+.79*move),base-97*vault,scale*.89,False,t,move,
+                'open' if vault>.1 else 'rest',0,'focus',1.13,True,bend=.33*vault)
     elif a=='race':
         for i,n in enumerate(cast):
             x=w*(.02+.73*u+i*.26)
-            if q.index==1:x=w*(.29+.7*u-i*.28)
             boy(n,x,base-i*52,scale*(.92-.13*i),False,1.15)
     elif a=='tree':
         with d.at(cx,base,scale*.61,.043*sin(t*19)):
@@ -187,17 +200,24 @@ def stage(d,q,t,u,level,voice,w,h):
         boy('duryodhana',cx,base+(1-move)*h*.33,scale*1.08,True)
     elif a=='children':
         for j,n in enumerate(cast):
-            boy(n,cx+(j-(len(cast)-1)*.5)*w*.44,base,scale*.86,bool(j))
+            x=cx+(j-(len(cast)-1)*.5)*w*.43+w*scene.bias*(.17-.24*move)
+            warrior(d,n,x,base,scale*(.84+.12*scene.depth),bool(j),t,scene.beat,
+                    'lift' if q.number==33 else 'reach' if q.index==0 else 'guard' if j else 'offer',
+                    level if voice==n else 0,q.mood,.61*sin(pi*u),True)
     elif a=='childClose':
         k=3.37 if wide else 4.98
-        boy(cast[0],cx+30,.415*h+310*k,k,True)
+        k*=.96+.15*scene.depth*move
+        warrior(d,cast[0],cx+scene.bias*w*.12,.405*h+310*k,k,scene.bias>0,t,move,
+                'grief' if q.mood=='fear' else 'guard' if q.mood=='rage' else 'speak',
+                level if voice==cast[0] else 0,q.mood,child=True,nod=.22*scene.depth*move)
     elif a in ('bird','birdWide','strike'):
         if a=='strike' and u<.39:
             close('arjuna',w*.22,False,'release' if u>.27 else 'aim',
                   max(0,(u-.27)*5) if u>.27 else 1,k=2.75 if wide else 2.55)
         else:
             k=(2.85 if wide else 3.55) if a=='bird' else 1.64
-            x=cx+(85 if a=='bird' else 0)
+            if a=='bird' and q.index==6:k*=.66+.67*move
+            x=cx+(85 if a=='bird' and not q.index else -72+107*move if a=='bird' else 0)
             y=h*.4
             f=(u-.39)/.61
             target(d,x,y,k,t,max(0,f-.29)*1.66 if a=='strike' else 0)
@@ -374,11 +394,17 @@ def titles(size,title,count,fps,shot,closing=False):
     for k in range(count):
         u=k/max(1,count-1)
         surf,d=canvas(w,h)
-        realm='night' if closing else {25:'hunt',39:'bird',31:'homecoming'}.get(shot.number,shot.realm)
-        landscape(d,realm,w,h,.42 if realm=='hunt' else .5,1.01+.04*smooth(u))
-        if not closing and realm not in ('hunt','bird','homecoming') and shot.people:
-            warrior(d,shot.people[0],w*.485,h*.34+310*(2.9 if wide else 4.3),2.9 if wide else 4.3,
-                    False,k/fps,u,'heart',0,shot.mood,child=shot.action in ('race','snake','children'))
+        realm=shot.realm if closing else {25:'hunt',39:'bird',31:'homecoming'}.get(shot.number,shot.realm)
+        b=sin(shot.number*2.4)
+        p=smooth(u)
+        landscape(d,realm,w,h,.42 if realm=='hunt' else .5+.26*b,1.056+.04*p+.042*b)
+        if realm not in ('hunt','bird','homecoming') and shot.people:
+            j=len(shot.people)-1 if closing else 0
+            scale=(2.64 if wide else 4.05)*(.97+.13*b+.13*(1-p if closing else p))
+            pose='pray' if closing else 'guard' if realm=='war' else 'offer' if realm=='river' else 'open'
+            warrior(d,shot.people[j],w*(.5+b*(.155-.087*p)),h*.326+310*scale,scale,
+                    b>0,k/fps,p,pose,0,'quiet' if closing else shot.mood,
+                    child=j in shot.children or shot.action in ('race','snake','children'),nod=(.19 if closing else -.14)*p)
         atmosphere(d,realm,k/fps,w,h)
         veil(d,w,h,.23)
         im=image(surf)
