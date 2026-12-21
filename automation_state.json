@@ -409,6 +409,26 @@
       "publish_at": "2026-12-21T20:30:00+00:00",
       "schedule_confirmed": true,
       "uploaded_at": "2026-12-21T09:41:36.934527+00:00"
+    },
+    "7": {
+      "youtube_id": "zCzJc2d_P4o",
+      "publish_at": "2026-12-21T22:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-21T12:03:09.378341+00:00",
+      "episodes": [
+        7,
+        8
+      ]
+    },
+    "8": {
+      "youtube_id": "zCzJc2d_P4o",
+      "publish_at": "2026-12-21T22:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-21T12:03:09.378341+00:00",
+      "episodes": [
+        7,
+        8
+      ]
     }
   },
   "landscape": {},
