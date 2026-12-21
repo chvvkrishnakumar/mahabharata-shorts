@@ -350,22 +350,10 @@ def pending_groups(episodes, state):
     return list(groups.values())
 
 
-def scheduled_limit(state, landscape, now):
-    entries = state["compilations"] if landscape else state["shorts"].values()
-    count = len({item["youtube_id"] for item in entries if item.get("youtube_id")
-                 and (stamp := item.get("publish_at") or item.get("uploaded_at"))
-                 and datetime.fromisoformat(stamp).astimezone(IST).date() == now.date()})
-    if landscape and not 16 <= now.hour < 18:
-        return "Outside the afternoon compilation window. Keeping the batch queued."
-    if count >= (1 if landscape else 5):
-        return "Daily upload target already reached."
-    return None
-
-
 def main():
     parser = argparse.ArgumentParser(description="Automate Mahabharata video generation and YouTube upload.")
     parser.add_argument("--episode", type=int, help="Generate and upload a specific episode number.")
-    parser.add_argument("--batch-size", type=int, default=5, help="Number of landscape episodes per compilation video (default: 5).")
+    parser.add_argument("--batch-size", type=int, default=6, help="Number of distinct Shorts per compilation video (default: 6).")
     parser.add_argument("--compile-now", action="store_true", help="Compile all uncompiled landscape episodes immediately even if below batch size.")
     parser.add_argument("--stateless-landscape", action="store_true", help="For CI/GitHub Actions: only render landscape episodes when a full batch is ready to compile (avoids storing MP4s in git).")
     parser.add_argument("--no-upload", action="store_true", help="Generate and compile videos without uploading to YouTube.")
@@ -373,7 +361,6 @@ def main():
     parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private", help="YouTube privacy status (default: private).")
     parser.add_argument("--category-id", default="24", help="YouTube category ID (24=Entertainment, 27=Education).")
     parser.add_argument("--publish-at", help="Optional ISO-8601 UTC timestamp to schedule publication, e.g. 2026-12-20T12:30:00Z.")
-    parser.add_argument("--scheduled", action="store_true", help="Apply the India-time daily upload limits.")
     parser.add_argument("--landscape-only", action="store_true", help="Compile uploaded Shorts without generating another Short.")
     parser.add_argument("--skip-landscape", action="store_true", help="Only generate/upload the vertical Short.")
     parser.add_argument("--auth-only", action="store_true", help="Only run OAuth login and save token.json.")
@@ -391,11 +378,6 @@ def main():
 
     if args.landscape_only and (args.skip_landscape or args.episode is not None):
         parser.error("Landscape-only runs cannot select a Short or skip landscape.")
-    if args.scheduled:
-        reason = scheduled_limit(state, args.landscape_only, datetime.now(IST))
-        if reason:
-            print(reason)
-            return
     ep_num = None if args.landscape_only else (
         args.episode if args.episode is not None else next_pending_episode(episodes, state))
     youtube = None
@@ -503,9 +485,6 @@ def main():
 
     comp_title, comp_desc, comp_tags = chapters_metadata(chapters)
 
-    if args.scheduled and scheduled_limit(state, True, datetime.now(IST)):
-        print("Compilation missed its publishing window. Keeping the batch queued.")
-        return
     comp_record = {
         "episodes": [n for n, _, _ in ready_landscape],
         **({} if args.stateless_landscape else {"file": str(comp_path)}),

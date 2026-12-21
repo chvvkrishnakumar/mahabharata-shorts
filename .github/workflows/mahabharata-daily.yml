@@ -36,7 +36,7 @@ on:
       batch_size:
         description: Distinct Shorts per compilation
         type: string
-        default: "5"
+        default: "6"
       compile_now:
         description: Include a partial batch now
         type: boolean
@@ -115,7 +115,7 @@ jobs:
       cancel-in-progress: false
     # Recheck main after acquiring the upload lock in case another run finished.
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
@@ -164,11 +164,12 @@ jobs:
         id: episode
         if: steps.gate.outputs.youtube == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           YOUTUBE_TOKEN_JSON: ${{ env.DRY != 'true' && secrets.YOUTUBE_TOKEN_JSON || '' }}
           MODE: ${{ steps.slots.outputs.mode }}
           QUEUE_DUE: ${{ inputs.queue_due }}
           EPISODE: ${{ inputs.episode }}
-          BATCH: ${{ inputs.batch_size || '5' }}
+          BATCH: ${{ inputs.batch_size || '6' }}
           PRIVACY: ${{ inputs.privacy || 'public' }}
           COMPILE_NOW: ${{ inputs.compile_now || false }}
         run: |
@@ -178,12 +179,19 @@ jobs:
             exit 0
           fi
           if [[ "$GITHUB_EVENT_NAME" == schedule || "$QUEUE_DUE" == true ]]; then
-            exec python -B -u publish_schedule.py --fill
+            # Keep completed uploads if a later chapter fails or the runner is interrupted.
+            limit=$(python -c 'import json; print(1 + json.load(open("automation_state.json"))["shorts_per_compilation"])')
+            for ((i=0; i<limit; i++)); do
+              env -u GH_TOKEN python -B -u publish_schedule.py --one
+              if git diff --quiet -- automation_state.json; then break; fi
+              env -u YOUTUBE_TOKEN_JSON bash .engine/save-progress.sh
+            done
+            exit 0
           fi
           if [[ -n "$EPISODE" ]]; then args+=("--episode=$EPISODE"); fi
           if [[ "$COMPILE_NOW" == true ]]; then args+=(--compile-now); fi
           if [[ "$DRY" == true ]]; then args+=(--dry-run); fi
-          python -B -u automate.py "${args[@]}"
+          env -u GH_TOKEN python -B -u automate.py "${args[@]}"
 
       - name: Publish one scheduled Instagram Reel
         id: reel
@@ -199,14 +207,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -f automation_state.json ]]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- automation_state.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Record platform upload progress [skip ci]"
-              gh auth setup-git
-              git pull --rebase origin main
-              git push origin HEAD:main
-            fi
-          fi
+          bash .engine/save-progress.sh

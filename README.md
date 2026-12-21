@@ -1,8 +1,10 @@
 # Mahabharata Shorts
 
-Numbered chapters use Telugu narration and character voices with English captions. The Telugu edition starts at Chapter 1 on December 22, 2026 at 7 AM IST. The previous English cinematic uploads are preserved under `english_cinematic` in automation_state.json. Their visibility must be managed in YouTube Studio.
+Numbered chapters use Telugu narration and character voices with English captions. The Telugu edition starts at Chapter 1 on December 21, 2026 at 4 PM IST. The previous English cinematic uploads are preserved under `english_cinematic` in automation_state.json. Their visibility must be managed in YouTube Studio.
 
-The release clock requests a check every 15 minutes. GitHub may run these checks late. Once the first release is within 24 hours the uploader prepares all five launch-day Shorts. After launch it checks the next 24 hours of YouTube releases. The Ubuntu job uploads videos privately with YouTube's publishAt setting. Shorts use 7 AM, 10 AM, 1 PM, 2:15 PM and 3:30 PM IST. Starting at Episode 7, automatic YouTube Shorts combine two consecutive chapters in one video, with one opening and a preview of the next chapter. A lone remaining chapter can publish on its own. Explicit episode selections still render a single chapter. A compilation can release at 4:45 PM IST after five distinct Shorts in the batch, including both chapters of each pair. The scheduler skips slots less than ten minutes away. It records the requested release time and YouTube confirmation in automation_state.json. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. New manual runs publish publicly by default. Check dry_run for a preview.
+The release clock requests a check every 15 minutes. GitHub may run these checks late. YouTube receives private videos with a confirmed publication time up to 24 hours ahead. A Short goes live every two hours around the clock, anchored at 4 PM IST. After each six distinct Shorts, one landscape compilation is scheduled halfway to the next Short. For example, the first six run from 4 PM to 2 AM and their compilation follows at 3 AM. From Chapter 7 each Short normally includes two chapters and counts once. A final unpaired chapter can run alone. A partial compilation requires a manual request.
+
+The release settings live in automation_state.json under `start_at`, `short_interval_hours` and `shorts_per_compilation`. Each job queues up to one group plus one compilation. Later jobs resume from the saved video IDs. Missed slots move to the next interval without skipping a chapter. If YouTube does not confirm a time, check the saved video ID in YouTube Studio before resuming. YouTube handles queued releases even if GitHub misses a check. GitHub still needs to run to prepare new videos. New manual runs publish publicly by default. Check dry_run for a preview.
 
 [Browse the 175 episodes by story and compilation](EPISODES.md)
 
@@ -22,7 +24,7 @@ Use a unique episode number, one spoken line per row and a blank line between ro
 
 ## Test a render
 
-Open Actions → Daily Mahabharata → Run workflow on main. Check dry_run. Select compile_now to try a landscape compilation before five Shorts are available. Check the logs for the filenames and chapter times. A dry run skips YouTube and leaves the upload history unchanged.
+Open Actions → Daily Mahabharata → Run workflow on main. Check dry_run. Select compile_now to try a landscape compilation before six Shorts are available. Check the logs for the filenames and chapter times. A dry run skips YouTube and leaves the upload history unchanged.
 
 ## Connect a channel
 

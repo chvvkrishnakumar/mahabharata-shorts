@@ -6,7 +6,6 @@ from datetime import datetime, time, timedelta, timezone
 
 from automate import IST, load_state, parse_episodes, pending_groups
 
-SHORT_TIMES = (time(7), time(10), time(13), time(14, 15), time(15, 30))
 LEAD = timedelta(minutes=10)
 
 
@@ -15,42 +14,51 @@ def release(item):
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST)
 
 
+def next_slot(first, period, earliest):
+    """Skip missed slots without changing the phase or skipping any chapters."""
+    if earliest <= first:
+        return first
+    steps, extra = divmod(earliest - first, period)
+    return first + (steps + bool(extra)) * period
+
+
 def plan(state, episodes, now):
     now = now.astimezone(IST)
-    start = datetime.fromisoformat(state["start_at"]) if state.get("start_at") else None
-    horizon = now + timedelta(days=1)
-    # Once launch day enters the queue, reserve its five Shorts together.
-    if start and now < start <= horizon:
-        horizon = max(horizon, datetime.combine(start.date(), SHORT_TIMES[-1], IST))
+    start = datetime.fromisoformat(state["start_at"]).astimezone(IST)
+    period = timedelta(hours=state["short_interval_hours"])
+    size = state["shorts_per_compilation"]
+    if period <= timedelta(0) or size < 1:
+        raise ValueError("Invalid release interval or compilation size")
+    # Only the active language edition advances the series.
     shorts = state["shorts"]
-    # Both editions occupy real YouTube slots. Only the active edition
-    # contributes chapter progress or material for a compilation.
-    original = state.get("original", {})
-    reserved = [] if original.get("shorts_private") else list(original.get("shorts", {}).values())
-    past = [] if original.get("compilations_private") else original.get("compilations", [])
-    compilations = state["compilations"] + past
-    if any(item.get("schedule_confirmed") is False
-           for item in [*shorts.values(), *reserved, *compilations]):
+    compilations = state["compilations"]
+    if any(v.get("schedule_confirmed") is False for v in [*shorts.values(), *compilations]):
         print("::warning::YouTube queue paused. Review unconfirmed release in YouTube Studio.")
         return "idle", None
+
     uploaded = {n: release(shorts[str(n)]) for n in episodes
                 if shorts.get(str(n), {}).get("youtube_id")}
-    batch = pending_groups(episodes, state)[:5]
-    videos = {shorts[str(n)]["youtube_id"]: at for n, at in uploaded.items()}
-    videos.update({item["youtube_id"]: release(item) for item in reserved if item.get("youtube_id")})
-    comp_days = {release(c).date() for c in compilations if c.get("youtube_id")}
-    for day in (now.date(), now.date() + timedelta(days=1)):
-        times = [dt for dt in videos.values() if dt.date() == day]
-        if len(uploaded) < len(episodes) and len(times) < len(SHORT_TIMES):
-            for clock in SHORT_TIMES:
-                at = datetime.combine(day, clock, IST)
-                if (now + LEAD <= at <= horizon
-                        and (start is None or at >= start) and at > max(videos.values(), default=now)):
-                    return "short", at
-        at = datetime.combine(day, time(16, 45), IST)
-        if (now + LEAD <= at <= now + timedelta(days=1) and day not in comp_days
-                and len(batch) == 5 and all(uploaded[n] < at for group in batch for n in group)):
-            return "compilation", at
+    candidates = []
+    if len(uploaded) < len(episodes):
+        earliest = now + LEAD
+        if uploaded:
+            earliest = max(earliest, max(uploaded.values()) + period)
+        candidates.append((next_slot(start, period, earliest), "short"))
+
+    batch = pending_groups(episodes, state)[:size]
+    if len(batch) == size:
+        last = max(uploaded[n] for group in batch for n in group)
+        # Allow time for all landscape chapters to render on a delayed runner.
+        earliest = max(last + period / 2, now + timedelta(minutes=45))
+        for item in compilations:
+            if item.get("youtube_id"):
+                earliest = max(earliest, release(item) + period)
+        candidates.append((next_slot(start + period / 2, period, earliest), "compilation"))
+
+    if candidates:
+        at, mode = min(candidates)
+        if at <= now + timedelta(hours=24):
+            return mode, at
     return "idle", None
 
 
@@ -61,22 +69,24 @@ def reel_due(state, now):
         item.get("date") == now.date().isoformat() for item in state.get("reels", {}).values())
 
 
-def fill():
+def fill(single=False):
     episodes = parse_episodes()
-    for _ in range(6):
-        mode, at = plan(load_state(), episodes, datetime.now(IST))
+    # One full group plus its compilation per job. Subsequent checks top up the queue.
+    for _ in range(1 if single else load_state()["shorts_per_compilation"] + 1):
+        state = load_state()
+        mode, at = plan(state, episodes, datetime.now(IST))
         if not at:
             break
         stamp = at.astimezone(timezone.utc).isoformat()
         print(f"Queueing {mode} for {at.isoformat()}", flush=True)
         subprocess.run([sys.executable, "-B", "-u", "automate.py", "--stateless-landscape",
                         "--skip-landscape" if mode == "short" else "--landscape-only",
-                        "--publish-at", stamp], check=True)
+                        "--batch-size", str(state["shorts_per_compilation"]), "--publish-at", stamp], check=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--fill"]:
-        fill()
+    if sys.argv[1:] in (["--fill"], ["--one"]):
+        fill(single=sys.argv[1] == "--one")
     else:
         state, now = load_state(), datetime.now(IST)
         mode, at = plan(state, parse_episodes(), now)

@@ -42,15 +42,15 @@ class TeluguEdition(unittest.TestCase):
         self.assertIn('#TeluguStories', desc)
 
     def test_restart(self):
-        state = dict(shorts={}, compilations=[], start_at='2026-12-22T07:00:00+05:30',
+        state = dict(shorts={}, compilations=[], start_at='2026-12-21T16:00:00+05:30',
+                     short_interval_hours=2, shorts_per_compilation=6,
                      english_cinematic={'shorts': {'1': {'youtube_id': 'old'}}})
-        now = datetime(2026,12,21,12,0,tzinfo=IST)
+        now = datetime(2026,12,21,15,0,tzinfo=IST)
         book = automate.parse_episodes()
         self.assertFalse(reel_due(state, now.replace(hour=10)))
-        for n, (h,m) in enumerate([(7,0),(10,0),(13,0),(14,15),(15,30)],1):
+        for n, (day,h) in enumerate([(21,16),(21,18),(21,20),(21,22),(22,0),(22,2)],1):
             mode, at = plan(state, book, now)
             self.assertEqual(automate.next_pending_episode(book,state), n)
-            self.assertEqual((mode, at), ('short',datetime(2026,12,22,h,m,tzinfo=IST)))
+            self.assertEqual((mode, at), ('short',datetime(2026,12,day,h,tzinfo=IST)))
             state['shorts'][str(n)] = dict(youtube_id=str(n), publish_at=at.isoformat())
-        self.assertEqual(plan(state, book, now), ("idle",None))
-        self.assertEqual(plan(state, book, now.replace(hour=17)), ('compilation',datetime(2026,12,22,16,45,tzinfo=IST)))
+        self.assertEqual(plan(state,book,now), ('compilation',datetime(2026,12,22,3,tzinfo=IST)))
