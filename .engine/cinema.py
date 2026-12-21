@@ -181,10 +181,11 @@ def stage(d,q,t,u,level,voice,w,h):
         for i,n in enumerate(cast):
             boy(n,w*(.31+.38*i),base,scale*.97,bool(i))
     elif a=='overtake':
-        boy('duryodhana',w*(.39+.29*u),base-43,scale*.74,False,.89)
-        vault=sin(pi*smooth((u-.18)/.56))
-        warrior(d,'bhima',w*(.10+.79*move),base-97*vault,scale*.89,False,t,move,
-                'open' if vault>.1 else 'rest',0,'focus',1.13,True,bend=.33*vault)
+        # Separate lanes, then a short passing burst rather than a long occlusion.
+        burst=smooth((u-.12)/.36)
+        boy('duryodhana',w*(.32+.18*u),base-h*.17,scale*.62,False,.89)
+        warrior(d,'bhima',w*(.075+.29*u+.484*burst),base,scale*.82,False,t,burst,
+                'rest',0,'focus',1.13,True,bend=.14*(1-burst),nod=-.12*burst)
     elif a=='race':
         for i,n in enumerate(cast):
             x=w*(.02+.73*u+i*.26)

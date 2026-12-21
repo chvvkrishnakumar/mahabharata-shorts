@@ -48,6 +48,15 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(pending_groups(episodes, self.state), [[1]])
         self.assertEqual(self.upcoming()[1].hour, 13)
 
+    def test_hidden_compilations_release_their_slots(self):
+        self.state["shorts"] = {str(n):dict(youtube_id=str(n), uploaded_at=self.now.isoformat())
+                                 for n in range(1,6)}
+        old = dict(youtube_id="original", publish_at=self.now.replace(hour=16,minute=45).isoformat())
+        self.state["original"] = dict(compilations=[old])
+        self.assertEqual(self.upcoming()[1].day,19)
+        self.state["original"]["compilations_private"] = True
+        self.assertEqual(self.upcoming(),("compilation", self.now.replace(hour=16, minute=45)))
+
     def test_lead_time_and_pending_confirmation(self):
         self.now += timedelta(minutes=11)
         self.assertEqual(self.upcoming()[1].hour, 7)

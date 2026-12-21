@@ -69,7 +69,9 @@ def play(s):
                 lotus(d,0,62,.94,p)
                 cradle(d,0,17-63*p,.55,t,'#3569c4')
                 shine(d,-21,4-64*p,1.4*sin(pi*p))
-            else:cradle(d,-58+101*p,-64+5*sin(6*t),.49,t,'#477397')
+            else:
+                wrist=(.25+.27*p)*s.w/s.k-s.cx/s.k+.87*(60+69*p)
+                cradle(d,wrist-9,.16*s.h/s.k-.87*(182+38*p)+3*sin(6*t),.49,t,'#477397')
     elif a=='ripples':
         with center(.52):
             for i in range(7):
@@ -129,14 +131,17 @@ def play(s):
                         d.path(LIGHT,(x-5,22),(x,26+10*p),(x+5,22))
                 d.oval(0,-6,17,10,INK)
     elif a=='plough':
-        s.actor(0,.19+.53*p,.71,.83,False,'push',walk=1)
-        with center(.7):
-            x=-49+205*p
-            d.stroke('#442019',15,(-212,24),(x,24))
-            d.stroke('#895025',10,(x,-161),(x,12),(x+48,23))
+        x=.16+.43*u
+        grip=.83*(56+87*p)
+        with d.at(x*s.w,.71*s.h,s.k):
+            d.stroke('#442019',15,(-x*s.w/s.k,8),(grip+31,8))
+            d.stroke('#a46230',12,(grip,-203),(grip+31,0),(grip+78,14))
+            d.path(grad(0,-26,0,12,'#fbeabf','#617189'),
+                   (grip+27,-24),(grip+82,13),(grip+22,8),line=INK,w=2)
             for j in range(16):
                 f=(u*3+j*.15)%1
-                d.oval(x-60*f,20-32*sin(pi*f),5,4,'#794120')
+                d.oval(grip+48-60*f,8-32*sin(pi*f),5,4,'#794120')
+        s.actor(0,x,.71,.83,False,'push',walk=1)
     elif a=='harvest':
         with center(.69):
             for j in range(17):

@@ -20,6 +20,9 @@ class MotionTests(unittest.TestCase):
         for n,story in daily.episodes().items():
             beats=daily.parse(story)[1]
             shots=staging.plan(beats,n)
+            for beat,shot in zip(beats,shots,strict=True):
+                if beat[1]!='narrator':
+                    self.assertIn(beat[1],shot.people,(n,shot.index))
             self.assertTrue(all(a.action != b.action for a,b in zip(shots,shots[1:])),n)
             if n not in direction.SPECIAL:
                 self.assertTrue(all(s.arc for s in shots),n)

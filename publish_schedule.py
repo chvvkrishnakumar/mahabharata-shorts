@@ -22,7 +22,8 @@ def plan(state, episodes, now):
     # contributes chapter progress or material for a compilation.
     original = state.get("original", {})
     reserved = [] if original.get("shorts_private") else list(original.get("shorts", {}).values())
-    compilations = state["compilations"] + original.get("compilations", [])
+    past = [] if original.get("compilations_private") else original.get("compilations", [])
+    compilations = state["compilations"] + past
     if any(item.get("schedule_confirmed") is False
            for item in [*shorts.values(), *reserved, *compilations]):
         print("::warning::YouTube queue paused. Review unconfirmed release in YouTube Studio.")

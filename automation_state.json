@@ -331,7 +331,8 @@
         "uploaded_at": "2026-12-20T11:33:52.275891+00:00"
       }
     ],
-    "shorts_private": true
+    "shorts_private": true,
+    "compilations_private": true
   },
   "shorts": {
     "1": {
