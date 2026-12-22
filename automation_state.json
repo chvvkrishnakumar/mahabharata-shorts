@@ -970,6 +970,27 @@
       "schedule_confirmed": true,
       "youtube_id": "Y_dq1vEK4y4",
       "uploaded_at": "2026-12-22T12:09:23.200161+00:00"
+    },
+    {
+      "episodes": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "created_at": "2026-12-22T21:42:06.419596+00:00",
+      "publish_at": "2026-12-23T21:30:00+00:00",
+      "schedule_confirmed": true,
+      "youtube_id": "0N_B_cnoe8w",
+      "uploaded_at": "2026-12-22T21:42:11.143994+00:00"
     }
   ],
   "short_interval_hours": 2,
