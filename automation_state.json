@@ -829,6 +829,26 @@
         47,
         48
       ]
+    },
+    "49": {
+      "youtube_id": "aYMpZWbi7pQ",
+      "publish_at": "2026-12-23T16:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-22T21:27:28.998152+00:00",
+      "episodes": [
+        49,
+        50
+      ]
+    },
+    "50": {
+      "youtube_id": "aYMpZWbi7pQ",
+      "publish_at": "2026-12-23T16:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-22T21:27:28.998152+00:00",
+      "episodes": [
+        49,
+        50
+      ]
     }
   },
   "landscape": {},
