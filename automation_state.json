@@ -1111,6 +1111,27 @@
       "schedule_confirmed": true,
       "youtube_id": "0N_B_cnoe8w",
       "uploaded_at": "2026-12-22T21:42:11.143994+00:00"
+    },
+    {
+      "episodes": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "created_at": "2026-12-23T12:11:26.424145+00:00",
+      "publish_at": "2026-12-24T09:30:00+00:00",
+      "schedule_confirmed": true,
+      "youtube_id": "WSErVPt-9lk",
+      "uploaded_at": "2026-12-23T12:11:29.332155+00:00"
     }
   ],
   "short_interval_hours": 2,
