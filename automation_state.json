@@ -1129,6 +1129,26 @@
         77,
         78
       ]
+    },
+    "79": {
+      "youtube_id": "Cyb98SoS0us",
+      "publish_at": "2026-12-24T22:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-24T01:38:58.897777+00:00",
+      "episodes": [
+        79,
+        80
+      ]
+    },
+    "80": {
+      "youtube_id": "Cyb98SoS0us",
+      "publish_at": "2026-12-24T22:30:00+00:00",
+      "schedule_confirmed": true,
+      "uploaded_at": "2026-12-24T01:38:58.897777+00:00",
+      "episodes": [
+        79,
+        80
+      ]
     }
   },
   "landscape": {},
