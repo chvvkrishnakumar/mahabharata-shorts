@@ -2098,6 +2098,27 @@
       "schedule_confirmed": true,
       "youtube_id": "g-nRKE0WaIM",
       "uploaded_at": "2026-12-26T12:14:21.118942+00:00"
+    },
+    {
+      "episodes": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "created_at": "2026-12-26T22:39:50.034981+00:00",
+      "publish_at": "2026-12-27T21:30:00+00:00",
+      "schedule_confirmed": true,
+      "youtube_id": "mHvIlPSBUd0",
+      "uploaded_at": "2026-12-26T22:39:52.546175+00:00"
     }
   ],
   "short_interval_hours": 2,
